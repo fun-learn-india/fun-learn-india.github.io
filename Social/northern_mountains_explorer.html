@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northern Mountains — States &amp; UTs Atlas</title>
+<style>
+  :root{
+    --ink:#1b2a24;
+    --paper:#eef0e6;
+    --ridge:#3c5c49;
+    --ridge-deep:#24382c;
+    --snow:#f7f8f2;
+    --saffron:#b5652c;
+    --line: rgba(27,42,36,0.16);
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family: "Iowan Old Style","Georgia", serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body{
+    background-image:
+      repeating-linear-gradient(0deg, rgba(27,42,36,0.035) 0px, rgba(27,42,36,0.035) 1px, transparent 1px, transparent 34px),
+      repeating-linear-gradient(90deg, rgba(27,42,36,0.035) 0px, rgba(27,42,36,0.035) 1px, transparent 1px, transparent 34px);
+  }
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+
+  /* ---------- Header / ridge signature ---------- */
+  .ridgeline{
+    width:100%;
+    height:86px;
+    display:block;
+    margin-bottom:18px;
+  }
+
+  header{
+    margin-bottom: 8px;
+  }
+
+  .eyebrow{
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ridge);
+    margin:0 0 10px;
+    font-weight:600;
+  }
+
+  h1{
+    font-size:clamp(32px, 5vw, 50px);
+    line-height:1.02;
+    margin:0 0 14px;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    color:var(--ridge-deep);
+  }
+  h1 em{
+    font-style: normal;
+    color: var(--saffron);
+  }
+
+  .subhead{
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    color:#445048;
+    max-width:56ch;
+    margin:0 0 34px;
+  }
+
+  /* ---------- Selector ---------- */
+  .selector-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    margin-bottom:6px;
+  }
+
+  .selector-label{
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ridge);
+    font-weight:600;
+    white-space:nowrap;
+  }
+
+  .select-shell{
+    position:relative;
+    flex:1;
+    min-width:240px;
+  }
+
+  select{
+    appearance:none;
+    -webkit-appearance:none;
+    width:100%;
+    background:var(--snow);
+    border:1px solid var(--ridge-deep);
+    color:var(--ridge-deep);
+    font-family:"Iowan Old Style","Georgia",serif;
+    font-size:19px;
+    padding:12px 42px 12px 16px;
+    cursor:pointer;
+    border-radius:2px;
+  }
+  select:focus-visible{
+    outline:2px solid var(--saffron);
+    outline-offset:2px;
+  }
+
+  .select-shell::after{
+    content:"";
+    position:absolute;
+    right:16px;
+    top:50%;
+    width:10px;
+    height:10px;
+    border-right:2px solid var(--ridge-deep);
+    border-bottom:2px solid var(--ridge-deep);
+    transform:translateY(-65%) rotate(45deg);
+    pointer-events:none;
+  }
+
+  .counter{
+    font-family:"Helvetica Neue", Arial, sans-serif;
+    font-size:12px;
+    color:#6c7a71;
+    white-space:nowrap;
+  }
+
+  /* ---------- Detail card ---------- */
+  .card{
+    margin-top:34px;
+    background:var(--snow);
+    border:1px solid var(--line);
+    position:relative;
+    padding:38px 40px 34px;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:5px;
+    background:var(--saffron);
+  }
+
+  .card-kicker{
+    font-family:"Helvetica Neue", Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ridge);
+    margin:0 0 6px;
+    font-weight:600;
+  }
+
+  .card h2{
+    font-size:clamp(26px,3.6vw,36px);
+    margin:0 0 26px;
+    font-weight:400;
+    color:var(--ridge-deep);
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .facts{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:0;
+  }
+
+  .fact{
+    display:grid;
+    grid-template-columns: 148px 1fr;
+    gap:22px;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+    align-items:baseline;
+  }
+  .fact:last-child{ border-bottom:none; }
+
+  .fact-label{
+    font-family:"Helvetica Neue", Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ridge);
+    font-weight:600;
+    position:relative;
+    padding-left:16px;
+  }
+  .fact-label::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:5px;
+    width:7px;
+    height:7px;
+    background:var(--saffron);
+    border-radius:50%;
+  }
+
+  .fact-value{
+    font-size:16.5px;
+    line-height:1.62;
+    color:var(--ink);
+  }
+
+  footer{
+    margin-top:44px;
+    font-family:"Helvetica Neue", Arial, sans-serif;
+    font-size:11.5px;
+    color:#7a867d;
+    text-align:center;
+  }
+
+    .selector-row-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn-print, .btn-multi-print{
+      appearance:none;
+      border:none;
+      font-family:"Helvetica Neue", Arial, sans-serif;
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      padding:11px 16px;
+      border-radius:2px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:all 0.2s ease;
+      white-space:nowrap;
+    }
+    .btn-print{
+      background:var(--ridge-deep);
+      color:var(--snow);
+    }
+    .btn-print:hover{
+      background:var(--saffron);
+    }
+
+    .btn-multi-print{
+      background:var(--snow);
+      color:var(--ridge-deep);
+      border:1px solid var(--ridge-deep);
+    }
+    .btn-multi-print:hover{
+      background:var(--ridge-deep);
+      color:var(--snow);
+    }
+
+    /* Modal dialog for selecting multiple states */
+    .print-modal-overlay{
+      position:fixed;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(19, 41, 35, 0.7);
+      backdrop-filter:blur(3px);
+      z-index:999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .print-modal-overlay.active{
+      display:flex;
+    }
+
+    .print-modal{
+      background:var(--snow);
+      border:1px solid var(--ridge-deep);
+      width:100%;
+      max-width:540px;
+      max-height:90vh;
+      display:flex;
+      flex-direction:column;
+      box-shadow:0 12px 36px rgba(0,0,0,0.25);
+      border-radius:4px;
+      padding:24px;
+    }
+
+    .print-modal-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:14px;
+      border-bottom:1px solid var(--line);
+      padding-bottom:12px;
+    }
+    .print-modal-title{
+      font-size:20px;
+      color:var(--ridge-deep);
+      margin:0;
+      font-weight:400;
+    }
+
+    .print-modal-controls{
+      display:flex;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .btn-text-sm{
+      background:none;
+      border:none;
+      color:var(--saffron);
+      font-family:"Helvetica Neue", Arial, sans-serif;
+      font-size:12px;
+      font-weight:600;
+      cursor:pointer;
+      padding:0;
+      text-decoration:underline;
+    }
+
+    .state-checkbox-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px 14px;
+      overflow-y:auto;
+      max-height:300px;
+      padding-right:6px;
+      margin-bottom:20px;
+    }
+    @media (max-width:480px){
+      .state-checkbox-grid{ grid-template-columns:1fr; }
+    }
+
+    .checkbox-label{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-family:"Helvetica Neue", Arial, sans-serif;
+      font-size:13.5px;
+      color:var(--ink);
+      cursor:pointer;
+      user-select:none;
+    }
+    .checkbox-label input[type="checkbox"]{
+      width:16px;
+      height:16px;
+      accent-color:var(--saffron);
+      cursor:pointer;
+    }
+
+    .print-modal-footer{
+      display:flex;
+      justify-content:flex-end;
+      gap:12px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+
+    /* Print container - invisible on screen, visible on print when active */
+    #print-container{
+      display:none;
+    }
+
+    /* Print styles */
+    @media print {
+      @page {
+        margin: 12mm 15mm;
+        size: auto;
+      }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #1b2a24 !important;
+      }
+      .wrap, .print-modal-overlay {
+        display: none !important;
+      }
+      #print-container {
+        display: block !important;
+      }
+      .print-page-card {
+        background: #ffffff !important;
+        border: none !important;
+        padding: 0 10px !important;
+        margin-bottom: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        position: relative;
+      }
+      .print-page-card:last-child {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      .print-page-card::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 4px;
+        background: #b5652c !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card-kicker {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #3c5c49 !important;
+        margin: 0 0 4px 12px;
+        font-weight: 600;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-page-card h2 {
+        font-size: 28px;
+        margin: 0 0 16px 12px;
+        font-weight: 400;
+        color: #24382c !important;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(27,42,36,0.16) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin-left: 12px;
+      }
+      .fact {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px dashed rgba(27,42,36,0.2) !important;
+        align-items: baseline;
+        page-break-inside: avoid;
+      }
+      .fact:last-child { border-bottom: none !important; }
+      .fact-label {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #3c5c49 !important;
+        font-weight: 600;
+        position: relative;
+        padding-left: 14px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .fact-label::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 6px;
+        height: 6px;
+        background: #b5652c !important;
+        border-radius: 50%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .fact-value {
+        font-size: 15px;
+        line-height: 1.55;
+        color: #1b2a24 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <svg class="ridgeline" viewBox="0 0 980 86" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,86 0,58 60,30 120,50 190,14 260,44 330,20 400,50 470,26 540,54 610,18 680,46 750,24 820,52 890,30 980,50 980,86"
+      fill="#3c5c49" opacity="0.55"/>
+    <polygon points="0,86 0,70 70,44 140,62 210,36 280,58 350,40 420,64 490,42 560,60 630,38 700,60 770,44 840,64 910,46 980,64 980,86"
+      fill="#24382c" opacity="0.8"/>
+  </svg>
+
+  <header>
+    <p class="eyebrow">A Field Atlas</p>
+    <h1>Northern Mountains<br><em>States &amp; Union Territories</em></h1>
+    <p class="subhead">Twelve states and union territories along India's northern rim — from the cold desert of Ladakh to the bamboo hills of Tripura. Choose one to read its geography, language, food, festivals, farming, tourism, industry, and dance.</p>
+  </header>
+
+  <div class="selector-row">
+    <label class="selector-label" for="state-select">Choose a state / UT</label>
+    <div class="selector-row-actions">
+      <div class="select-shell">
+        <select id="state-select" aria-label="Select a state or union territory"></select>
+      </div>
+      <button class="btn-print" onclick="printSingleCurrent()" title="Print current profile card">🖨️ Print Current</button>
+      <button class="btn-multi-print" onclick="openPrintModal()" title="Select multiple states to print">📋 Pick States to Print</button>
+    </div>
+    <span class="counter" id="counter"></span>
+  </div>
+
+  <div class="card" id="card">
+    <p class="card-kicker" id="card-kicker">Profile</p>
+    <h2 id="card-title"></h2>
+    <div class="facts" id="facts"></div>
+  </div>
+
+  <footer>Data compiled for reference — geography, culture &amp; economy of India's northern mountain states and union territories.</footer>
+</div>
+
+<!-- Modal Dialog to pick multiple states to print -->
+<div class="print-modal-overlay" id="printModal">
+  <div class="print-modal">
+    <div class="print-modal-header">
+      <h3 class="print-modal-title">Select States / UTs to Print</h3>
+      <button class="btn-text-sm" onclick="closePrintModal()" style="color:#6c7a71; text-decoration:none; font-size:18px;">✕</button>
+    </div>
+    <div class="print-modal-controls">
+      <button class="btn-text-sm" onclick="selectAllStates(true)">Select All</button>
+      <span style="color:var(--line)">|</span>
+      <button class="btn-text-sm" onclick="selectAllStates(false)">Clear All</button>
+    </div>
+    <div class="state-checkbox-grid" id="checkboxGrid"></div>
+    <div class="print-modal-footer">
+      <button class="btn-multi-print" onclick="closePrintModal()">Cancel</button>
+      <button class="btn-print" onclick="triggerMultiPrint()">🖨️ Print Selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- Container rendered dynamically prior to print window call -->
+<div id="print-container"></div>
+
+<script>
+const DATA = [
+  {
+    name: "Jammu & Kashmir (UT)",
+    kicker: "Union Territory",
+    geography: "Shares borders with Ladakh, HP, Punjab, and Pakistan; Srinagar (summer capital), Jammu (winter capital); rivers include Jhelum, Tawi, Ravi, Chenab.",
+    language: "Dogri (Jammu), Kashmiri, and Urdu (Kashmir).",
+    food: "Rajma, Rogan gosht, chicken, rice with spices.",
+    festival: "Navratri, Eid.",
+    agriculture: "Wheat, rice, saffron; orchards (apples, cherries, walnuts); goat and sheep rearing.",
+    tourism: "Dal Lake, Shalimar Gardens, Chashme Shahi, Gulmarg, Sonmarg, Pahalgam, Amarnath.",
+    industry: "Handicrafts (carpets, pashmina shawls, silk saris, carved walnut wood), papier mâché.",
+    dance: "Dumhal (men), Rouff (women)."
+  },
+  {
+    name: "Ladakh (UT)",
+    kicker: "Union Territory",
+    geography: "Shares borders with J&K, HP, Afghanistan, China, Pakistan; capital is Leh; features the Indus river and cold desert.",
+    language: "Ladakhi.",
+    food: "Thukpa.",
+    festival: "Buddhist festivals.",
+    agriculture: "Wheat, barley, apricot, golden bush fruits; yak rearing.",
+    tourism: "Leh Palace, Shanti Stupa, Nubra Valley, Pangong Lake, Monasteries (Diskit, Hemis).",
+    industry: "Not explicitly specified.",
+    dance: "Shondol, Jabro."
+  },
+  {
+    name: "Himachal Pradesh",
+    kicker: "State",
+    geography: "Hill station with valleys (Kullu, Kangra) and rivers (Sutlej, Beas, Chenab, Ravi); capital is Shimla.",
+    language: "Pahari, Hindi.",
+    food: "Dham, mittha, chana madra, chha gosht; extensive use of curd.",
+    festival: "Dussehra.",
+    agriculture: "Wheat, maize, rice, barley; fruits (apple, apricot, plum, almond, walnut).",
+    tourism: "Lahaul and Spiti, Shimla, Kullu, Manali, Kufri, Dalhousie, Dharamshala.",
+    industry: "Carpets, embroidered shawls, metalware, woodwork, fruit jams/juices, timber.",
+    dance: "Nati."
+  },
+  {
+    name: "Uttarakhand",
+    kicker: "State",
+    geography: "Hill state with valleys (Dun); rivers Ganga and Yamuna; peaks like Nanda Devi; capital is Dehradun.",
+    language: "Garhwali, Kumaoni, Hindi, Jaunsari.",
+    food: "Urad dal, buckwheat rotis, kafuli, baadi.",
+    festival: "All major national festivals.",
+    agriculture: "Rice, wheat, potato, maize, oilseeds, fruits; terrace farming.",
+    tourism: "Mussoorie, Nainital, Rishikesh, Haridwar, Char-Dham, National Parks (Jim Corbet, Valley of Flowers).",
+    industry: "Tourism, hydroelectric power, jams, pickles.",
+    dance: "Jhora-Chanchari, Chholiya."
+  },
+  {
+    name: "Sikkim",
+    kicker: "State",
+    geography: "Capital is Gangtok; rivers Teesta and Rangeet; Yumthang and Reshi hot springs.",
+    language: "Different languages (tribal).",
+    food: "Thukpa.",
+    festival: "Various festivals round the year.",
+    agriculture: "Terrace farming; 100% organic farming.",
+    tourism: "Monasteries, Khangchenzonga National Park, Tsomgo Lake, four religious caves.",
+    industry: "Fruit preservation, timber, paper mills, handicrafts.",
+    dance: "Cultural dances year-round."
+  },
+  {
+    name: "Arunachal Pradesh",
+    kicker: "State",
+    geography: "Capital is Itanagar; Brahmaputra river enters here (Dihang); high mountains and largest variety of orchids.",
+    language: "Tribal languages.",
+    food: "Zan, sungat diya.",
+    festival: "Tribal festivals.",
+    agriculture: "Jhoom (shifting) cultivation; rice, maize, fruits, spices.",
+    tourism: "Tawang Monastery.",
+    industry: "Fruit preservation, timber, paper mills, handicrafts.",
+    dance: "Folk dances (often with spears, bamboo, special costumes)."
+  },
+  {
+    name: "Nagaland",
+    kicker: "State",
+    geography: "Capital is Kohima; primarily a hill state.",
+    language: "Tribal languages.",
+    food: "Meat curry with soya bean.",
+    festival: "Hornbill festival.",
+    agriculture: "Jhoom (shifting) cultivation; rice, maize, fruits, spices.",
+    tourism: "Hornbill festival (cultural tourism).",
+    industry: "Fruit preservation, timber, paper mills, handicrafts.",
+    dance: "Tribal folk dances."
+  },
+  {
+    name: "Manipur",
+    kicker: "State",
+    geography: "Capital is Imphal; known as 'land of jewels'; contains Loktak Lake.",
+    language: "Tribal languages.",
+    food: "Iromba, mangal ooti.",
+    festival: "Tribal festivals.",
+    agriculture: "Jhoom (shifting) cultivation; rice, maize, fruits, spices.",
+    tourism: "Keibul Lamjao National Park.",
+    industry: "Fruit preservation, timber, paper mills, handicrafts.",
+    dance: "Classical Manipuri dance."
+  },
+  {
+    name: "Meghalaya",
+    kicker: "State",
+    geography: "Capital is Shillong; 'abode of clouds'; extremely wet places (Mawsynram, Cherrapunji); pitcher plant habitat.",
+    language: "Tribal languages.",
+    food: "Jadoh, misa mach poora.",
+    festival: "Harvest festivals, Christmas, Easter, Cherry Blossom festival.",
+    agriculture: "Jhoom (shifting) cultivation; rice, maize, fruits, spices.",
+    tourism: "Living root bridges.",
+    industry: "Fruit preservation, timber, paper mills, handicrafts.",
+    dance: "Tribal folk dances."
+  },
+  {
+    name: "Mizoram",
+    kicker: "State",
+    geography: "Capital is Aizawl; 'land of hill people'; crossed by Tropic of Cancer; Phawngpui peak.",
+    language: "Tribal languages.",
+    food: "Bai.",
+    festival: "Tribal festivals.",
+    agriculture: "Jhoom (shifting) cultivation; rice, maize, fruits, spices.",
+    tourism: "Jampui Hills.",
+    industry: "Fruit preservation, timber, paper mills, handicrafts.",
+    dance: "Tribal folk dances."
+  },
+  {
+    name: "Tripura",
+    kicker: "State",
+    geography: "Capital is Agartala; smallest state after Goa and Sikkim; bordered by Bangladesh.",
+    language: "Tribal languages.",
+    food: "Chikvi, awan bangwi.",
+    festival: "Tribal festivals.",
+    agriculture: "Jhoom (shifting) cultivation; rice, maize, fruits, spices.",
+    tourism: "Ujjayanta Palace, Neer Mahal.",
+    industry: "Bamboo products (houses, lamps, mats, fences, furniture), timber, handicrafts.",
+    dance: "Tribal folk dances."
+  }
+];
+
+const FIELD_ORDER = [
+  ["geography", "Geography"],
+  ["language", "Language"],
+  ["food", "Food"],
+  ["festival", "Festival"],
+  ["agriculture", "Agriculture"],
+  ["tourism", "Tourism"],
+  ["industry", "Industry"],
+  ["dance", "Dance"]
+];
+
+const select = document.getElementById("state-select");
+const titleEl = document.getElementById("card-title");
+const kickerEl = document.getElementById("card-kicker");
+const factsEl = document.getElementById("facts");
+const counterEl = document.getElementById("counter");
+const checkboxGrid = document.getElementById("checkboxGrid");
+const printModal = document.getElementById("printModal");
+const printContainer = document.getElementById("print-container");
+
+let currentIndex = 0;
+
+DATA.forEach((s, i) => {
+  // Option in dropdown
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = s.name;
+  select.appendChild(opt);
+
+  // Checkbox in modal
+  const lbl = document.createElement("label");
+  lbl.className = "checkbox-label";
+  lbl.innerHTML = `<input type="checkbox" value="${i}" class="state-cb" checked> ${s.name}`;
+  checkboxGrid.appendChild(lbl);
+});
+
+function render(index){
+  currentIndex = index;
+  const s = DATA[index];
+  titleEl.textContent = s.name;
+  kickerEl.textContent = s.kicker + " Profile";
+  factsEl.innerHTML = "";
+  FIELD_ORDER.forEach(([key, label]) => {
+    const row = document.createElement("div");
+    row.className = "fact";
+    const l = document.createElement("div");
+    l.className = "fact-label";
+    l.textContent = label;
+    const v = document.createElement("div");
+    v.className = "fact-value";
+    v.textContent = s[key];
+    row.appendChild(l);
+    row.appendChild(v);
+    factsEl.appendChild(row);
+  });
+  counterEl.textContent = (index*1 + 1) + " of " + DATA.length;
+}
+
+select.addEventListener("change", (e) => render(parseInt(e.target.value, 10)));
+
+function printSingleCurrent() {
+  buildPrintView([currentIndex]);
+  window.print();
+}
+
+function openPrintModal() {
+  printModal.classList.add("active");
+}
+
+function closePrintModal() {
+  printModal.classList.remove("active");
+}
+
+function selectAllStates(check) {
+  document.querySelectorAll(".state-cb").forEach(cb => cb.checked = check);
+}
+
+function triggerMultiPrint() {
+  const selectedIndices = Array.from(document.querySelectorAll(".state-cb:checked"))
+    .map(cb => parseInt(cb.value, 10));
+  
+  if (selectedIndices.length === 0) {
+    alert("Please select at least one state/UT to print.");
+    return;
+  }
+  
+  closePrintModal();
+  buildPrintView(selectedIndices);
+  window.print();
+}
+
+function buildPrintView(indices) {
+  printContainer.innerHTML = "";
+  indices.forEach(idx => {
+    const s = DATA[idx];
+    const cardDiv = document.createElement("div");
+    cardDiv.className = "print-page-card";
+    
+    let factsHtml = "";
+    FIELD_ORDER.forEach(([key, label]) => {
+      factsHtml += `
+        <div class="fact">
+          <div class="fact-label">${label}</div>
+          <div class="fact-value">${s[key]}</div>
+        </div>
+      `;
+    });
+
+    cardDiv.innerHTML = `
+      <p class="card-kicker">${s.kicker} Profile</p>
+      <h2>${s.name}</h2>
+      <div class="facts">${factsHtml}</div>
+    `;
+    printContainer.appendChild(cardDiv);
+  });
+}
+
+render(0);
+</script>
+</body>
+</html>

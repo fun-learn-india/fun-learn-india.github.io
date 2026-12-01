@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Janani's Learning Expedition · Hub Dashboard</title>
+  <meta name="description"
+    content="Interactive learning expeditions for Janani across Cambridge Grade 4 English, Mathematics, Science, Social Studies, and ICT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night: #132923;
+      --bg-night2: #0d201b;
+      --panel: #1b3730;
+      --panel-line: #2c4e44;
+      --paper: #f4ecd8;
+      --ink: #17281f;
+      --amber: #e8a33d;
+      --leaf: #7ab873;
+      --berry: #d1566a;
+      --science: #e07a54;
+      --social: #7ab873;
+      --english: #e8a33d;
+      --math: #4da8da;
+      --ict: #8a6fd8;
+      --cream-text: #eef1e6;
+      --cream-dim: #b9c4bb;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow: 0 6px 28px rgba(0, 0, 0, .35);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-night);
+      color: var(--cream-text);
+      min-height: 100vh;
+      padding-bottom: 40px
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Baloo 2', cursive
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(160deg, var(--bg-night2) 0%, #1a3d32 100%);
+      border-bottom: 2px solid var(--panel-line);
+      padding: 36px 0 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(122, 184, 115, .15) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(122, 184, 115, .18);
+      border: 1px solid rgba(122, 184, 115, .35);
+      border-radius: 100px;
+      padding: 4px 18px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--leaf);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 14px
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--cream-text);
+      line-height: 1.15;
+      margin-bottom: 8px
+    }
+
+    .hero h1 span {
+      color: var(--amber)
+    }
+
+    .hero-sub {
+      color: var(--cream-dim);
+      font-size: 1rem;
+      max-width: 540px;
+      margin: 0 auto 10px
+    }
+
+    /* SECTIONS */
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--cream-text);
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px
+    }
+
+    .subject-card {
+      background: var(--panel);
+      border: 1.5px solid var(--panel-line);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: all .2s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--leaf)
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg-night2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--panel-line)
+    }
+
+    .card-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 2px 10px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 2px
+    }
+
+    .card-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--cream-text);
+      line-height: 1.2
+    }
+
+    .card-desc {
+      font-size: .86rem;
+      color: var(--cream-dim);
+      line-height: 1.45;
+      margin-bottom: 16px;
+      flex: 1
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--panel-line);
+      font-size: .82rem;
+      font-weight: 700
+    }
+
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: var(--bg-night2);
+      border: 1px solid var(--panel-line);
+      color: var(--cream-text);
+      transition: all .2s
+    }
+
+    .subject-card:hover .btn-play {
+      background: var(--leaf);
+      color: var(--bg-night2);
+      border-color: var(--leaf)
+    }
+
+    /* THEME ACCENTS */
+    .science-card {
+      border-color: rgba(224, 122, 84, .4)
+    }
+
+    .science-card:hover {
+      border-color: var(--science)
+    }
+
+    .science-card .card-tag {
+      background: rgba(224, 122, 84, .2);
+      color: var(--science)
+    }
+
+    .science-card:hover .btn-play {
+      background: var(--science);
+      color: #fff;
+      border-color: var(--science)
+    }
+
+    .social-card {
+      border-color: rgba(122, 184, 115, .4)
+    }
+
+    .social-card:hover {
+      border-color: var(--social)
+    }
+
+    .social-card .card-tag {
+      background: rgba(122, 184, 115, .2);
+      color: var(--social)
+    }
+
+    .social-card:hover .btn-play {
+      background: var(--social);
+      color: var(--bg-night2);
+      border-color: var(--social)
+    }
+
+    .english-card {
+      border-color: rgba(232, 163, 61, .4)
+    }
+
+    .english-card:hover {
+      border-color: var(--english)
+    }
+
+    .english-card .card-tag {
+      background: rgba(232, 163, 61, .2);
+      color: var(--english)
+    }
+
+    .english-card:hover .btn-play {
+      background: var(--english);
+      color: var(--bg-night2);
+      border-color: var(--english)
+    }
+
+    .ict-card {
+      border-color: rgba(138, 111, 216, .4)
+    }
+
+    .ict-card:hover {
+      border-color: var(--ict)
+    }
+
+    .ict-card .card-tag {
+      background: rgba(138, 111, 216, .22);
+      color: #c3b2f5
+    }
+
+    .ict-card:hover .btn-play {
+      background: var(--ict);
+      color: #fff;
+      border-color: var(--ict)
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 36px 0 10px;
+      color: var(--cream-dim);
+      font-size: .85rem;
+      border-top: 1px solid var(--panel-line);
+      margin-top: 50px
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">🧭 Cambridge International · Grade 4</div>
+      <div style="margin-bottom:12px">
+        <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#1b3730" stroke="#2c4e44" stroke-width="2" />
+          <polygon points="32,10 35,30 32,28 29,30" fill="#7ab873" />
+          <polygon points="32,54 29,34 32,36 35,34" fill="#d1566a" />
+          <polygon points="10,32 30,29 28,32 30,35" fill="#eef1e6" />
+          <polygon points="54,32 34,35 36,32 34,29" fill="#eef1e6" />
+          <circle cx="32" cy="32" r="4" fill="#e8a33d" />
+        </svg>
+      </div>
+      <h1>Janani's Learning <span>Expedition</span></h1>
+      <p class="hero-sub">Welcome back, Explorer Janani! Choose your learning quest and conquer new peaks!</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ICT / COMPUTING -->
+    <h2 class="section-title">💻 ICT &amp; Computing</h2>
+    <div class="subject-grid">
+      <a href="ICT/network_digital_trail.html" class="subject-card ict-card">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <div>
+            <span class="card-tag">New Activity</span>
+            <div class="card-title">Digital Trail: Network Structures</div>
+          </div>
+        </div>
+        <p class="card-desc">Master computer networks, wired &amp; wireless links, the internet vs World Wide Web,
+          servers, data centres, and clients!</p>
+        <div class="card-footer">
+          <span>3 Trails · 45 Questions · Spell Bee</span>
+          <span class="btn-play">Launch ➔</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- PRIMARY SCIENCE -->
+    <h2 class="section-title">⚡ Primary Science</h2>
+    <div class="subject-grid">
+      <a href="Science/energy_expedition.html" class="subject-card science-card">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <div>
+            <span class="card-tag">New Activity</span>
+            <div class="card-title">Energy Safari Expedition</div>
+          </div>
+        </div>
+        <p class="card-desc">Master forms of energy, everyday energy changes, heat transfer experiments, energy
+          transformations, and food chains!</p>
+        <div class="card-footer">
+          <span>3 Trails · 45 Questions · Spell Bee</span>
+          <span class="btn-play">Launch ➔</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- SOCIAL STUDIES -->
+    <h2 class="section-title">🌍 Social Studies</h2>
+    <div class="subject-grid">
+      <a href="Social/four_domains_explorer.html" class="subject-card social-card">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <div>
+            <span class="card-tag">Core Topic</span>
+            <div class="card-title">Four Domains of Earth</div>
+          </div>
+        </div>
+        <p class="card-desc">Explore the Lithosphere, Hydrosphere, Atmosphere, and Biosphere in this comprehensive
+          interactive quest.</p>
+        <div class="card-footer">
+          <span>3 Trails · Spell Bee · Notes</span>
+          <span class="btn-play">Launch ➔</span>
+        </div>
+      </a>
+
+      <a href="Social/physical_divisions_explorer.html" class="subject-card social-card">
+        <div class="card-header">
+          <div class="card-icon">🏔️</div>
+          <div>
+            <span class="card-tag">Core Topic</span>
+            <div class="card-title">Physical Divisions of India</div>
+          </div>
+        </div>
+        <p class="card-desc">Journey across the Northern Mountains, Indo-Gangetic Plains, Peninsular Plateau, Coastal
+          Plains, and Islands.</p>
+        <div class="card-footer">
+          <span>Interactive Map · Q&amp;A</span>
+          <span class="btn-play">Launch ➔</span>
+        </div>
+      </a>
+
+      <a href="Social/india-states-map.html" class="subject-card social-card">
+        <div class="card-header">
+          <div class="card-icon">🗺️</div>
+          <div>
+            <span class="card-tag">Map Skills</span>
+            <div class="card-title">India States &amp; Capitals</div>
+          </div>
+        </div>
+        <p class="card-desc">Interactive SVG map challenge to locate and name Indian states, union territories, and
+          capital cities.</p>
+        <div class="card-footer">
+          <span>Interactive Map Quiz</span>
+          <span class="btn-play">Launch ➔</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- ENGLISH -->
+    <h2 class="section-title">📖 English &amp; Literacy</h2>
+    <div class="subject-grid">
+      <a href="English/alphabet_trail.html" class="subject-card english-card">
+        <div class="card-header">
+          <div class="card-icon">🔤</div>
+          <div>
+            <span class="card-tag">Literacy Trail</span>
+            <div class="card-title">Alphabet Trail Quest</div>
+          </div>
+        </div>
+        <p class="card-desc">Master alphabetical ordering rules, guide words, and dictionary navigation skills.</p>
+        <div class="card-footer">
+          <span>Drag &amp; Drop · Sound FX</span>
+          <span class="btn-play">Launch ➔</span>
+        </div>
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Janani's Learning Expedition · Cambridge Primary Grade 4 Dashboard</p>
+  </footer>
+
+</body>
+
+</html>

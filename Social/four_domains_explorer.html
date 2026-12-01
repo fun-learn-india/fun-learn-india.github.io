@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Earth Domains Expedition · Social Studies Grade 4</title>
+<meta name="description" content="Explore the four domains of the Earth — Lithosphere, Hydrosphere, Atmosphere and Biosphere — in this interactive adventure for Grade 4 Cambridge."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg-night:#132923;--bg-night2:#0d201b;--panel:#1b3730;--panel-line:#2c4e44;
+  --paper:#f4ecd8;--ink:#17281f;--amber:#e8a33d;--leaf:#7ab873;--berry:#d1566a;
+  --cream-text:#eef1e6;--cream-dim:#b9c4bb;--accent:#7ab873;--radius:12px;--radius-lg:20px;
+  --shadow:0 4px 24px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-night);color:var(--cream-text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Baloo 2',cursive}
+.mono{font-family:'JetBrains Mono',monospace}
+.container{max-width:860px;margin:0 auto;padding:0 16px}
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--bg-night2) 0%,#1a3d32 100%);border-bottom:2px solid var(--panel-line);padding:32px 0 24px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(122,184,115,.12) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(122,184,115,.18);border:1px solid rgba(122,184,115,.35);border-radius:100px;padding:4px 16px;font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;color:var(--cream-text);line-height:1.1;margin-bottom:6px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{color:var(--cream-dim);font-size:.95rem;margin-bottom:24px}
+.name-row{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.name-row label{font-size:.9rem;color:var(--cream-dim);font-weight:600}
+.name-row input{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:100px;padding:8px 20px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;outline:none;width:200px;transition:border-color .2s}
+.name-row input:focus{border-color:var(--accent)}
+.name-row input::placeholder{color:var(--cream-dim);font-weight:500}
+
+/* STATS */
+.stats{display:flex;gap:0;background:var(--bg-night2);border-bottom:1.5px solid var(--panel-line);flex-wrap:wrap}
+.stat-cell{flex:1;min-width:90px;display:flex;flex-direction:column;align-items:center;padding:12px 8px;border-right:1px solid var(--panel-line);gap:2px}
+.stat-cell:last-child{border-right:none}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--accent)}
+.stat-lbl{font-size:.68rem;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.06em}
+
+/* LEVEL TABS */
+.level-tabs{display:flex;gap:8px;padding:20px 0 0;flex-wrap:wrap}
+.level-tab{flex:1;min-width:80px;background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.9rem}
+.level-tab:hover{border-color:var(--accent);color:var(--cream-text)}
+.level-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg-night2)}
+.level-tab .tab-sub{font-size:.72rem;margin-top:2px;font-family:'Inter',sans-serif;font-weight:500}
+.level-tab .stars{font-size:.75rem;margin-top:3px}
+
+/* SET TABS */
+.set-tabs{display:flex;gap:6px;margin-top:12px;margin-bottom:0}
+.set-tab{flex:1;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:8px 6px;text-align:center;cursor:pointer;transition:all .2s;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.8rem;position:relative}
+.set-tab:hover:not(.set-locked){border-color:var(--accent);color:var(--cream-text)}
+.set-tab.active{background:var(--panel);border-color:var(--accent);color:var(--cream-text)}
+.set-tab.set-locked{opacity:.45;cursor:not-allowed}
+.set-tab .stab-sub{font-size:.67rem;font-family:'Inter',sans-serif;font-weight:500;margin-top:2px;color:var(--cream-dim)}
+.set-tab .stab-stars{font-size:.7rem;margin-top:2px}
+.set-lock-icon{font-size:.85rem}
+
+/* SECTIONS */
+.section{padding:24px 0}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-num{background:var(--accent);color:var(--bg-night2);border-radius:100px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:.9rem;flex-shrink:0}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;color:var(--cream-text)}
+.section-sub{font-size:.82rem;color:var(--cream-dim);margin-top:1px}
+
+/* GAME CARD */
+.game-card{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow)}
+.game-type-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(122,184,115,.15);border:1px solid rgba(122,184,115,.3);border-radius:100px;padding:3px 12px;font-size:.75rem;font-weight:600;color:var(--accent);margin-bottom:14px;letter-spacing:.04em}
+.prompt-box{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;font-size:1rem;line-height:1.6;color:var(--cream-text)}
+.q-counter{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cream-dim);margin-bottom:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;border-radius:100px;transition:all .18s;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--bg-night2);padding:11px 28px;font-size:1rem}
+.btn-primary:hover{background:#6aaa63;transform:translateY(-1px)}
+.btn-secondary{background:var(--panel);color:var(--cream-text);border:1.5px solid var(--panel-line);padding:9px 22px;font-size:.9rem}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-hint{background:rgba(232,163,61,.15);color:var(--amber);border:1px solid rgba(232,163,61,.3);padding:7px 18px;font-size:.82rem}
+.btn-hint:hover{background:rgba(232,163,61,.25)}
+.btn-sm{padding:7px 18px;font-size:.82rem}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
+/* MCQ */
+.mcq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:480px){.mcq-grid{grid-template-columns:1fr}}
+.mcq-opt{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:14px 16px;cursor:pointer;font-size:.95rem;color:var(--cream-text);transition:all .18s;text-align:left;display:flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;width:100%}
+.mcq-opt:hover:not(:disabled){border-color:var(--accent);background:rgba(122,184,115,.08)}
+.mcq-opt.correct{border-color:var(--leaf)!important;background:rgba(122,184,115,.18)!important;color:var(--leaf)}
+.mcq-opt.wrong{border-color:var(--berry)!important;background:rgba(209,86,106,.15)!important;color:var(--berry)}
+.mcq-opt:disabled{cursor:not-allowed;opacity:.75}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;color:var(--cream-dim);flex-shrink:0}
+
+/* FILL BLANK */
+.fill-wrap{margin-top:4px}
+.fill-sentence{font-size:1rem;line-height:1.7;color:var(--cream-text);margin-bottom:14px}
+.blank-input{background:var(--bg-night2);border:none;border-bottom:2px solid var(--accent);padding:4px 10px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;min-width:160px;outline:none;text-align:center;transition:border-color .2s}
+.blank-input:focus{border-color:#9ade93}
+.blank-input.correct{border-color:var(--leaf);color:var(--leaf)}
+.blank-input.wrong{border-color:var(--berry);color:var(--berry)}
+
+/* MATCHING */
+.match-container{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.match-col{flex:1;min-width:150px;display:flex;flex-direction:column;gap:8px}
+.match-col-title{font-size:.75rem;font-weight:700;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.match-item{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 14px;cursor:pointer;transition:all .18s;font-size:.88rem;color:var(--cream-text);user-select:none}
+.match-item:hover:not(.matched-correct):not(.matched-wrong){border-color:var(--accent)}
+.match-item.selected{border-color:var(--accent);background:rgba(122,184,115,.12)}
+.match-item.matched-correct{border-color:var(--leaf);background:rgba(122,184,115,.2);color:var(--leaf);cursor:default}
+.match-item.matched-wrong{border-color:var(--berry);background:rgba(209,86,106,.15);color:var(--berry)}
+
+/* TRUE/FALSE */
+.tf-row{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.tf-btn{flex:1;min-width:100px;padding:18px;background:var(--bg-night2);border:2px solid var(--panel-line);border-radius:var(--radius);cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;color:var(--cream-text);transition:all .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.tf-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(122,184,115,.1)}
+.tf-btn.correct{border-color:var(--leaf)!important;background:rgba(122,184,115,.2)!important;color:var(--leaf)}
+.tf-btn.wrong{border-color:var(--berry)!important;background:rgba(209,86,106,.15)!important;color:var(--berry)}
+.tf-btn:disabled{cursor:not-allowed}
+
+/* MEMORY */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:500px){.memory-grid{grid-template-columns:repeat(3,1fr)}}
+.mem-card{aspect-ratio:1;border-radius:var(--radius);cursor:pointer;perspective:600px}
+.mem-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .4s}
+.mem-card.flipped .mem-card-inner{transform:rotateY(180deg)}
+.mem-card-front,.mem-card-back{position:absolute;inset:0;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem-card-front{background:var(--panel);border:1.5px solid var(--panel-line);font-size:1.8rem;color:var(--accent)}
+.mem-card-back{background:var(--bg-night2);border:1.5px solid var(--panel-line);transform:rotateY(180deg);padding:8px;text-align:center;font-size:.76rem;color:var(--cream-text);font-weight:600;line-height:1.3}
+.mem-card.matched .mem-card-front,.mem-card.matched .mem-card-back{border-color:var(--leaf);background:rgba(122,184,115,.15)}
+.mem-card.matched .mem-card-back{color:var(--leaf)}
+
+/* FEEDBACK */
+.feedback-banner{display:none;align-items:flex-start;gap:12px;border-radius:var(--radius);padding:14px 18px;margin-top:16px;font-weight:600;font-size:.92rem;animation:slideUp .3s ease}
+.feedback-banner.show{display:flex}
+.feedback-banner.success{background:rgba(122,184,115,.18);border:1.5px solid rgba(122,184,115,.5);color:var(--leaf)}
+.feedback-banner.error{background:rgba(209,86,106,.18);border:1.5px solid rgba(209,86,106,.4);color:var(--berry)}
+.feedback-icon{font-size:1.4rem;flex-shrink:0}
+.feedback-explanation{font-size:.8rem;color:var(--cream-dim);margin-top:3px;font-weight:400;line-height:1.5}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:28px;max-width:520px;width:100%;box-shadow:var(--shadow);position:relative;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:16px;background:var(--bg-night2);border:1px solid var(--panel-line);border-radius:50%;width:30px;height:30px;cursor:pointer;color:var(--cream-dim);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.modal-close:hover{color:var(--cream-text);border-color:var(--accent)}
+.modal h3{font-family:'Baloo 2',cursive;font-weight:700;color:var(--cream-text);font-size:1.2rem;margin-bottom:14px}
+.hint-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.hint-list li{background:var(--bg-night2);border-radius:var(--radius);padding:12px 14px;font-size:.88rem;line-height:1.5;color:var(--cream-text);border-left:3px solid var(--accent)}
+
+/* LEVEL COMPLETE */
+.level-complete{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:32px 20px}
+.level-complete.show{display:flex}
+.lc-stars{font-size:2.4rem;letter-spacing:4px;margin:4px 0}
+.lc-title{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.6rem;color:var(--cream-text)}
+.lc-sub{font-size:.9rem;color:var(--cream-dim)}
+
+/* BADGES */
+.badge-grid{display:flex;gap:14px;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:16px 12px;min-width:100px;flex:1;transition:all .2s;opacity:.45;filter:grayscale(1)}
+.badge.earned{opacity:1;filter:none;border-color:var(--accent);background:rgba(122,184,115,.1);animation:badgePop .4s ease}
+@keyframes badgePop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.badge-icon{font-size:2rem}
+.badge-name{font-family:'Baloo 2',cursive;font-weight:700;font-size:.78rem;text-align:center;color:var(--cream-text)}
+.badge-desc{font-size:.67rem;color:var(--cream-dim);text-align:center;line-height:1.3}
+
+/* VOCAB */
+.vocab-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vocab-prog-bar-wrap{flex:1;background:var(--panel-line);border-radius:100px;height:10px;min-width:120px;overflow:hidden}
+.vocab-prog-bar{height:100%;background:var(--accent);border-radius:100px;transition:width .4s ease}
+.vocab-prog-label{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent);font-weight:700;white-space:nowrap}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+/* VOCAB CARDS — 265px height so long definitions and buttons fit with spacious layout */
+.vocab-card{perspective:800px;cursor:pointer;height:265px}
+.vocab-card-inner{width:100%;height:265px;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.vocab-card.flipped .vocab-card-inner{transform:rotateY(180deg)}
+.vocab-front,.vocab-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.vocab-front{background:var(--panel);border:1.5px solid var(--panel-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;overflow:hidden}
+.vocab-front .v-emoji{font-size:2.6rem}
+.vocab-front .v-word{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.15rem;color:var(--cream-text)}
+.vocab-front .v-tap{font-size:.72rem;color:var(--cream-dim)}
+.vocab-back{background:var(--paper);border:1.5px solid var(--panel-line);transform:rotateY(180deg);display:flex;flex-direction:column;padding:14px;gap:5px;justify-content:space-between;overflow-y:auto}
+.vocab-back::-webkit-scrollbar{width:4px}
+.vocab-back::-webkit-scrollbar-thumb{background:rgba(23,40,31,.3);border-radius:2px}
+.v-reasoning{font-size:.75rem;background:rgba(232,163,61,.18);border:1px solid rgba(232,163,61,.35);border-radius:6px;padding:4px 8px;color:var(--ink);line-height:1.35;margin-bottom:2px}
+.vocab-back .v-def{font-size:.81rem;color:var(--ink);line-height:1.4;font-weight:500}
+.vocab-back .v-ex{font-size:.74rem;color:var(--ink);font-style:italic;opacity:.82;border-top:1px solid rgba(23,40,31,.2);padding-top:5px;margin-top:2px}
+.vocab-back .v-btns{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-shrink:0}
+.vocab-back .v-btns button{flex:1;padding:7px 4px;border-radius:100px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:.72rem;transition:all .18s;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.v-got{background:var(--leaf);color:#fff}
+.v-got:hover{background:#5fa85a}
+.v-still{background:rgba(23,40,31,.12);color:var(--ink);border:1px solid rgba(23,40,31,.22)!important}
+.v-still:hover{background:rgba(23,40,31,.22)}
+.vocab-card.mastered .vocab-front{border-color:var(--leaf);background:rgba(122,184,115,.12)}
+.vocab-card.mastered .v-word{color:var(--leaf)}
+
+/* GLOSSARY MODAL */
+.gloss-search{width:100%;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:100px;padding:10px 18px;color:var(--cream-text);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;margin-bottom:14px}
+.gloss-search:focus{border-color:var(--accent)}
+.gloss-list{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow-y:auto}
+.gloss-list::-webkit-scrollbar{width:6px}
+.gloss-list::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:3px}
+.gloss-row{background:var(--bg-night2);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.gloss-emoji{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.gloss-word{font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--cream-text)}
+.gloss-def{font-size:.82rem;color:var(--cream-dim);margin-top:2px;line-height:1.4}
+.gloss-ex{font-size:.76rem;color:var(--accent);font-style:italic;margin-top:3px}
+.gloss-row.mastered .gloss-word::after{content:" ✅";font-size:.75rem}
+
+/* SPELL BEE */
+.spell-audio-box{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:24px 20px;text-align:center;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.speaker-btn{background:var(--accent);color:var(--bg-night2);border:none;border-radius:100px;padding:12px 28px;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.15rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all .2s;box-shadow:0 4px 16px rgba(122,184,115,.25)}
+.speaker-btn:hover{transform:scale(1.04);background:#9ade93}
+.speaker-btn:active{transform:scale(0.98)}
+.speaker-icon-lg{font-size:1.5rem}
+.spell-clue-box{background:rgba(232,163,61,.12);border:1.5px solid rgba(232,163,61,.3);border-radius:var(--radius);padding:14px 18px;font-size:.92rem;color:var(--cream-text);line-height:1.5;margin-bottom:16px}
+.spell-input-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px}
+.spell-input{background:var(--bg-night2);border:2px solid var(--panel-line);border-radius:100px;padding:10px 24px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;width:100%;max-width:340px;text-align:center;outline:none;transition:border-color .2s}
+.spell-input:focus{border-color:var(--accent)}
+.spell-input.correct{border-color:var(--leaf);color:var(--leaf)}
+.spell-input.wrong{border-color:var(--berry);color:var(--berry)}
+
+/* KID KEYBOARD */
+.kid-keyboard-wrap{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:12px 10px;margin:10px auto 4px;max-width:480px;text-align:center}
+.kid-keyboard-title{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.kid-keyboard{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;user-select:none}
+.key-btn{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:8px;width:36px;height:40px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;color:var(--cream-text);cursor:pointer;transition:all .15s;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.key-btn:hover{background:var(--accent);color:var(--bg-night2);border-color:var(--accent);transform:scale(1.1);z-index:2}
+.key-btn:active{transform:scale(0.96)}
+.key-btn.key-wide{width:72px;font-size:.82rem}
+.key-btn.key-action{background:rgba(232,163,61,.22);border-color:rgba(232,163,61,.5);color:var(--amber)}
+.key-btn.key-action:hover{background:var(--amber);color:var(--bg-night2)}
+
+/* CUSTOM BUILDER MODAL */
+.custom-modal{max-width:720px;max-height:85vh;overflow-y:auto}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--cream-dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.form-control{width:100%;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:8px 12px;color:var(--cream-text);font-family:'Inter',sans-serif;font-size:.9rem;outline:none}
+.form-control:focus{border-color:var(--accent)}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.form-row .form-group{flex:1;min-width:140px}
+.q-build-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:14px;margin-bottom:14px;position:relative}
+.q-build-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--panel-line)}
+.q-build-num{font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--accent)}
+.tab-action-btn{background:none;border:none;color:var(--cream-dim);cursor:pointer;font-size:.8rem;padding:2px 4px;border-radius:4px}
+.tab-action-btn:hover{color:var(--berry)}
+
+/* PART 5 STUDY & QA STYLES */
+.study-nav-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.study-nav-btn{flex:1;min-width:140px;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 14px;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;text-align:center}
+.study-nav-btn:hover{border-color:var(--accent);color:var(--cream-text)}
+.study-nav-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg-night2)}
+.study-block{display:none;animation:fadeIn .25s ease}
+.study-block.active{display:block}
+.study-topic-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.study-topic-card h4{font-family:'Baloo 2',cursive;font-size:1.15rem;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.study-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.study-bullets li{position:relative;padding-left:22px;font-size:.9rem;line-height:1.5;color:var(--cream-text)}
+.study-bullets li::before{content:'✦';position:absolute;left:0;top:0;color:var(--amber);font-size:.8rem}
+.qa-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.qa-card:hover{border-color:var(--accent)}
+.qa-header{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(27,55,48,.4)}
+.qa-q-text{font-weight:700;font-size:.92rem;color:var(--cream-text);line-height:1.4}
+.qa-badge{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(122,184,115,.15);border:1px solid rgba(122,184,115,.3);color:var(--accent);white-space:nowrap}
+.qa-toggle-icon{font-size:.9rem;color:var(--amber);transition:transform .25s;flex-shrink:0}
+.qa-card.open .qa-toggle-icon{transform:rotate(180deg)}
+.qa-body{display:none;padding:16px 18px;border-top:1px solid var(--panel-line);background:var(--panel);font-size:.88rem;line-height:1.6;color:var(--cream-text)}
+.qa-card.open .qa-body{display:block;animation:fadeIn .25s ease}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px 16px;border-top:1px solid var(--panel-line);color:var(--cream-dim);font-size:.82rem;margin-top:40px}
+.footer a{color:var(--berry);text-decoration:none;font-weight:600}
+.footer a:hover{text-decoration:underline}
+.divider{border:none;border-top:1.5px solid var(--panel-line);margin:8px 0}
+@media(max-width:600px){.game-card{padding:20px 16px}.badge-grid{justify-content:center}}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:var(--bg-night)}
+::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:4px}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">🌍 Social Studies · Grade 4 Cambridge</div>
+    <div style="margin-bottom:14px">
+      <svg width="68" height="68" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" fill="#1b3730" stroke="#2c4e44" stroke-width="2"/>
+        <circle cx="32" cy="32" r="22" fill="none" stroke="#2c4e44" stroke-width="1" stroke-dasharray="3 4"/>
+        <polygon points="32,10 35,30 32,28 29,30" fill="#7ab873"/>
+        <polygon points="32,54 29,34 32,36 35,34" fill="#d1566a"/>
+        <polygon points="10,32 30,29 28,32 30,35" fill="#eef1e6"/>
+        <polygon points="54,32 34,35 36,32 34,29" fill="#eef1e6"/>
+        <circle cx="32" cy="32" r="4" fill="#e8a33d"/>
+        <text x="32" y="8" text-anchor="middle" fill="#7ab873" font-size="6" font-weight="bold" font-family="Inter,sans-serif">N</text>
+        <text x="32" y="61" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">S</text>
+        <text x="8" y="34" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">W</text>
+        <text x="57" y="34" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">E</text>
+      </svg>
+    </div>
+    <h1>Earth Domains <span>Expedition</span></h1>
+    <p class="hero-sub">Explore the Four Realms of Planet Earth 🪨💧🌬️🌿</p>
+    <div class="name-row">
+      <label for="explorerNameInput">🧭 Explorer's Name:</label>
+      <input type="text" id="explorerNameInput" placeholder="Enter your name…" maxlength="24" autocomplete="off"/>
+      <button class="btn btn-primary btn-sm" id="startBtn">Start Expedition!</button>
+    </div>
+    <div style="font-size:.78rem;color:var(--cream-dim)" id="welcomeMsg"></div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats" id="statsStrip">
+  <div class="stat-cell"><span class="stat-val" id="statScore">0</span><span class="stat-lbl">🌍 Score</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statStreak">0🔥</span><span class="stat-lbl">Streak</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statSolved">0</span><span class="stat-lbl">Completed</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statBadges">0/5</span><span class="stat-lbl">Badges</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statDayStreak">1</span><span class="stat-lbl">Day Streak 📅</span></div>
+</div>
+
+<main class="container">
+
+  <!-- PART 1: GAME -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Part 1 · The Domain Quest</div>
+        <div class="section-sub">Three trails · Three sets each · Difficulty grows as you advance!</div>
+      </div>
+    </div>
+
+    <div class="level-tabs" id="levelTabs">
+      <div class="level-tab active" data-level="0" id="tab0">
+        🌋 Trail 1<div class="tab-sub">Lithosphere &amp; Hydro</div><div class="stars" id="tabStars0">☆☆☆</div>
+      </div>
+      <div class="level-tab" data-level="1" id="tab1">
+        🌬️ Trail 2<div class="tab-sub">Atmosphere</div><div class="stars" id="tabStars1">☆☆☆</div>
+      </div>
+      <div class="level-tab" data-level="2" id="tab2">
+        🌿 Trail 3<div class="tab-sub">Biosphere &amp; Mix</div><div class="stars" id="tabStars2">☆☆☆</div>
+      </div>
+    </div>
+
+    <!-- SET TABS ROW -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <div class="set-tabs" id="setTabs" style="flex:1;margin-top:0"></div>
+      <button class="btn btn-secondary btn-sm" id="openCustomBuilderBtn" style="white-space:nowrap;padding:7px 14px">➕ Create Custom Set</button>
+    </div>
+
+    <div class="game-card" style="margin-top:14px" id="gameCard">
+      <div id="levelCompleteScreen" class="level-complete">
+        <div style="font-size:3rem" id="lcEmoji">🎉</div>
+        <div class="lc-title" id="lcTitle">Set Complete!</div>
+        <div class="lc-stars" id="lcStars">⭐⭐⭐</div>
+        <div class="lc-sub" id="lcSub">Well done, Explorer!</div>
+        <div class="btn-row" style="justify-content:center;margin-top:14px">
+          <button class="btn btn-primary" id="nextLevelBtn">Next →</button>
+          <button class="btn btn-secondary" id="replayBtn">Replay 🔁</button>
+        </div>
+      </div>
+      <div id="questionArea">
+        <div class="game-type-badge" id="gameTypeBadge">🎯 Challenge</div>
+        <div class="q-counter" id="qCounter">Question 1 of 5</div>
+        <div class="prompt-box" id="questionPrompt">Press "Start Expedition!" above to begin.</div>
+        <div id="answerArea"></div>
+        <div class="feedback-banner" id="feedbackBanner">
+          <span class="feedback-icon" id="feedbackIcon"></span>
+          <div><div id="feedbackMsg"></div><div class="feedback-explanation" id="feedbackExp"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-hint" id="hintBtn">💡 Hint</button>
+          <button class="btn btn-primary" id="nextBtn" style="display:none">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2: BADGES -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Part 2 · Explorer Badges</div>
+        <div class="section-sub">Earn all 5 badges to become a Master Geo-Explorer!</div>
+      </div>
+    </div>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <!-- PART 3: GLOSSARY -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Part 3 · Explorer's Glossary</div>
+        <div class="section-sub">Tap a card to flip it · Mark what you know!</div>
+      </div>
+    </div>
+    <div class="vocab-progress-row">
+      <div class="vocab-prog-bar-wrap"><div class="vocab-prog-bar" id="vocabProgBar" style="width:0%"></div></div>
+      <span class="vocab-prog-label" id="vocabProgLabel">0 / 12 mastered</span>
+      <button class="btn btn-secondary btn-sm" id="openGlossaryBtn">📖 Full Glossary</button>
+    </div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- PART 4: SPELL BEE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Part 4 · Explorer's Spell Bee 🐝</div>
+        <div class="section-sub">Listen to the word pronunciation, read the clue, and test your spelling!</div>
+      </div>
+    </div>
+
+    <div class="game-card" id="spellBeeCard">
+      <div id="spellCompleteScreen" class="level-complete">
+        <div style="font-size:3.2rem">🏆🐝</div>
+        <div class="lc-title" id="spellCompleteTitle">Spell Bee Champion!</div>
+        <div class="lc-stars" id="spellCompleteStars">⭐⭐⭐</div>
+        <div class="lc-sub" id="spellCompleteSub">You spelled all vocabulary words!</div>
+        <div class="btn-row" style="justify-content:center;margin-top:14px">
+          <button class="btn btn-primary" id="replaySpellBtn">Play Again 🔁</button>
+        </div>
+      </div>
+
+      <div id="spellQuestionArea">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div class="game-type-badge">🐝 Spell Bee Quest</div>
+          <div class="q-counter" id="spellCounter">Word 1 of 12</div>
+        </div>
+
+        <div class="spell-audio-box">
+          <button class="speaker-btn" id="listenBtn" type="button">
+            <span class="speaker-icon-lg">🔊</span>
+            <span>Click to Listen</span>
+          </button>
+          <div style="font-size:.78rem;color:var(--cream-dim)">Tap speaker to hear the word pronounced clearly</div>
+        </div>
+
+        <div class="spell-clue-box">
+          <strong>💡 Clue:</strong> <span id="spellClueText">Definition goes here...</span>
+        </div>
+
+        <div class="spell-input-wrap">
+          <input type="text" id="spellInput" class="blank-input spell-input" placeholder="Tap keys below or type…" autocomplete="off" spellcheck="false"/>
+          <div class="kid-keyboard-wrap">
+            <div class="kid-keyboard-title">⌨️ Explorer's Touch Keyboard (A–Z)</div>
+            <div class="kid-keyboard" id="kidKeyboard"></div>
+          </div>
+        </div>
+
+        <div class="feedback-banner" id="spellFeedbackBanner">
+          <span class="feedback-icon" id="spellFeedbackIcon"></span>
+          <div>
+            <div id="spellFeedbackMsg"></div>
+            <div class="feedback-explanation" id="spellFeedbackExp"></div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:center;margin-top:20px">
+          <button class="btn btn-secondary" id="repeatBtn" type="button">🔊 Repeat Word</button>
+          <button class="btn btn-primary" id="checkSpellBtn" type="button">Check Spelling ✔</button>
+          <button class="btn btn-primary" id="nextSpellBtn" type="button" style="display:none">Next Word →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 5: REVISION NOTES & PRACTICE Q&A -->
+  <div class="section" id="part5StudySection">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Part 5 · Explorer's Study Guide &amp; Q&amp;A 📚</div>
+        <div class="section-sub">5–10 Key Points per topic + Practice Exam Q&amp;A for writing tests</div>
+      </div>
+    </div>
+
+    <div class="study-nav-tabs">
+      <button class="study-nav-btn active" id="btnStudyNotes" onclick="switchStudyTab('notes')">📌 Key Points (6 Topics)</button>
+      <button class="study-nav-btn" id="btnStudyQa" onclick="switchStudyTab('qa')">❓ Practice Q&amp;A Collection</button>
+    </div>
+
+    <!-- TAB 1: KEY POINTS -->
+    <div class="study-block active" id="blockStudyNotes">
+      <div class="study-topic-card">
+        <h4>🌐 1. Introduction to Earth's Domains</h4>
+        <ul class="study-bullets">
+          <li><strong>Four Domains (Spheres):</strong> Earth consists of 4 main interconnected realms: <em>Lithosphere</em> (land), <em>Hydrosphere</em> (water), <em>Atmosphere</em> (air), and <em>Biosphere</em> (life).</li>
+          <li><strong>Interdependence:</strong> All living and non-living elements depend on each other for survival (e.g. air to breathe, water to drink, soil to grow food).</li>
+          <li><strong>The 'Blue Planet':</strong> Water covers nearly <strong>71%</strong> of Earth's surface, giving Earth its blue appearance from space.</li>
+          <li><strong>System Unity:</strong> Non-living spheres work together to create the exact conditions required to support living organisms.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🪨 2. Lithosphere (Land &amp; Earth's Layers)</h4>
+        <ul class="study-bullets">
+          <li><strong>Definition:</strong> The rocky, rigid outermost shell of the Earth consisting of crust and upper mantle.</li>
+          <li><strong>Three Main Layers:</strong> Earth is divided into <strong>Crust</strong> (outer thinnest), <strong>Mantle</strong> (middle), and <strong>Core</strong> (innermost).</li>
+          <li><strong>The Crust:</strong> Thicker under land (continents) and thinner under ocean floors.</li>
+          <li><strong>The Core Division:</strong> Divided into liquid outer core and solid inner core.</li>
+          <li><strong>Why Inner Core is Solid:</strong> Reaches <strong>~6,000 °C</strong>, but remains solid due to the tremendous force and pressure exerted by upper layers.</li>
+          <li><strong>Natural Wealth:</strong> Provides rocks, minerals, fertile soil for agriculture, and land for human habitats.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>💧 3. Hydrosphere (Water &amp; Water Cycle)</h4>
+        <ul class="study-bullets">
+          <li><strong>Definition:</strong> The realm of water covering ~71% of Earth's surface.</li>
+          <li><strong>Water Ratio:</strong> <strong>97%</strong> is salty ocean water; only <strong>3%</strong> is freshwater fit for consumption.</li>
+          <li><strong>Freshwater Sources:</strong> Rivers, lakes, glaciers, snow caps, and underground reservoirs called <em>aquifers</em>.</li>
+          <li><strong>The Water Cycle Steps:</strong> 
+            <br>• <em>Evaporation &amp; Transpiration:</em> Sun turns water into vapour (from water bodies &amp; plant leaves).
+            <br>• <em>Condensation:</em> Vapour rises and cools to form cloud droplets.
+            <br>• <em>Precipitation:</em> Drops fall as rain or snow.
+            <br>• <em>Runoff/Groundwater:</em> Flows back to rivers or soaks into underground aquifers.
+          </li>
+          <li><strong>Ocean Currents:</strong> Regulate global climate and support marine ecosystems.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🌬️ 4. Atmosphere (Air &amp; Gas Composition)</h4>
+        <ul class="study-bullets">
+          <li><strong>Definition:</strong> The protective blanket of air surrounding the Earth.</li>
+          <li><strong>Gas Composition:</strong> 
+            <strong>78% Nitrogen</strong> (soil fertility), 
+            <strong>20.9% Oxygen</strong> (breathing), 
+            <strong>0.93% Argon</strong>, 
+            <strong>0.03% Carbon Dioxide</strong> (plant food/photosynthesis), and 0.17% other gases.</li>
+          <li><strong>Gigantic Filter:</strong> Blocks out harmful ultraviolet (UV) radiation from the Sun.</li>
+          <li><strong>Temperature Regulator:</strong> Water vapour traps heat so Earth stays comfortably warm.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🌿 5. Biosphere (Zone of Life &amp; Ecosystems)</h4>
+        <ul class="study-bullets">
+          <li><strong>Definition:</strong> The narrow zone where lithosphere, hydrosphere, and atmosphere meet to support life.</li>
+          <li><strong>Scope:</strong> Encompasses all plants, animals, humans, and micro-organisms.</li>
+          <li><strong>Habitat:</strong> Specific natural living place of an organism (e.g. forest, ocean, desert).</li>
+          <li><strong>Ecosystem:</strong> A functional community where living beings interact with each other and non-living surroundings.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🛡️ 6. Environmental Protection &amp; Deforestation</h4>
+        <ul class="study-bullets">
+          <li><strong>Human Impact:</strong> Pollution and tree cutting damage the delicate biosphere balance.</li>
+          <li><strong>Deforestation Effects:</strong> Destroys animal habitats, reduces food supplies, and leads to rampant floods &amp; soil erosion.</li>
+          <li><strong>Action Plan:</strong> Save water, plant trees, prevent air/water pollution, and protect wildlife habitats!</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 2: QA COLLECTION -->
+    <div class="study-block" id="blockStudyQa">
+      <div style="font-size:.85rem;color:var(--cream-dim);margin-bottom:14px">Tap any question to toggle the model answer! 📖</div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q1. What is meant by the 'Domains of the Earth'?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">1-2 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Domains (or spheres) are the main components that make up the Earth system. There are four domains: Lithosphere (land), Hydrosphere (water), Atmosphere (air), and Biosphere (life).
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q2. Why is the inner core of the Earth solid even though the temperature is around 6,000 °C?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Ex</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Even though the inner core reaches ~6,000 °C, it remains <strong>solid</strong> because of the <strong>immense force and pressure</strong> exerted on it by all the heavy upper layers (crust, mantle, outer core) pressing inwards.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q3. Why is the atmosphere called a 'gigantic filter' or 'protective blanket'?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">2-3 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> The atmosphere envelops the Earth like a blanket. It acts as a gigantic filter by absorbing and keeping out harmful ultraviolet (UV) radiation from the Sun, while trapping enough heat to keep Earth at a liveable temperature.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q4. List the four domains of the Earth and explain what each domain represents.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Essay / 5 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>1. <strong>Lithosphere:</strong> Solid rocky outer shell of landforms, soil, and rocks (crust and upper mantle).
+          <br>2. <strong>Hydrosphere:</strong> Realm of water including oceans, rivers, lakes, glaciers, and aquifers (covers 71% of Earth).
+          <br>3. <strong>Atmosphere:</strong> Envelope of air composed of 78% Nitrogen, ~21% Oxygen, CO2, and water vapour.
+          <br>4. <strong>Biosphere:</strong> Zone of life where land, water, and air meet to support plants, animals, and humans.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q5. Explain the main steps involved in the Water Cycle.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Ex</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>• <strong>Evaporation &amp; Transpiration:</strong> Sun heats liquid water turning it to vapour; plants release vapour through leaves.
+          <br>• <strong>Condensation:</strong> Vapour rises, cools down, and forms cloud droplets.
+          <br>• <strong>Precipitation:</strong> Droplets combine and fall back as rain or snow.
+          <br>• <strong>Runoff &amp; Groundwater:</strong> Rainwater flows into rivers or soaks into underground aquifers.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q6. "Life on Earth would not be possible without the atmosphere." Justify this statement.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Ex</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>1. <strong>Breathing Gases:</strong> Provides Oxygen for animals/humans and Carbon Dioxide for plant photosynthesis.
+          <br>2. <strong>Radiation Shield:</strong> Filters out dangerous UV rays from the Sun.
+          <br>3. <strong>Climate &amp; Temp Control:</strong> Traps heat so Earth stays liveable day and night.
+          <br>4. <strong>Water Supply:</strong> Water vapour in the atmosphere forms clouds and rain to supply freshwater.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q7. What is deforestation and how does it harm the biosphere?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">3-4 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Deforestation is the large-scale cutting or clearing of forests.
+          <br><strong>Harmful Impacts:</strong>
+          <br>• Destroys wildlife habitats and removes animal food supply.
+          <br>• Causes severe soil erosion, mudflows, and rampant flash floods.
+          <br>• Increases carbon dioxide in the air, accelerating climate warming.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>🌍 Earth Domains Expedition · Cambridge Grade 4 Social Studies</p>
+  <p style="margin-top:6px"><a href="#" id="resetLink">⚠️ Reset All Progress</a></p>
+</footer>
+
+<!-- HINT MODAL -->
+<div class="modal-overlay" id="hintModal">
+  <div class="modal">
+    <button class="modal-close" id="hintModalClose">✕</button>
+    <h3>💡 Explorer's Hint</h3>
+    <ul class="hint-list" id="hintList"></ul>
+  </div>
+</div>
+
+<!-- GLOSSARY MODAL -->
+<div class="modal-overlay" id="glossaryModal">
+  <div class="modal" style="max-width:580px">
+    <button class="modal-close" id="glossaryClose">✕</button>
+    <h3>📖 Full Explorer's Glossary</h3>
+    <input class="gloss-search" id="glossSearch" placeholder="Search a word…" autocomplete="off"/>
+    <div class="gloss-list" id="glossList"></div>
+  </div>
+</div>
+
+<!-- CUSTOM SET BUILDER MODAL -->
+<div class="modal-overlay" id="customSetModal">
+  <div class="modal custom-modal">
+    <button class="modal-close" id="customSetClose">✕</button>
+    <h3 id="customSetModalTitle">➕ Create Custom Question Set</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customTrailSelect">Select Trail</label>
+        <select id="customTrailSelect" class="form-control">
+          <option value="0">🌋 Trail 1 · Lithosphere & Hydro</option>
+          <option value="1">🌬️ Trail 2 · Atmosphere</option>
+          <option value="2">🌿 Trail 3 · Biosphere & Mix</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="customSetName">Set Title</label>
+        <input type="text" id="customSetName" class="form-control" placeholder="e.g. Volcano Quest" maxlength="30"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customSetDesc">Short Description</label>
+        <input type="text" id="customSetDesc" class="form-control" placeholder="e.g. Magma & Eruptions" maxlength="40"/>
+      </div>
+      <div class="form-group">
+        <label for="customBadgeName">Badge Name</label>
+        <input type="text" id="customBadgeName" class="form-control" placeholder="e.g. Magma Master" maxlength="25"/>
+      </div>
+      <div class="form-group" style="max-width:90px">
+        <label for="customBadgeEmoji">Badge Emoji</label>
+        <input type="text" id="customBadgeEmoji" class="form-control" placeholder="🌋" maxlength="4" style="text-align:center"/>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:14px 0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h4 style="font-family:'Baloo 2',cursive;color:var(--cream-text)">Questions (1 to 5)</h4>
+      <button class="btn btn-secondary btn-sm" id="addQuestionBtn" type="button">➕ Add Question</button>
+    </div>
+
+    <div id="customQuestionsContainer"></div>
+
+    <div class="btn-row" style="justify-content:space-between;margin-top:20px">
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-secondary btn-sm" id="exportCustomBtn" type="button">📤 Export JSON</button>
+        <button class="btn btn-secondary btn-sm" id="importCustomBtn" type="button">📥 Import JSON</button>
+      </div>
+      <button class="btn btn-primary" id="saveCustomSetBtn" type="button">💾 Save Set &amp; Badge</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ──────────── VOCAB DATA ──────────── */
+const VOCAB=[
+  {id:'v1',word:'Lithosphere',emoji:'🪨',reasoning:'"Lithos" is Greek for "stone/rock" + "Sphere" = Zone of Rocks!',definition:'The rocky outer layer of the Earth, made up of the crust and the upper part of the mantle — it is the domain of land.',example:'We live on the lithosphere, which is the solid, rocky shell of our planet.'},
+  {id:'v2',word:'Hydrosphere',emoji:'💧',reasoning:'"Hydro" is Greek for "water" (like hydration!) + "Sphere" = Zone of Water!',definition:'All the water found on, under, and above the Earth — including oceans, rivers, lakes, glaciers, aquifers and water vapour.',example:'The hydrosphere covers nearly 71 per cent of the Earth\'s surface, which is why Earth looks blue from space.'},
+  {id:'v3',word:'Atmosphere',emoji:'🌬️',reasoning:'"Atmos" is Greek for "vapour/air" + "Sphere" = Blanket of Air!',definition:'The layer of colourless, odourless gases (nitrogen, oxygen, carbon dioxide and more) that wraps around the Earth like a blanket.',example:'The atmosphere protects us from the harmful rays of the Sun and lets us breathe.'},
+  {id:'v4',word:'Biosphere',emoji:'🌿',reasoning:'"Bio" is Greek for "life" (like biology!) + "Sphere" = Zone of Life!',definition:'The zone on Earth where all living things — plants, animals and people — can exist, overlapping land, water and air.',example:'Cutting down forests harms the biosphere by destroying the habitats of thousands of animals.'},
+  {id:'v5',word:'Crust',emoji:'🌐',reasoning:'Just like the hard outer crust on a loaf of bread — Earth\'s outermost shell!',definition:'The thin, outermost layer of the Earth made of rocks and soil; thicker under continents, thinner under oceans.',example:'The crust is the layer we live on and where we find minerals and soil.'},
+  {id:'v6',word:'Mantle',emoji:'🔥',reasoning:'A "mantle" means a cloak or blanket wrapping around something (the core)!',definition:'The thick layer of rock between the Earth\'s crust and core; it becomes more liquid-like deeper down due to extreme heat.',example:'The mantle is thicker than the crust, but thinner than the core.'},
+  {id:'v7',word:'Core',emoji:'⚡',reasoning:'"Core" means the hard inner center of something (like an apple core)!',definition:'The innermost part of the Earth: the outer core is liquid, while the inner core is solid due to immense pressure.',example:'The inner core stays solid even at 6,000°C because the pressure from above is enormous.'},
+  {id:'v8',word:'Aquifer',emoji:'🌊',reasoning:'"Aqua" is Latin for "water" + "fer" means "to carry" = Water Carrier!',definition:'An underground layer of porous rock or soil that stores and carries groundwater — an important source of drinking water.',example:'Many villages pump drinking water from aquifers deep below the ground.'},
+  {id:'v9',word:'Water Cycle',emoji:'♻️',reasoning:'"Cycle" comes from circle — water moves around in a continuous circle!',definition:'The continuous movement of water — evaporating from oceans, rising as vapour, condensing into clouds and falling as rain or snow.',example:'The water cycle brings rainfall to farms during the monsoon every year.'},
+  {id:'v10',word:'Evaporation',emoji:'☀️',reasoning:'Contains the word "vapour" — turning liquid water into invisible vapour!',definition:'The process by which liquid water is heated by the Sun and turns into water vapour that rises into the atmosphere.',example:'Puddles disappear after sunshine because of evaporation.'},
+  {id:'v11',word:'Condensation',emoji:'☁️',reasoning:'"Dense" means packed close together — water vapour cools and comes close together into droplets!',definition:'The process where water vapour cools down and turns back into tiny water droplets — this is how clouds form.',example:'Condensation happens when warm air hits a cold surface, like water drops forming on a cold glass.'},
+  {id:'v12',word:'Ecosystem',emoji:'🌍',reasoning:'"Eco" is Greek for "home/household" + System = All living & non-living things in a home working together!',definition:'A community of living things together with their non-living surroundings (water, air, soil), all working as one unit.',example:'A coral reef is a rich underwater ecosystem home to thousands of different creatures.'},
+];
+
+/* ──────────── QUESTION DATA ──────────── */
+const LEVELS=[
+  {
+    name:'Trail 1 · Rocky & Watery Realms',
+    sets:[
+      /* ── SET 1 · BASE CAMP — Direct Definitions ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is the lithosphere?',opts:['The layer of water around the Earth','The rocky outer layer of the Earth made of crust and mantle','The layer of gases surrounding the Earth','The zone where all living things exist'],ans:1,exp:'The Lithosphere is the solid, rocky outer layer of Earth. It is made of the crust (outermost) and the upper part of the mantle. The word "lithos" means stone in Greek!'},
+          {type:'tf',q:'True or False: The hydrosphere includes all water found on, under and above the Earth — such as oceans, rivers, lakes, glaciers and water vapour.',ans:true,exp:'TRUE! The hydrosphere is the complete water domain of Earth. It covers oceans, rivers, lakes, underground water (aquifers), glaciers and even water vapour in the air.'},
+          {type:'mcq',q:'Which TWO parts make up the lithosphere?',opts:['Crust and inner core','Crust and upper mantle','Mantle and outer core','Outer core and inner core'],ans:1,exp:'The Lithosphere = Crust + Upper Mantle. These two rocky layers form the rigid outer shell of the Earth that we live on. Below them is the rest of the mantle and then the core.'},
+          {type:'tf',q:'True or False: Ocean water is salty, while water in rivers and lakes is freshwater.',ans:true,exp:'TRUE! About 97% of Earth\'s water is salty ocean water. Only about 3% is freshwater — found in rivers, lakes and glaciers. Most of our drinking water comes from this small freshwater supply!'},
+          {type:'mcq',q:'What is the innermost layer of the Earth called?',opts:['Crust','Mantle','Core','Lithosphere'],ans:2,exp:'The Core is the very centre of the Earth. It has two parts: the Outer Core (liquid, made of iron and nickel) and the Inner Core (solid, because of immense pressure). Temperatures there reach nearly 6,000°C!'},
+        ]
+      },
+      /* ── SET 2 · RIDGE — Application ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'fill',q:'The three layers of Earth from outside to inside are: crust, mantle, and ___.',ans:'core',accepts:['core'],exp:'Think of Earth like a boiled egg: the shell is the crust, the white is the mantle, and the yolk is the core. The crust is thinnest, and the core is at the very centre — the hottest part!'},
+          {type:'match',q:'Match each type of water in the hydrosphere to where it is found on Earth.',pairs:[{term:'Saltwater',def:'Oceans and seas'},{term:'Freshwater lakes',def:'Inland water bodies like Dal Lake'},{term:'Glaciers',def:'Frozen water on mountains and poles'},{term:'Groundwater',def:'Water stored underground in aquifers'}],exp:'The hydrosphere contains water in many forms. We use freshwater (rivers, lakes, groundwater) for drinking and farming. Glaciers are huge stores of frozen freshwater that melt slowly over time.'},
+          {type:'mcq',q:'The crust is THICKER under continents and THINNER under oceans. This shows that the crust does NOT have a single uniform thickness. Which layer lies directly below the crust?',opts:['The inner core','The outer core','The mantle','The biosphere'],ans:2,exp:'The Mantle lies directly below the crust. It is much thicker than the crust — about 2,900 km thick! The upper mantle is solid and part of the lithosphere, while the deeper mantle can flow very slowly like thick toffee.'},
+          {type:'tf',q:'True or False: Freshwater is stored in the oceans, while saltwater is found in rivers and underground.',ans:false,exp:'FALSE — it is the opposite! Oceans hold saltwater (about 97% of all water). Rivers, lakes, glaciers and groundwater are freshwater — these are the sources we use for drinking and farming.'},
+          {type:'fill',q:'Water is constantly moving — evaporating from oceans, rising as vapour, condensing into clouds and falling back as rain. This continuous movement is called the water ___.',ans:'cycle',accepts:['cycle'],exp:'The Water Cycle keeps water moving continuously through the hydrosphere, atmosphere, lithosphere and biosphere. Without it, rain would stop and life on land could not survive!'},
+        ]
+      },
+      /* ── SET 3 · SUMMIT — Scenario & Inference ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'Riya is digging in her garden and hits solid rock after a few metres. Which domain of the Earth is she exploring right now?',opts:['Hydrosphere — the water domain','Atmosphere — the air domain','Lithosphere — the land domain','Biosphere — the life zone'],ans:2,exp:'The Lithosphere is the rocky, rigid outer layer of Earth made of the crust and upper mantle. When we dig into the ground, we are moving through the lithosphere!'},
+          {type:'tf',q:'Arjun says: "The layer of Earth I walk on every day is also the thickest layer inside the Earth." Is Arjun correct?',ans:false,exp:'Arjun is WRONG! The crust (which we walk on) is actually the THINNEST layer — like the skin of an apple. The mantle is the thickest layer inside the Earth.'},
+          {type:'fill',q:'If you look at Earth from space, it appears mostly blue. This is because the hydrosphere covers nearly ___ per cent of Earth\'s surface.',ans:'71',accepts:['71','seventy-one','seventy one'],exp:'About 71% of Earth is covered by water — that is why astronauts call our planet the "blue planet"! The hydrosphere includes oceans, rivers, lakes and even water vapour.'},
+          {type:'match',q:'A scientist describes the layers of Earth from outside to inside. Help match each layer to its clue.',pairs:[{term:'Crust',def:'Thinnest layer — where we live'},{term:'Mantle',def:'Thick, hot rock between crust and core'},{term:'Inner Core',def:'Solid ball — kept solid by huge pressure'},{term:'Outer Core',def:'Liquid metal surrounding the centre'}],exp:'From outside to inside: Crust → Mantle → Outer Core → Inner Core. The deeper you go, the hotter and the higher the pressure — the inner core stays solid because of the weight of all the layers above it!'},
+          {type:'mcq',q:'A farmer\'s village has no river nearby but still gets water from deep wells. What is MOST LIKELY providing this underground water?',opts:['Glaciers on mountain peaks','Aquifers — underground water stores in rock','Ocean currents nearby','Condensation from clouds'],ans:1,exp:'Aquifers are underground layers of porous rock or soil that store and carry water. Many villages depend on them for drinking water when rivers are far away.'},
+        ]
+      },
+    ]
+  },
+  {
+    name:'Trail 2 · The Air Domain',
+    sets:[
+      /* ── SET 1 · BASE CAMP — Direct Definitions ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is the atmosphere?',opts:['The rocky outer layer of the Earth','The layer of water covering the Earth','The layer of gases that surrounds the Earth','The zone where all life exists'],ans:2,exp:'The Atmosphere is the blanket of gases surrounding the Earth. It is colourless and odourless and contains nitrogen (78%), oxygen (20.9%), carbon dioxide and other gases. Without it, there would be no air to breathe!'},
+          {type:'tf',q:'True or False: The atmosphere contains gases such as nitrogen, oxygen and carbon dioxide.',ans:true,exp:'TRUE! The atmosphere is a mixture of many gases. The main ones are Nitrogen (78%), Oxygen (20.9%), and smaller amounts of Carbon Dioxide, Argon and Water Vapour. Together they make air!'},
+          {type:'mcq',q:'Which gas in the atmosphere do humans need to breathe in order to stay alive?',opts:['Nitrogen','Carbon Dioxide','Argon','Oxygen'],ans:3,exp:'Oxygen makes up about 20.9% of the atmosphere. Our body needs oxygen to release energy from food — a process called respiration. Without oxygen, we would not be able to survive for more than a few minutes!'},
+          {type:'tf',q:'True or False: The atmosphere is brightly coloured and you can clearly see it from the ground.',ans:false,exp:'FALSE! The atmosphere is colourless and odourless — you cannot see or smell it normally. However, when sunlight passes through it at sunrise or sunset, we see beautiful colours because of how light bends through the atmosphere.'},
+          {type:'mcq',q:'What is the water cycle?',opts:['The movement of rocks from mountains to rivers','The continuous movement of water from Earth to atmosphere and back','The way that plants grow near water','The journey of fish through rivers and oceans'],ans:1,exp:'The Water Cycle is the never-ending journey of water. Water evaporates from oceans → rises as vapour → condenses into clouds → falls as rain or snow → flows back to oceans. The atmosphere plays a crucial role by holding water vapour!'},
+        ]
+      },
+      /* ── SET 2 · RIDGE — Application ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'fill',q:'Nitrogen makes up about ___ per cent of the Earth\'s atmosphere — the largest portion of any gas.',ans:'78',accepts:['78','seventy-eight','seventy eight'],exp:'Nitrogen = 78% of the atmosphere. Even though we don\'t breathe nitrogen directly, it dilutes oxygen so it is not too strong for our lungs, and it makes soil fertile — essential for plants to grow!'},
+          {type:'match',q:'Match each atmospheric gas to its percentage (amount) in the air.',pairs:[{term:'Nitrogen',def:'78% — the most abundant gas'},{term:'Oxygen',def:'20.9% — the gas we breathe'},{term:'Carbon Dioxide',def:'0.04% — used by plants to make food'},{term:'Water Vapour',def:'Varies — forms clouds and rain'}],exp:'These four gases make up most of Earth\'s atmosphere. Nitrogen and Oxygen together make up over 99% of the air. The tiny amount of CO₂ is incredibly important for plant life and the greenhouse effect!'},
+          {type:'mcq',q:'During the water cycle, water in rivers and oceans is heated by the Sun and turns into water vapour that rises into the atmosphere. What is this heating process called?',opts:['Condensation','Precipitation','Evaporation','Transpiration'],ans:2,exp:'Evaporation is when liquid water absorbs heat energy from the Sun and turns into invisible water vapour that floats upward into the atmosphere. This is the starting point of the water cycle!'},
+          {type:'tf',q:'True or False: Carbon dioxide (CO₂) is the most abundant gas in the atmosphere.',ans:false,exp:'FALSE! Nitrogen is the most abundant gas at 78%. Carbon dioxide is only about 0.04% of the atmosphere — a tiny amount, but very important for plant photosynthesis and for trapping heat in the greenhouse effect.'},
+          {type:'fill',q:'When water vapour in the atmosphere cools and turns into tiny droplets forming clouds, the process is called ___.',ans:'condensation',accepts:['condensation'],exp:'Condensation is the opposite of evaporation. When warm water vapour rises and meets cooler air high in the atmosphere, it turns back into tiny water droplets that group together to form clouds. Eventually these droplets grow heavy and fall as rain!'},
+        ]
+      },
+      /* ── SET 3 · SUMMIT — Scenario & Inference ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'Scientists found a planet where the air has 78% of a gas that makes soil fertile and helps plants grow. Which gas are they talking about?',opts:['Oxygen','Carbon Dioxide','Nitrogen','Argon'],ans:2,exp:'Nitrogen makes up about 78% of Earth\'s atmosphere. It is essential for making soil fertile — plants need nitrogen to grow strong and healthy!'},
+          {type:'tf',q:'Priya says: "If the atmosphere disappeared tomorrow, we would still be safe from the Sun\'s harmful rays." Do you agree with Priya?',ans:false,exp:'Priya is WRONG! The atmosphere acts like a giant filter, blocking the Sun\'s harmful UV rays. Without it, life on Earth would be damaged by radiation. We are safe because of the atmosphere!'},
+          {type:'memory',q:'Memory Quest! Each gas in the atmosphere has a special job. Match the gas to what it does.',pairs:[{a:'☀️ Oxygen (20.9%)',b:'We breathe it to stay alive'},{a:'🌱 Carbon Dioxide',b:'Helps plants make their food'},{a:'🌾 Nitrogen (78%)',b:'Makes soil fertile for crops'},{a:'💧 Water Vapour',b:'Helps form clouds and rainfall'}],exp:'Every gas in the atmosphere has a role. Together they create the conditions needed for all life on Earth — from the smallest insect to the largest whale!'},
+          {type:'fill',q:'The atmosphere works like a gigantic ___ — letting sunlight in but blocking the Sun\'s dangerous rays.',ans:'filter',accepts:['filter'],exp:'A filter lets some things through and blocks others. The atmosphere lets visible sunlight reach Earth but blocks harmful ultraviolet (UV) rays — just like sunscreen protects your skin!'},
+          {type:'mcq',q:'On a hot day, water from a pond turns into vapour and rises into the sky. When this vapour reaches cold air higher up, it cools and forms clouds. What is the name of this cooling process?',opts:['Precipitation','Transpiration','Condensation','Surface runoff'],ans:2,exp:'Condensation happens when warm water vapour meets cold air and turns back into tiny liquid water droplets — forming clouds! This is a key part of the water cycle that brings us rain.'},
+        ]
+      },
+    ]
+  },
+  {
+    name:'Trail 3 · Life\'s Domain & All Spheres',
+    sets:[
+      /* ── SET 1 · BASE CAMP — Direct Definitions ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is the biosphere?',opts:['The layer of rocks and soil on Earth','The layer of water covering Earth\'s surface','The layer of gases surrounding Earth','The zone on Earth where all living things can exist'],ans:3,exp:'The Biosphere is the zone of life! It includes every place on Earth where living things can survive — the surface of the land, the oceans and rivers, the soil, and even the lower atmosphere. It overlaps all three other domains!'},
+          {type:'tf',q:'True or False: The biosphere includes only animals — plants and microorganisms are not part of it.',ans:false,exp:'FALSE! The biosphere includes ALL living things — plants, animals, fungi, bacteria, and every microscopic organism. Even a tiny bacterium living in soil is part of the biosphere!'},
+          {type:'mcq',q:'What is an ecosystem?',opts:['Only the animals living in a forest','A community of living and non-living things working together','The amount of rainfall in an area','The temperature of different regions on Earth'],ans:1,exp:'An ecosystem is a community where living things (plants, animals, people, bacteria) interact with each other AND with non-living things (water, soil, sunlight, air). A rainforest, a pond, or even a school garden can be an ecosystem!'},
+          {type:'tf',q:'True or False: The biosphere overlaps with all three other domains — lithosphere, hydrosphere and atmosphere.',ans:true,exp:'TRUE! Life exists in soil (lithosphere), in water (hydrosphere), and even in the lower atmosphere. The biosphere is unique because it is not a separate layer — it is found within all three other domains!'},
+          {type:'mcq',q:'What is a habitat?',opts:['The food that an animal eats','The specific environment where an organism naturally lives','The way animals move from place to place','The amount of water in a region'],ans:1,exp:'A habitat is the natural home of an organism. For example, a tiger\'s habitat is a dense forest, a fish\'s habitat is water, and an earthworm\'s habitat is moist soil. Destroying habitats puts species at risk of extinction!'},
+        ]
+      },
+      /* ── SET 2 · RIDGE — Application ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'fill',q:'The natural home where an organism finds food, shelter and conditions to survive is called its ___.',ans:'habitat',accepts:['habitat'],exp:'Every organism needs a specific habitat to survive. A frog needs a pond (water, mud, insects). A cactus needs a desert (dry soil, hot sun). When humans destroy habitats, species lose their homes and may disappear forever.'},
+          {type:'match',q:'Match each domain to the examples of things found within it.',pairs:[{term:'Lithosphere',def:'Soil, rocks, mountains, valleys'},{term:'Hydrosphere',def:'Oceans, rivers, glaciers, rain'},{term:'Atmosphere',def:'Nitrogen, oxygen, water vapour'},{term:'Biosphere',def:'Tigers, trees, algae, bacteria'}],exp:'Each domain has its own type of matter — rocks for lithosphere, water for hydrosphere, gases for atmosphere. The biosphere is special: its "matter" is life itself, found in all three other domains!'},
+          {type:'mcq',q:'Which of the following human activities is MOST harmful to the biosphere?',opts:['Planting more trees in a deforested area','Cleaning polluted river water','Cutting down large areas of forest for farming','Using solar panels instead of coal'],ans:2,exp:'Deforestation (cutting down forests) is extremely harmful. It destroys animal habitats, removes food sources, causes soil erosion, increases floods and mudslides, and releases stored carbon dioxide into the atmosphere — harming the biosphere in many ways!'},
+          {type:'tf',q:'True or False: If all the plants in a forest were removed, the animals living there would be unaffected because they could eat other things.',ans:false,exp:'FALSE! Plants form the base of every food chain. If plants disappeared: plant-eating animals would starve → meat-eating animals would lose their prey → the whole ecosystem would collapse. Every part of an ecosystem is connected!'},
+          {type:'fill',q:'All living organisms (plants, animals, people) interacting with each other and with their non-living environment (soil, water, air) form an ___.',ans:'ecosystem',accepts:['ecosystem'],exp:'An ecosystem is the complete network of life and its environment. Every organism has a role — producers (plants), consumers (animals), decomposers (bacteria, fungi). Remove any one group and the whole system is affected!'},
+        ]
+      },
+      /* ── SET 3 · SUMMIT — Scenario & Inference ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'An explorer finds a tiny fish living deep in the ocean, a bird soaring in the sky, and a worm burrowing in soil — all in the same area. Which domain of Earth includes all three of these living creatures?',opts:['Only the hydrosphere','Only the lithosphere','Only the atmosphere','The biosphere — it overlaps all three spheres'],ans:3,exp:'The Biosphere is the zone of life that exists everywhere — in water, on land and even in the air. It overlaps all three other domains because life can be found in all of them!'},
+          {type:'tf',q:'Sita read: "Cutting down all the trees in a forest will help animals find more open space to live in." Is this statement correct?',ans:false,exp:'This is FALSE and misleading! Deforestation DESTROYS the habitat of forest animals, removes their food, causes floods and mudslides, and damages the entire biosphere. Trees are home and food for thousands of species.'},
+          {type:'match',q:'Your teacher asks you to sort 4 real-world features into the correct domain. Match each feature to its domain.',pairs:[{term:'Rocky mountains & soil',def:'Lithosphere — domain of land'},{term:'Rivers, oceans & rain',def:'Hydrosphere — domain of water'},{term:'Oxygen & nitrogen gases',def:'Atmosphere — domain of air'},{term:'All forests, animals, people',def:'Biosphere — zone of all life'}],exp:'Every feature of Earth belongs to one of the four domains. Interestingly, the biosphere overlaps all the others — because life is found in soil, water and air!'},
+          {type:'fill',q:'When a forest with trees, insects, birds, soil, water and sunlight all work together as one community, we call the whole system an ___.',ans:'ecosystem',accepts:['ecosystem'],exp:'An ecosystem is when living things (plants, animals, people) and non-living things (water, soil, sunlight, air) work together as one unit. Destroy one part and the whole ecosystem is affected!'},
+          {type:'memory',q:'Final Memory Quest! Match each domain to its most important clue.',pairs:[{a:'🪨 Lithosphere',b:'Crust + Mantle + Core'},{a:'💧 Hydrosphere',b:'71% of Earth\'s surface'},{a:'🌬️ Atmosphere',b:'78% Nitrogen — filters UV rays'},{a:'🌿 Biosphere',b:'Life zone overlapping all spheres'}],exp:'The four domains together make Earth the only planet we know that can support life. Each domain depends on the others — they are all connected!'},
+        ]
+      },
+    ]
+  }
+];
+
+/* ──────────── HINTS ──────────── */
+const HINTS=[
+  [
+    ['Think: "lithos" means stone/rock in Greek','The lithosphere is the rocky outer shell of Earth'],
+    ['The crust is what we walk on — it\'s thin like an apple skin','The core is the very centre'],
+    ['Think: 71% is more than two-thirds of the planet!','That\'s why Earth looks blue from space'],
+    ['Go from outside to inside: Crust → Mantle → Outer Core → Inner Core'],
+    ['"Aqui" comes from Latin for water','Aquifers store groundwater underground like a hidden reservoir'],
+  ],
+  [
+    ['Nitrogen = 78%, Oxygen = 20.9%','Together they make up over 99% of the atmosphere!'],
+    ['You cannot see or smell the atmosphere','But without it, we could not breathe!'],
+    ['Oxygen → breathing | CO₂ → plant food | Nitrogen → soil | Water vapour → clouds'],
+    ['A filter removes harmful things','The atmosphere blocks the Sun\'s dangerous UV rays'],
+    ['Water evaporates → rises as vapour → COOLS → condensation → clouds → rain!'],
+  ],
+  [
+    ['Bio means life','The biosphere covers land, water AND air — everywhere life exists!'],
+    ['Think: what happens when you cut all the trees in a forest?','Animals lose their home, floods increase…'],
+    ['4 spheres: Litho=land, Hydro=water, Atmo=air, Bio=all life'],
+    ['"Eco" comes from Greek "oikos" meaning home','An ecosystem is the home of all living and non-living things together'],
+    ['Each sphere has a key fact: 71% water, 78% nitrogen, made of crust+mantle+core, overlaps all spheres!'],
+  ]
+];
+
+/* ──────────── BADGES ──────────── */
+/* Helper: get questions for current level+set */
+function curQuestions(){return LEVELS[curLvl].sets[curSet].questions;}
+function setKey(l,s){return'level_'+l+'_set_'+s;}
+function trailBestStars(li){
+  const s=LEVELS[li].sets.map((_,si)=>STATE.starsPerActivity[setKey(li,si)]||0);
+  return Math.round(s.reduce((a,b)=>a+b,0)/s.length);
+}
+
+const BADGES=[
+  {id:'first_step',name:'First Steps',desc:'Answer your very first question',icon:'🥾',condition:s=>s.totalSolved>=1},
+  {id:'rock_solid',name:'Rock Solid',desc:'Complete all 3 sets of Trail 1',icon:'🪨',condition:s=>s.starsPerActivity&&[0,1,2].every(si=>s.starsPerActivity[setKey(0,si)]>0)},
+  {id:'sky_high',name:'Sky High',desc:'Complete all 3 sets of Trail 2',icon:'🌤️',condition:s=>s.starsPerActivity&&[0,1,2].every(si=>s.starsPerActivity[setKey(1,si)]>0)},
+  {id:'life_guardian',name:'Life Guardian',desc:'Complete all 3 sets of Trail 3',icon:'🌿',condition:s=>s.starsPerActivity&&[0,1,2].every(si=>s.starsPerActivity[setKey(2,si)]>0)},
+  {id:'geo_master',name:'Geo Master',desc:'Master 8+ vocabulary words',icon:'🏆',condition:s=>s.vocabMastered&&s.vocabMastered.length>=8},
+  {id:'spell_champion',name:'Spell Master',desc:'Spell 6+ words in Spell Bee',icon:'🐝',condition:s=>s.spellMastered&&s.spellMastered.length>=6},
+];
+
+/* Dynamic questions resolver for levels */
+function getTrailSets(trailIdx){
+  const defaults = LEVELS[trailIdx].sets;
+  const customs = (STATE.customSets || []).filter(cs => cs.trail === trailIdx);
+  return [...defaults, ...customs];
+}
+function curQuestions(){
+  const sets = getTrailSets(curLvl);
+  return (sets[curSet] && sets[curSet].questions) ? sets[curSet].questions : [];
+}
+
+/* ──────────── STATE ──────────── */
+const STATE_KEY='janani_social_fourdomains_state';
+function defaultState(){return{explorerName:'',score:0,streak:0,totalSolved:0,earnedBadges:[],starsPerActivity:{},lastPlayedDate:null,dailyStreakDays:0,vocabSeen:[],vocabMastered:[],spellMastered:[],customSets:[]};}
+let STATE=loadState();
+function loadState(){try{const r=localStorage.getItem(STATE_KEY);if(r)return Object.assign(defaultState(),JSON.parse(r));}catch(e){}return defaultState();}
+function saveState(){localStorage.setItem(STATE_KEY,JSON.stringify(STATE));}
+
+function updateDailyStreak(){
+  const today=new Date().toISOString().split('T')[0];
+  if(!STATE.lastPlayedDate){STATE.dailyStreakDays=1;}
+  else{
+    const diff=Math.round((new Date(today)-new Date(STATE.lastPlayedDate))/86400000);
+    if(diff===1)STATE.dailyStreakDays=(STATE.dailyStreakDays||0)+1;
+    else if(diff>1)STATE.dailyStreakDays=1;
+  }
+  STATE.lastPlayedDate=today;saveState();
+}
+
+/* ──────────── AUDIO ──────────── */
+let audioCtx=null;
+function getACtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function tone(freq,type,dur,start,vol=0.28){
+  const c=getACtx(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);
+  o.type=type;o.frequency.setValueAtTime(freq,start);
+  g.gain.setValueAtTime(vol,start);g.gain.exponentialRampToValueAtTime(0.001,start+dur);
+  o.start(start);o.stop(start+dur);
+}
+function soundCorrect(){const t=getACtx().currentTime;[[523.25,'triangle'],[659.25,'triangle'],[784,'triangle'],[1046.5,'triangle']].forEach(([f,tp],i)=>tone(f,tp,.18,t+i*.1,.25));}
+function soundWrong(){const c=getACtx(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sawtooth';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(110,t+.3);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.4);}
+function soundFanfare(){const t=getACtx().currentTime;[[392,'sine'],[523.25,'sine'],[659.25,'sine'],[784,'sine'],[1046.5,'sine']].forEach(([f,tp],i)=>tone(f,tp,.28,t+i*.15,.3));}
+function soundSelect(){tone(440,'sine',.05,getACtx().currentTime,.18);}
+
+/* ──────────── CONFETTI ──────────── */
+const cCanvas=document.getElementById('confettiCanvas'),cCtx=cCanvas.getContext('2d');
+let cParts=[],cRaf=null;
+function launchConfetti(){
+  cCanvas.width=window.innerWidth;cCanvas.height=window.innerHeight;
+  cParts=Array.from({length:90},()=>({x:Math.random()*cCanvas.width,y:-20,w:Math.random()*10+5,h:Math.random()*10+5,rot:Math.random()*360,color:['#7ab873','#e8a33d','#4da8da','#d1566a','#eef1e6','#8a6fd8'][Math.floor(Math.random()*6)],speed:Math.random()*4+2,drift:Math.random()*2-1,spin:Math.random()*6-3}));
+  if(cRaf)cancelAnimationFrame(cRaf);animateConfetti();
+}
+function animateConfetti(){
+  cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+  cParts=cParts.filter(p=>p.y<cCanvas.height+30);
+  cParts.forEach(p=>{p.y+=p.speed;p.x+=p.drift;p.rot+=p.spin;cCtx.save();cCtx.translate(p.x,p.y);cCtx.rotate(p.rot*Math.PI/180);cCtx.fillStyle=p.color;cCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cCtx.restore();});
+  if(cParts.length>0)cRaf=requestAnimationFrame(animateConfetti);else cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+}
+
+/* ──────────── GAME STATE ──────────── */
+let curLvl=0,curSet=0,curQ=0,hintsUsed=0,wrongAtt=0;
+let matchPendingL=null,matchPendingR=null,matchCorrect=0,matchTotal=0;
+let memFlipped=[],memMatched=[],memLock=false;
+let levelWrongAtt=0,levelHintsUsed=0;
+
+function renderStats(){
+  document.getElementById('statScore').textContent=STATE.score;
+  document.getElementById('statStreak').textContent=STATE.streak+'🔥';
+  document.getElementById('statSolved').textContent=STATE.totalSolved;
+  document.getElementById('statBadges').textContent=STATE.earnedBadges.length+'/'+BADGES.length;
+  document.getElementById('statDayStreak').textContent=STATE.dailyStreakDays||1;
+}
+function starsStr(n){return n===3?'⭐⭐⭐':n===2?'⭐⭐':n===1?'⭐':'☆☆☆';}
+function renderLevelTabs(){
+  LEVELS.forEach((_,i)=>{
+    document.getElementById('tabStars'+i).textContent=starsStr(trailBestStars(i));
+    document.getElementById('tab'+i).classList.toggle('active',i===curLvl);
+  });
+}
+function renderSetTabs(){
+  const container=document.getElementById('setTabs');container.innerHTML='';
+  const SET_LABELS=['🏕️','⛰️','🏔️'];
+  LEVELS[curLvl].sets.forEach((set,si)=>{
+    const done=STATE.starsPerActivity[setKey(curLvl,si)]||0;
+    // A set is unlocked if it's set 0, OR the previous set has been completed
+    const unlocked=si===0||(STATE.starsPerActivity[setKey(curLvl,si-1)]||0)>0;
+    const tab=document.createElement('div');
+    tab.className='set-tab'+(si===curSet?' active':'')+(unlocked?'':' set-locked');
+    tab.dataset.set=si;
+    tab.innerHTML=`${SET_LABELS[si]} ${set.name}<div class="stab-sub">${set.desc}</div><div class="stab-stars">${done?starsStr(done):'<span class="set-lock-icon">'+(unlocked?'☆☆☆':'🔒')+'</span>'}</div>`;
+    if(unlocked)tab.addEventListener('click',()=>switchSet(si));
+    container.appendChild(tab);
+  });
+}
+function switchSet(si){
+  const unlocked=si===0||(STATE.starsPerActivity[setKey(curLvl,si-1)]||0)>0;
+  if(!unlocked)return;
+  curSet=si;curQ=0;hintsUsed=0;wrongAtt=0;levelWrongAtt=0;levelHintsUsed=0;
+  renderSetTabs();
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();soundSelect();
+}
+
+function showQuestion(){
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  document.getElementById('qCounter').textContent='Question '+(curQ+1)+' of '+curQuestions().length;
+  document.getElementById('feedbackBanner').className='feedback-banner';
+  document.getElementById('nextBtn').style.display='none';
+  hintsUsed=0;wrongAtt=0;
+  matchPendingL=null;matchPendingR=null;matchCorrect=0;
+  memFlipped=[];memMatched=[];memLock=false;
+  renderQuestion(curQuestions()[curQ]);
+}
+
+function renderQuestion(q){
+  const area=document.getElementById('answerArea');
+  area.innerHTML='';
+  document.getElementById('questionPrompt').textContent=q.q;
+
+  if(q.type==='mcq'){
+    document.getElementById('gameTypeBadge').textContent='🎯 Multiple Choice Quest';
+    const grid=document.createElement('div');grid.className='mcq-grid';
+    q.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button');btn.className='mcq-opt';btn.id='mcq_'+i;
+      const letters=['A','B','C','D'];
+      btn.innerHTML=`<span class="opt-letter">${letters[i]}</span>${opt}`;
+      btn.onclick=()=>handleMCQ(i,q,btn);
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+
+  }else if(q.type==='tf'){
+    document.getElementById('gameTypeBadge').textContent='⚖️ True or False Mission';
+    const row=document.createElement('div');row.className='tf-row';
+    ['✅ True','❌ False'].forEach((lbl,i)=>{
+      const btn=document.createElement('button');btn.className='tf-btn';btn.id='tf_'+i;
+      btn.textContent=lbl;btn.onclick=()=>handleTF(i===0,q,btn);
+      row.appendChild(btn);
+    });
+    area.appendChild(row);
+
+  }else if(q.type==='fill'){
+    document.getElementById('gameTypeBadge').textContent='✏️ Fill-in-the-Blank Challenge';
+    const wrap=document.createElement('div');wrap.className='fill-wrap';
+    const inp=document.createElement('input');inp.className='blank-input';inp.id='fillInput';inp.placeholder='Tap keys below or type…';inp.autocomplete='off';
+    const hint=document.createElement('div');hint.style.cssText='font-size:.8rem;color:var(--cream-dim);margin-bottom:8px';hint.textContent='Tap the letters below or use your keyboard:';
+    const kbdWrap=document.createElement('div');kbdWrap.className='kid-keyboard-wrap';
+    kbdWrap.innerHTML='<div class="kid-keyboard-title">⌨️ Explorer\'s Touch Keyboard (A–Z)</div><div class="kid-keyboard" id="part1KidKeyboard"></div>';
+    const btn=document.createElement('button');btn.className='btn btn-primary';btn.textContent='Check ✔';btn.style.marginTop='12px';
+    btn.onclick=()=>handleFill(q,inp,btn);
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
+    wrap.appendChild(hint);wrap.appendChild(inp);wrap.appendChild(kbdWrap);wrap.appendChild(btn);
+    area.appendChild(wrap);
+    setTimeout(()=>renderKidKeyboard('part1KidKeyboard','fillInput'),10);
+
+  }else if(q.type==='match'){
+    document.getElementById('gameTypeBadge').textContent='🔗 Matching Pairs Expedition';
+    matchTotal=q.pairs.length;matchCorrect=0;
+    const shuffled=[...q.pairs.map((p,i)=>({...p,origIdx:i}))].sort(()=>Math.random()-.5);
+    const cont=document.createElement('div');cont.className='match-container';
+    const lc=document.createElement('div');lc.className='match-col';lc.innerHTML='<div class="match-col-title">🗺️ Terms</div>';
+    const rc=document.createElement('div');rc.className='match-col';rc.innerHTML='<div class="match-col-title">📋 Descriptions</div>';
+    q.pairs.forEach((pair,i)=>{
+      const el=document.createElement('div');el.className='match-item';el.textContent=pair.term;
+      el.dataset.idx=i;el.id='ml_'+i;el.onclick=()=>handleMatchClick('left',i,el,q);lc.appendChild(el);
+    });
+    shuffled.forEach(pair=>{
+      const el=document.createElement('div');el.className='match-item';el.textContent=pair.def;
+      el.dataset.idx=pair.origIdx;el.id='mr_'+pair.origIdx;el.onclick=()=>handleMatchClick('right',pair.origIdx,el,q);rc.appendChild(el);
+    });
+    cont.appendChild(lc);cont.appendChild(rc);area.appendChild(cont);
+
+  }else if(q.type==='memory'){
+    document.getElementById('gameTypeBadge').textContent='🧠 Memory Card Hunt';
+    const cards=[];
+    q.pairs.forEach((pair,pi)=>{cards.push({text:pair.a,pid:pi});cards.push({text:pair.b,pid:pi});});
+    cards.sort(()=>Math.random()-.5);
+    const grid=document.createElement('div');grid.className='memory-grid';
+    cards.forEach((card,ci)=>{
+      const el=document.createElement('div');el.className='mem-card';el.id='mc_'+ci;el.dataset.pair=card.pid;
+      el.innerHTML=`<div class="mem-card-inner"><div class="mem-card-front">🌍</div><div class="mem-card-back">${card.text}</div></div>`;
+      el.onclick=()=>handleMemClick(ci,el,q);grid.appendChild(el);
+    });
+    area.appendChild(grid);
+  }
+}
+
+function handleMCQ(i,q,btn){
+  soundSelect();
+  document.querySelectorAll('.mcq-opt').forEach(o=>o.disabled=true);
+  if(i===q.ans){btn.classList.add('correct');showFeedback(true,'Correct! Excellent, Explorer! 🎉',q.exp);onCorrect();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.mcq-opt')[q.ans].classList.add('correct');showFeedback(false,'Not quite — the highlighted answer was correct.',q.exp);onWrong();}
+}
+function handleTF(val,q,btn){
+  soundSelect();
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  if(val===q.ans){btn.classList.add('correct');showFeedback(true,'Correct! Great thinking! 🎉',q.exp);onCorrect();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.tf-btn')[q.ans?0:1].classList.add('correct');showFeedback(false,'Not quite — see the correct answer above!',q.exp);onWrong();}
+}
+function handleFill(q,input,btn){
+  const val=input.value.trim().toLowerCase();if(!val)return;
+  if(q.accepts.map(a=>a.toLowerCase()).includes(val)){
+    input.classList.add('correct');btn.disabled=true;
+    showFeedback(true,'Correct! Well done, Explorer! 🎉',q.exp);onCorrect();
+  }else{
+    input.classList.add('wrong');soundWrong();wrongAtt++;levelWrongAtt++;
+    if(wrongAtt<2){
+      showFeedback(false,'Not quite! Check your spelling and try again.','');
+      setTimeout(()=>{input.classList.remove('wrong');input.value='';btn.disabled=false;document.getElementById('feedbackBanner').className='feedback-banner';},1800);
+    }else{
+      btn.disabled=true;showFeedback(false,`The answer is: "${q.ans}"`,q.exp);onWrong();
+    }
+  }
+}
+function handleMatchClick(side,idx,el,q){
+  if(el.classList.contains('matched-correct'))return;
+  soundSelect();
+  if(side==='left'){if(matchPendingL)matchPendingL.classList.remove('selected');matchPendingL=el;el.classList.add('selected');}
+  else{if(matchPendingR)matchPendingR.classList.remove('selected');matchPendingR=el;el.classList.add('selected');}
+  if(matchPendingL&&matchPendingR){
+    const li=parseInt(matchPendingL.dataset.idx),ri=parseInt(matchPendingR.dataset.idx);
+    if(li===ri){
+      matchPendingL.classList.remove('selected');matchPendingR.classList.remove('selected');
+      matchPendingL.classList.add('matched-correct');matchPendingR.classList.add('matched-correct');
+      soundCorrect();matchCorrect++;matchPendingL=null;matchPendingR=null;
+      if(matchCorrect===matchTotal){showFeedback(true,'All matched! Perfect, Explorer! 🎉',q.exp);onCorrect();}
+    }else{
+      const l=matchPendingL,r=matchPendingR;matchPendingL=null;matchPendingR=null;
+      l.classList.add('matched-wrong');r.classList.add('matched-wrong');soundWrong();wrongAtt++;levelWrongAtt++;
+      setTimeout(()=>{l.classList.remove('matched-wrong','selected');r.classList.remove('matched-wrong','selected');},700);
+    }
+  }
+}
+function handleMemClick(ci,cardEl,q){
+  if(memLock||cardEl.classList.contains('flipped')||cardEl.classList.contains('matched'))return;
+  if(memFlipped.length>=2)return;
+  soundSelect();cardEl.classList.add('flipped');
+  memFlipped.push({ci,cardEl,pair:parseInt(cardEl.dataset.pair)});
+  if(memFlipped.length===2){
+    memLock=true;const[a,b]=memFlipped;
+    if(a.pair===b.pair&&a.ci!==b.ci){
+      setTimeout(()=>{a.cardEl.classList.add('matched');b.cardEl.classList.add('matched');memMatched.push(a.pair);memFlipped=[];memLock=false;soundCorrect();
+        if(memMatched.length===q.pairs.length){showFeedback(true,'All pairs found! Incredible Memory! 🎉',q.exp);onCorrect();}
+      },500);
+    }else{
+      setTimeout(()=>{a.cardEl.classList.remove('flipped');b.cardEl.classList.remove('flipped');memFlipped=[];memLock=false;soundWrong();wrongAtt++;levelWrongAtt++;},900);
+    }
+  }
+}
+
+function showFeedback(ok,msg,exp){
+  const b=document.getElementById('feedbackBanner');
+  b.className='feedback-banner show '+(ok?'success':'error');
+  document.getElementById('feedbackIcon').textContent=ok?'✅':'❌';
+  document.getElementById('feedbackMsg').textContent=msg;
+  document.getElementById('feedbackExp').textContent=exp||'';
+  if(ok)soundCorrect();else soundWrong();
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+function onCorrect(){STATE.score+=(hintsUsed>0?5:wrongAtt>0?8:10);STATE.streak++;STATE.totalSolved++;saveState();renderStats();checkBadges();}
+function onWrong(){STATE.streak=0;saveState();renderStats();}
+
+document.getElementById('nextBtn').onclick=()=>{
+  soundSelect();curQ++;
+  if(curQ>=curQuestions().length)showSetComplete();
+  else showQuestion();
+};
+
+function showSetComplete(){
+  soundFanfare();launchConfetti();
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('levelCompleteScreen').classList.add('show');
+  const stars=levelHintsUsed===0&&levelWrongAtt===0?3:levelHintsUsed<=1&&levelWrongAtt<=1?2:1;
+  const key=setKey(curLvl,curSet);
+  const prev=STATE.starsPerActivity[key]||0;
+  if(stars>prev){STATE.starsPerActivity[key]=stars;saveState();}
+  const isLastSet=curSet===LEVELS[curLvl].sets.length-1;
+  const isLastTrail=curLvl===LEVELS.length-1;
+  const setName=LEVELS[curLvl].sets[curSet].name;
+  document.getElementById('lcEmoji').textContent=isLastSet&&isLastTrail?'🏆':(isLastSet?'🌟':'🎉');
+  document.getElementById('lcTitle').textContent=setName+' Complete!';
+  document.getElementById('lcStars').textContent=starsStr(STATE.starsPerActivity[key]||1);
+  const nextLabel=isLastSet?(isLastTrail?'All Done! 🏆':'Next Trail →'):'Next Set →';
+  document.getElementById('nextLevelBtn').textContent=nextLabel;
+  document.getElementById('nextLevelBtn').style.display=(isLastSet&&isLastTrail)?'none':'inline-flex';
+  document.getElementById('lcSub').textContent=isLastSet?'Trail '+LEVELS[curLvl].name+' — all sets done! Score: '+STATE.score:'Score: '+STATE.score+' · Next: '+LEVELS[curLvl].sets[Math.min(curSet+1,2)].name;
+  levelWrongAtt=0;levelHintsUsed=0;
+  renderLevelTabs();renderSetTabs();checkBadges();
+}
+document.getElementById('nextLevelBtn').onclick=()=>{
+  const isLastSet=curSet===LEVELS[curLvl].sets.length-1;
+  if(!isLastSet){
+    curSet++;curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+    renderSetTabs();
+  }else{
+    curLvl=Math.min(curLvl+1,LEVELS.length-1);curSet=0;curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+    renderLevelTabs();renderSetTabs();
+  }
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();
+};
+document.getElementById('replayBtn').onclick=()=>{curQ=0;levelWrongAtt=0;levelHintsUsed=0;document.getElementById('levelCompleteScreen').classList.remove('show');document.getElementById('questionArea').style.display='';showQuestion();};
+document.getElementById('levelTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.level-tab');if(!tab)return;
+  curLvl=parseInt(tab.dataset.level);curSet=0;curQ=0;hintsUsed=0;wrongAtt=0;levelWrongAtt=0;levelHintsUsed=0;
+  renderLevelTabs();renderSetTabs();
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();soundSelect();
+});
+
+/* ──────────── HINTS ──────────── */
+document.getElementById('hintBtn').onclick=()=>{
+  hintsUsed++;levelHintsUsed++;
+  // Hints: HINTS[trail][set][question]
+  const hints=(HINTS[curLvl]&&HINTS[curLvl][curSet]&&HINTS[curLvl][curSet][curQ])||['Think carefully about the question!','Re-read the prompt-box above.'];
+  const list=document.getElementById('hintList');list.innerHTML='';
+  hints.forEach(h=>{const li=document.createElement('li');li.textContent=h;list.appendChild(li);});
+  document.getElementById('hintModal').classList.add('open');soundSelect();
+};
+document.getElementById('hintModalClose').onclick=()=>document.getElementById('hintModal').classList.remove('open');
+document.getElementById('hintModal').addEventListener('click',e=>{if(e.target===document.getElementById('hintModal'))document.getElementById('hintModal').classList.remove('open');});
+
+/* ──────────── BADGES ──────────── */
+function renderBadges(){
+  const grid=document.getElementById('badgeGrid');grid.innerHTML='';
+  // Combine built-in badges with dynamic custom set badges
+  const customBadges = (STATE.customSets || []).map(cs => ({
+    id: 'badge_' + cs.id,
+    name: cs.badgeName || cs.name,
+    desc: 'Complete custom set: ' + cs.name,
+    icon: cs.badgeIcon || '🌟',
+    condition: s => (s.starsPerActivity && Object.keys(s.starsPerActivity).some(k => k.includes(cs.id) || (s.starsPerActivity[setKey(cs.trail, getTrailSets(cs.trail).findIndex(set => set.id === cs.id))] > 0)))
+  }));
+
+  const allBadges = [...BADGES, ...customBadges];
+  allBadges.forEach(b=>{
+    const earned = STATE.earnedBadges.includes(b.id) || b.condition(STATE);
+    if(earned && !STATE.earnedBadges.includes(b.id)) { STATE.earnedBadges.push(b.id); saveState(); }
+    const el=document.createElement('div');
+    el.className='badge'+(earned?' earned':'');el.id='badge_'+b.id;
+    el.innerHTML=`<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
+    grid.appendChild(el);
+  });
+}
+function checkBadges(){
+  let changed=false;
+  BADGES.forEach(b=>{if(!STATE.earnedBadges.includes(b.id)&&b.condition(STATE)){STATE.earnedBadges.push(b.id);changed=true;const el=document.getElementById('badge_'+b.id);if(el)el.classList.add('earned');}});
+  if(changed){saveState();renderStats();}
+}
+
+/* ──────────── VOCAB ──────────── */
+function renderVocabGrid(){
+  const grid=document.getElementById('vocabGrid');grid.innerHTML='';
+  VOCAB.forEach(v=>{
+    const card=document.createElement('div');
+    card.className='vocab-card'+(STATE.vocabMastered.includes(v.id)?' mastered':'');card.id='vc_'+v.id;
+    card.innerHTML=`<div class="vocab-card-inner"><div class="vocab-front"><div class="v-emoji">${v.emoji}</div><div class="v-word">${v.word}</div><div class="v-tap">Tap to flip 👆</div></div><div class="vocab-back"><div class="v-reasoning">💡 <strong>Why this name?</strong> ${v.reasoning}</div><div class="v-def"><strong>${v.word}</strong> — ${v.definition}</div><div class="v-ex">"${v.example}"</div><div class="v-btns"><button class="v-got" onclick="markVocab('${v.id}',true,event)">Got it! ✅</button><button class="v-still" onclick="markVocab('${v.id}',false,event)">Still learning 🔁</button></div></div></div>`;
+    card.addEventListener('click',()=>{soundSelect();card.classList.toggle('flipped');if(!STATE.vocabSeen.includes(v.id)){STATE.vocabSeen.push(v.id);saveState();}});
+    grid.appendChild(card);
+  });
+  updateVocabProgress();
+}
+function markVocab(id,mastered,e){
+  e.stopPropagation();soundSelect();
+  if(mastered){if(!STATE.vocabMastered.includes(id))STATE.vocabMastered.push(id);document.getElementById('vc_'+id)?.classList.add('mastered');}
+  else{STATE.vocabMastered=STATE.vocabMastered.filter(x=>x!==id);document.getElementById('vc_'+id)?.classList.remove('mastered');}
+  if(!STATE.vocabSeen.includes(id))STATE.vocabSeen.push(id);
+  saveState();updateVocabProgress();checkBadges();
+  setTimeout(()=>{const c=document.getElementById('vc_'+id);if(c)c.classList.remove('flipped');},500);
+}
+function updateVocabProgress(){
+  const done=STATE.vocabMastered.length,total=VOCAB.length;
+  document.getElementById('vocabProgBar').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('vocabProgLabel').textContent=done+' / '+total+' mastered';
+}
+
+/* ──────────── CUSTOM SET BUILDER ──────────── */
+let editingSetId = null;
+let customQuestionsDraft = [];
+
+document.getElementById('openCustomBuilderBtn').onclick = () => { openCustomSetModal(); };
+document.getElementById('customSetClose').onclick = () => { document.getElementById('customSetModal').classList.remove('open'); };
+
+function openCustomSetModal(setId = null) {
+  editingSetId = setId;
+  if(setId) {
+    const cs = STATE.customSets.find(s => s.id === setId);
+    if(cs) {
+      document.getElementById('customSetModalTitle').textContent = '✏️ Edit Custom Question Set';
+      document.getElementById('customTrailSelect').value = cs.trail;
+      document.getElementById('customSetName').value = cs.name;
+      document.getElementById('customSetDesc').value = cs.desc || '';
+      document.getElementById('customBadgeName').value = cs.badgeName || '';
+      document.getElementById('customBadgeEmoji').value = cs.badgeIcon || '🌟';
+      customQuestionsDraft = JSON.parse(JSON.stringify(cs.questions || []));
+    }
+  } else {
+    document.getElementById('customSetModalTitle').textContent = '➕ Create Custom Question Set';
+    document.getElementById('customTrailSelect').value = curLvl;
+    document.getElementById('customSetName').value = '';
+    document.getElementById('customSetDesc').value = '';
+    document.getElementById('customBadgeName').value = '';
+    document.getElementById('customBadgeEmoji').value = '🌟';
+    customQuestionsDraft = [ createEmptyQuestion() ];
+  }
+  renderCustomQuestionsBuilder();
+  document.getElementById('customSetModal').classList.add('open');
+  soundSelect();
+}
+
+function createEmptyQuestion() {
+  return { type: 'mcq', q: '', opts: ['','','',''], ans: 0, exp: '' };
+}
+
+document.getElementById('addQuestionBtn').onclick = () => {
+  if(customQuestionsDraft.length >= 5) { alert('Maximum 5 questions per set allowed.'); return; }
+  customQuestionsDraft.push(createEmptyQuestion());
+  renderCustomQuestionsBuilder();
+  soundSelect();
+};
+
+function renderCustomQuestionsBuilder() {
+  const container = document.getElementById('customQuestionsContainer');
+  container.innerHTML = '';
+  customQuestionsDraft.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-build-card';
+    card.innerHTML = `
+      <div class="q-build-header">
+        <span class="q-build-num">Question ${idx + 1}</span>
+        <button type="button" class="tab-action-btn" style="color:var(--berry)" onclick="removeCustomQuestion(${idx})">🗑️ Remove</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Question Type</label>
+          <select class="form-control" onchange="updateQType(${idx}, this.value)">
+            <option value="mcq" ${q.type==='mcq'?'selected':''}>Multiple Choice (MCQ)</option>
+            <option value="tf" ${q.type==='tf'?'selected':''}>True / False</option>
+            <option value="fill" ${q.type==='fill'?'selected':''}>Fill in the Blank</option>
+            <option value="match" ${q.type==='match'?'selected':''}>Matching Pairs</option>
+            <option value="memory" ${q.type==='memory'?'selected':''}>Memory Cards</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:2">
+          <label>Question Prompt</label>
+          <input type="text" class="form-control" value="${q.q || ''}" oninput="customQuestionsDraft[${idx}].q = this.value" placeholder="Enter question..."/>
+        </div>
+      </div>
+      <div id="qBody_${idx}"></div>
+      <div class="form-group" style="margin-top:10px">
+        <label>Explanation / Fact</label>
+        <input type="text" class="form-control" value="${q.exp || ''}" oninput="customQuestionsDraft[${idx}].exp = this.value" placeholder="Explanation when answered..."/>
+      </div>
+    `;
+    container.appendChild(card);
+    renderQTypeBody(idx);
+  });
+}
+
+function removeCustomQuestion(idx) {
+  if(customQuestionsDraft.length <= 1) { alert('A set must have at least 1 question.'); return; }
+  customQuestionsDraft.splice(idx, 1);
+  renderCustomQuestionsBuilder();
+}
+
+function updateQType(idx, newType) {
+  customQuestionsDraft[idx].type = newType;
+  if(newType === 'mcq') { q.opts = ['', '', '', '']; q.ans = 0; }
+  else if(newType === 'tf') { q.ans = true; }
+  else if(newType === 'fill') { q.ans = ''; q.accepts = []; }
+  else if(newType === 'match' || newType === 'memory') { q.pairs = [{term:'',def:''},{term:'',def:''},{term:'',def:''},{term:'',def:''}]; }
+  renderCustomQuestionsBuilder();
+}
+
+function renderQTypeBody(idx) {
+  const q = customQuestionsDraft[idx];
+  const b = document.getElementById('qBody_' + idx);
+  if(!b) return;
+  b.innerHTML = '';
+
+  if(q.type === 'mcq') {
+    if(!q.opts || q.opts.length<4) q.opts = ['','','',''];
+    b.innerHTML = `
+      <div class="form-row">
+        ${q.opts.map((opt, i) => `
+          <div class="form-group">
+            <label>Option ${['A','B','C','D'][i]}</label>
+            <input type="text" class="form-control" value="${opt || ''}" oninput="customQuestionsDraft[${idx}].opts[${i}] = this.value" placeholder="Option ${i+1}"/>
+          </div>
+        `).join('')}
+      </div>
+      <div class="form-group">
+        <label>Correct Option</label>
+        <select class="form-control" onchange="customQuestionsDraft[${idx}].ans = parseInt(this.value)">
+          ${['Option A','Option B','Option C','Option D'].map((lbl, i) => `<option value="${i}" ${q.ans===i?'selected':''}>${lbl}</option>`).join('')}
+        </select>
+      </div>
+    `;
+  } else if(q.type === 'tf') {
+    b.innerHTML = `
+      <div class="form-group">
+        <label>Correct Answer</label>
+        <select class="form-control" onchange="customQuestionsDraft[${idx}].ans = (this.value==='true')">
+          <option value="true" ${q.ans===true?'selected':''}>True ✅</option>
+          <option value="false" ${q.ans===false?'selected':''}>False ❌</option>
+        </select>
+      </div>
+    `;
+  } else if(q.type === 'fill') {
+    b.innerHTML = `
+      <div class="form-group">
+        <label>Correct Blank Answer (comma-separate acceptable synonyms)</label>
+        <input type="text" class="form-control" value="${(q.accepts || [q.ans || '']).join(', ')}" oninput="updateFillAns(${idx}, this.value)" placeholder="e.g. 71, seventy-one"/>
+      </div>
+    `;
+  } else if(q.type === 'match' || q.type === 'memory') {
+    if(!q.pairs) q.pairs = [{term:'',def:''},{term:'',def:''},{term:'',def:''},{term:'',def:''}];
+    b.innerHTML = `
+      <div class="form-group"><label>Pairs (Item A ↔ Item B)</label></div>
+      ${q.pairs.map((p, i) => `
+        <div class="form-row" style="margin-bottom:6px">
+          <input type="text" class="form-control" style="flex:1" value="${p.term || p.a || ''}" oninput="updatePairItem(${idx}, ${i}, 'a', this.value)" placeholder="Item A ${i+1}"/>
+          <input type="text" class="form-control" style="flex:1" value="${p.def || p.b || ''}" oninput="updatePairItem(${idx}, ${i}, 'b', this.value)" placeholder="Item B ${i+1}"/>
+        </div>
+      `).join('')}
+    `;
+  }
+}
+
+function updateFillAns(idx, val) {
+  const arr = val.split(',').map(s=>s.trim()).filter(Boolean);
+  customQuestionsDraft[idx].ans = arr[0] || '';
+  customQuestionsDraft[idx].accepts = arr.length ? arr : [val.trim()];
+}
+
+function updatePairItem(qIdx, pIdx, side, val) {
+  if(!customQuestionsDraft[qIdx].pairs) customQuestionsDraft[qIdx].pairs = [];
+  if(!customQuestionsDraft[qIdx].pairs[pIdx]) customQuestionsDraft[qIdx].pairs[pIdx] = {term:'',def:'',a:'',b:''};
+  if(side==='a'){ customQuestionsDraft[qIdx].pairs[pIdx].term = val; customQuestionsDraft[qIdx].pairs[pIdx].a = val; }
+  else { customQuestionsDraft[qIdx].pairs[pIdx].def = val; customQuestionsDraft[qIdx].pairs[pIdx].b = val; }
+}
+
+document.getElementById('saveCustomSetBtn').onclick = () => {
+  const trail = parseInt(document.getElementById('customTrailSelect').value);
+  const name = document.getElementById('customSetName').value.trim();
+  const desc = document.getElementById('customSetDesc').value.trim();
+  const badgeName = document.getElementById('customBadgeName').value.trim() || name;
+  const badgeIcon = document.getElementById('customBadgeEmoji').value.trim() || '🌟';
+
+  if(!name) { alert('Please enter a Set Title.'); return; }
+  if(!customQuestionsDraft.length) { alert('Please add at least 1 question.'); return; }
+
+  if(!STATE.customSets) STATE.customSets = [];
+
+  if(editingSetId) {
+    const idx = STATE.customSets.findIndex(s => s.id === editingSetId);
+    if(idx !== -1) {
+      STATE.customSets[idx] = { id: editingSetId, trail, name, desc, badgeName, badgeIcon, questions: customQuestionsDraft };
+    }
+  } else {
+    const newId = 'custom_' + Date.now();
+    STATE.customSets.push({ id: newId, trail, name, desc, badgeName, badgeIcon, questions: customQuestionsDraft });
+  }
+
+  saveState();
+  document.getElementById('customSetModal').classList.remove('open');
+  curLvl = trail; curSet = getTrailSets(trail).length - 1; curQ = 0;
+  renderLevelTabs(); renderSetTabs(); renderBadges(); showQuestion();
+  soundFanfare();
+};
+
+function deleteCustomSet(setId, e) {
+  if(e) e.stopPropagation();
+  if(confirm('Delete this custom question set?')) {
+    STATE.customSets = (STATE.customSets || []).filter(s => s.id !== setId);
+    saveState();
+    curSet = 0; curQ = 0;
+    renderSetTabs(); renderBadges(); showQuestion(); soundSelect();
+  }
+}
+function editCustomSet(setId, e) {
+  if(e) e.stopPropagation();
+  openCustomSetModal(setId);
+}
+
+/* Export / Import JSON */
+document.getElementById('exportCustomBtn').onclick = () => {
+  const jsonStr = JSON.stringify(STATE.customSets || [], null, 2);
+  navigator.clipboard.writeText(jsonStr).then(() => {
+    alert('Custom Sets JSON copied to clipboard! 📋');
+  }).catch(() => {
+    prompt('Copy your Custom Sets JSON below:', jsonStr);
+  });
+};
+
+document.getElementById('importCustomBtn').onclick = () => {
+  const input = prompt('Paste your Custom Sets JSON here:');
+  if(!input) return;
+  try {
+    const parsed = JSON.parse(input);
+    if(Array.isArray(parsed)) {
+      STATE.customSets = parsed;
+      saveState();
+      renderSetTabs(); renderBadges(); showQuestion();
+      alert('Custom sets imported successfully! 🎉');
+    } else { alert('Invalid JSON format.'); }
+  } catch(err) { alert('Could not parse JSON string.'); }
+};
+
+/* ──────────── SPELL BEE GAME ──────────── */
+let spellIndex=0, spellCorrectCount=0, spellAttempts=0;
+
+function speakWord(text){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.rate=0.82;
+    u.pitch=1.0;
+    u.lang='en-US';
+    window.speechSynthesis.speak(u);
+  }else{
+    alert('Audio pronunciation is not supported on this browser.');
+  }
+}
+
+function renderKidKeyboard(containerId='kidKeyboard', inputId='spellInput'){
+  const kbd = document.getElementById(containerId);
+  if(!kbd) return;
+  kbd.innerHTML = '';
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  letters.forEach(letter => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'key-btn';
+    btn.textContent = letter;
+    btn.onclick = () => {
+      soundSelect();
+      const inp = document.getElementById(inputId);
+      if(inp && !inp.disabled) {
+        inp.value += letter.toLowerCase();
+        inp.focus();
+      }
+    };
+    kbd.appendChild(btn);
+  });
+
+  const spaceBtn = document.createElement('button');
+  spaceBtn.type = 'button'; spaceBtn.className = 'key-btn key-wide key-action'; spaceBtn.textContent = 'Space ␣';
+  spaceBtn.onclick = () => {
+    soundSelect();
+    const inp = document.getElementById(inputId);
+    if(inp && !inp.disabled) { inp.value += ' '; inp.focus(); }
+  };
+  kbd.appendChild(spaceBtn);
+
+  const bsBtn = document.createElement('button');
+  bsBtn.type = 'button'; bsBtn.className = 'key-btn key-wide key-action'; bsBtn.textContent = '⌫ Delete';
+  bsBtn.onclick = () => {
+    soundSelect();
+    const inp = document.getElementById(inputId);
+    if(inp && !inp.disabled) { inp.value = inp.value.slice(0, -1); inp.focus(); }
+  };
+  kbd.appendChild(bsBtn);
+}
+
+function loadSpellWord(){
+  document.getElementById('spellCompleteScreen').classList.remove('show');
+  document.getElementById('spellQuestionArea').style.display='';
+  const v=VOCAB[spellIndex];
+  document.getElementById('spellCounter').textContent='Word '+(spellIndex+1)+' of '+VOCAB.length;
+  document.getElementById('spellClueText').textContent=v.definition;
+  const inp=document.getElementById('spellInput');
+  inp.value=''; inp.className='blank-input spell-input'; inp.disabled=false;
+  document.getElementById('spellFeedbackBanner').className='feedback-banner';
+  document.getElementById('checkSpellBtn').style.display='inline-flex';
+  document.getElementById('checkSpellBtn').disabled=false;
+  document.getElementById('nextSpellBtn').style.display='none';
+  spellAttempts=0;
+  renderKidKeyboard('kidKeyboard', 'spellInput');
+}
+
+function handleCheckSpell(){
+  const v=VOCAB[spellIndex];
+  const inp=document.getElementById('spellInput');
+  const userVal=inp.value.trim().toLowerCase();
+  const targetVal=v.word.trim().toLowerCase();
+
+  if(!userVal) return;
+
+  if(userVal===targetVal){
+    inp.classList.add('correct');
+    inp.disabled=true;
+    document.getElementById('checkSpellBtn').style.display='none';
+    document.getElementById('nextSpellBtn').style.display='inline-flex';
+    showSpellFeedback(true, `Correct! ${v.emoji} "${v.word}" is spelled correctly! 🎉`, v.example);
+    soundCorrect();
+    spellCorrectCount++;
+    STATE.score+=10;
+    if(!STATE.spellMastered) STATE.spellMastered=[];
+    if(!STATE.spellMastered.includes(v.id)) STATE.spellMastered.push(v.id);
+    saveState(); renderStats(); checkBadges();
+  } else {
+    inp.classList.add('wrong');
+    soundWrong();
+    spellAttempts++;
+    if(spellAttempts < 2){
+      showSpellFeedback(false, 'Not quite! Click the speaker to listen again and retry.', '');
+      setTimeout(()=>{
+        inp.classList.remove('wrong');
+        inp.value='';
+        document.getElementById('spellFeedbackBanner').className='feedback-banner';
+      }, 1800);
+    } else {
+      inp.disabled=true;
+      document.getElementById('checkSpellBtn').style.display='none';
+      document.getElementById('nextSpellBtn').style.display='inline-flex';
+      showSpellFeedback(false, `The correct spelling is: "${v.word}"`, `Definition: ${v.definition}`);
+    }
+  }
+}
+
+function showSpellFeedback(ok, msg, exp){
+  const b=document.getElementById('spellFeedbackBanner');
+  b.className='feedback-banner show '+(ok?'success':'error');
+  document.getElementById('spellFeedbackIcon').textContent=ok?'✅':'❌';
+  document.getElementById('spellFeedbackMsg').textContent=msg;
+  document.getElementById('spellFeedbackExp').textContent=exp||'';
+}
+
+document.getElementById('listenBtn').onclick=()=>{ soundSelect(); speakWord(VOCAB[spellIndex].word); };
+document.getElementById('repeatBtn').onclick=()=>{ soundSelect(); speakWord(VOCAB[spellIndex].word); };
+document.getElementById('checkSpellBtn').onclick=()=>{ soundSelect(); handleCheckSpell(); };
+document.getElementById('nextSpellBtn').onclick=()=>{
+  soundSelect();
+  spellIndex++;
+  if(spellIndex >= VOCAB.length){
+    soundFanfare(); launchConfetti();
+    document.getElementById('spellQuestionArea').style.display='none';
+    document.getElementById('spellCompleteScreen').classList.add('show');
+    document.getElementById('spellCompleteSub').textContent='You correctly spelled '+spellCorrectCount+' out of '+VOCAB.length+' words!';
+  } else {
+    loadSpellWord();
+  }
+};
+document.getElementById('replaySpellBtn').onclick=()=>{
+  spellIndex=0; spellCorrectCount=0; soundSelect(); loadSpellWord();
+};
+document.getElementById('spellInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){
+    if(document.getElementById('checkSpellBtn').style.display!=='none'){
+      handleCheckSpell();
+    } else if(document.getElementById('nextSpellBtn').style.display!=='none'){
+      document.getElementById('nextSpellBtn').click();
+    }
+  }
+});
+
+/* ──────────── START / RESET ──────────── */
+document.getElementById('startBtn').onclick=()=>{
+  const name=document.getElementById('explorerNameInput').value.trim();
+  if(name){STATE.explorerName=name;saveState();}
+  const displayName=STATE.explorerName||'Explorer';
+  document.getElementById('welcomeMsg').textContent='Welcome back, '+displayName+'! Your daily streak: '+STATE.dailyStreakDays+' day(s) 🔥';
+  soundSelect();updateDailyStreak();renderStats();showQuestion();
+};
+document.getElementById('explorerNameInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('startBtn').click();});
+if(STATE.explorerName)document.getElementById('explorerNameInput').value=STATE.explorerName;
+
+document.getElementById('resetLink').onclick=e=>{
+  e.preventDefault();
+  if(confirm('Reset ALL progress for Earth Domains Expedition? This cannot be undone.'))
+    {localStorage.removeItem(STATE_KEY);location.reload();}
+};
+
+/* ──────────── PART 5 STUDY TAB & QA ACCORDION ──────────── */
+function switchStudyTab(tab){
+  soundSelect();
+  const btnNotes = document.getElementById('btnStudyNotes');
+  const btnQa = document.getElementById('btnStudyQa');
+  const blockNotes = document.getElementById('blockStudyNotes');
+  const blockQa = document.getElementById('blockStudyQa');
+
+  if(tab === 'notes'){
+    btnNotes.classList.add('active');
+    btnQa.classList.remove('active');
+    blockNotes.classList.add('active');
+    blockQa.classList.remove('active');
+  } else {
+    btnQa.classList.add('active');
+    btnNotes.classList.remove('active');
+    blockQa.classList.add('active');
+    blockNotes.classList.remove('active');
+  }
+}
+function toggleQa(el){
+  soundSelect();
+  el.classList.toggle('open');
+}
+
+/* ──────────── INIT ──────────── */
+function init(){
+  updateDailyStreak();renderStats();renderLevelTabs();renderSetTabs();renderBadges();renderVocabGrid();loadSpellWord();showQuestion();
+}
+init();
+</script>
+</body>
+</html>

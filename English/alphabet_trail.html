@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alphabet Trail — Word Ordering Expedition for Janani</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-night: #132923;
+  --bg-night2: #0d201b;
+  --panel: #1b3730;
+  --panel-line: #2c4e44;
+  --paper: #f4ecd8;
+  --paper-dim: #e7dcc0;
+  --ink: #17281f;
+  --amber: #e8a33d;
+  --amber-dim: #a97527;
+  --berry: #d1566a;
+  --leaf: #7ab873;
+  --cream-text: #eef1e6;
+  --cream-text-dim: #b9c4bb;
+  --card-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg-night);
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(232,163,61,0.08), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(122,184,115,0.07), transparent 45%);
+  color: var(--cream-text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display { font-family: 'Baloo 2', sans-serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+::selection { background: var(--amber); color: var(--ink); }
+
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- HERO ---------- */
+.hero {
+  padding: 54px 20px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner { max-width: 980px; margin: 0 auto; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(232,163,61,0.08);
+}
+.hero h1 {
+  font-size: clamp(34px, 5.5vw, 56px);
+  line-height: 1.05;
+  margin: 18px 0 10px;
+  font-weight: 800;
+  color: var(--cream-text);
+}
+.hero h1 span { color: var(--amber); }
+.hero p.lede {
+  font-size: 16.5px; line-height: 1.6; color: var(--cream-text-dim);
+  max-width: 580px; margin: 0 0 24px;
+}
+.name-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.name-row input {
+  background: var(--panel); border: 1px solid var(--panel-line); color: var(--cream-text);
+  padding: 11px 14px; border-radius: 10px; font-size: 15px; width: 240px;
+}
+.name-row button {
+  background: var(--amber); color: var(--ink); border: none; font-weight: 700;
+  padding: 11px 18px; border-radius: 10px; font-size: 15px;
+  transition: transform .15s ease, background .15s ease;
+}
+.name-row button:hover { background: #f2b559; transform: translateY(-1px); }
+
+/* SVG Compass Signature */
+.compass {
+  position: absolute; right: -20px; top: 25px; width: 220px; height: 220px; opacity: 0.85;
+  pointer-events: none;
+}
+@media (max-width: 760px) { .compass { display: none; } }
+
+/* ---------- STATS STRIP ---------- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--panel-line);
+  border: 1px solid var(--panel-line);
+  border-radius: 14px; overflow: hidden;
+  margin: 0 0 36px;
+}
+.stat { background: var(--panel); padding: 18px 16px; text-align: center; }
+.stat .num { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; color: var(--amber); }
+.stat .lbl { font-size: 12px; color: var(--cream-text-dim); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- SECTION HEADERS ---------- */
+.section { padding: 10px 0 46px; }
+.section-head { margin-bottom: 24px; }
+.section-head .tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--leaf);
+  text-transform: uppercase; letter-spacing: .12em;
+}
+.section-head h2 { font-size: clamp(24px, 3.6vw, 32px); margin: 6px 0 8px; color: var(--cream-text); }
+.section-head p { color: var(--cream-text-dim); max-width: 620px; line-height: 1.55; margin: 0; }
+
+/* ---------- LEVEL SELECTOR TABS ---------- */
+.level-tabs {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.tab-btn {
+  background: var(--panel); border: 1px solid var(--panel-line); color: var(--cream-text-dim);
+  padding: 10px 18px; border-radius: 12px; font-family: 'Baloo 2', sans-serif; font-weight: 700;
+  font-size: 15px; display: flex; align-items: center; gap: 8px; transition: all .15s ease;
+}
+.tab-btn:hover { border-color: var(--amber-dim); color: var(--cream-text); }
+.tab-btn.active {
+  background: var(--amber); color: var(--ink); border-color: var(--amber);
+  box-shadow: 0 4px 14px rgba(232,163,61,0.25);
+}
+.tab-btn .badge-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 6px;
+  border-radius: 6px; background: rgba(0,0,0,0.15);
+}
+
+/* ---------- QUIZ BOARD CONTAINER ---------- */
+.quiz-container {
+  background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 20px; padding: 32px 28px; position: relative;
+  box-shadow: var(--card-shadow);
+}
+.quiz-header {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding-bottom: 18px;
+  border-bottom: 1px dashed var(--panel-line);
+}
+.quiz-title-box h3 { margin: 0; font-size: 24px; color: var(--cream-text); }
+.quiz-title-box p { margin: 4px 0 0; font-size: 13.5px; color: var(--cream-text-dim); }
+
+.sound-toggle-btn {
+  background: rgba(255,255,255,0.06); border: 1px solid var(--panel-line);
+  color: var(--amber); padding: 8px 14px; border-radius: 8px; font-size: 13px;
+  display: flex; align-items: center; gap: 6px; font-weight: 600;
+}
+
+/* Instructions Prompt */
+.prompt-box {
+  background: rgba(232,163,61,0.09); border: 1px solid var(--amber-dim);
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 28px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.prompt-box .icon { font-size: 22px; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+.prompt-box p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--paper); }
+.prompt-box strong { color: var(--amber); }
+
+/* Slots & Cards Container */
+.sorting-deck {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px;
+}
+
+.word-slot {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg-night2); border: 2px dashed var(--panel-line);
+  border-radius: 14px; padding: 8px 14px; min-height: 68px;
+  transition: all .2s ease; position: relative;
+}
+.word-slot.drag-over {
+  border-color: var(--amber); background: rgba(232,163,61,0.12);
+  transform: scale(1.01);
+}
+.slot-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+  color: var(--amber-dim); width: 32px; height: 32px; border-radius: 8px;
+  background: var(--panel); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 1px solid var(--panel-line);
+}
+
+/* Interactive Word Card */
+.word-card {
+  flex: 1; background: var(--paper); color: var(--ink);
+  border-radius: 12px; padding: 12px 18px; display: flex;
+  align-items: center; justify-content: space-between; gap: 12px;
+  cursor: grab; user-select: none; transition: all .18s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 2px solid transparent;
+}
+.word-card:active { cursor: grabbing; }
+.word-card.dragging { opacity: 0.4; transform: scale(0.98); }
+.word-card.selected {
+  border-color: var(--amber); background: #fff5db;
+  box-shadow: 0 0 0 4px rgba(232,163,61,0.3); transform: translateY(-2px);
+}
+.word-card.correct-pos {
+  border-color: var(--leaf); background: #e9f5e7;
+}
+.word-card.wrong-pos {
+  border-color: var(--berry); background: #faeaec;
+}
+
+.word-text {
+  font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px;
+  letter-spacing: 0.02em; color: var(--ink);
+}
+
+.card-controls {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.btn-move {
+  background: rgba(23,40,31,0.08); border: 1px solid rgba(23,40,31,0.15);
+  color: var(--ink); width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
+  transition: background .12s ease;
+}
+.btn-move:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+
+.drag-handle {
+  color: #8b998e; font-size: 16px; cursor: grab; padding: 0 4px;
+  display: flex; align-items: center;
+}
+
+/* Action Control Buttons */
+.action-row {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; border-top: 1px dashed var(--panel-line);
+  padding-top: 22px;
+}
+.left-actions, .right-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--amber); color: var(--ink); border: none; font-weight: 800;
+  font-family: 'Baloo 2', sans-serif; font-size: 17px; padding: 12px 24px;
+  border-radius: 12px; transition: all .15s ease; display: inline-flex;
+  align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(232,163,61,0.25);
+}
+.btn-primary:hover { background: #f2b559; transform: translateY(-2px); }
+
+.btn-secondary {
+  background: transparent; color: var(--cream-text); border: 1px solid var(--panel-line);
+  font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 12px;
+  transition: all .15s ease; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { border-color: var(--amber-dim); background: rgba(255,255,255,0.04); }
+
+.btn-hint {
+  background: rgba(122,184,115,0.12); color: var(--leaf); border: 1px solid var(--leaf);
+  font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 12px;
+  transition: all .15s ease; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-hint:hover { background: var(--leaf); color: var(--ink); }
+
+/* Feedback Banner */
+.feedback-banner {
+  margin-top: 20px; padding: 16px 20px; border-radius: 12px; font-weight: 600;
+  font-size: 15px; display: none; align-items: center; justify-content: space-between;
+}
+.feedback-banner.show { display: flex; }
+.feedback-banner.success {
+  background: rgba(122,184,115,0.18); border: 1px solid var(--leaf); color: #a4e09e;
+}
+.feedback-banner.error {
+  background: rgba(209,86,106,0.18); border: 1px solid var(--berry); color: #f59ea9;
+}
+
+/* ---------- MODAL OVERLAY & MODAL DIALOGS ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(9,18,15,0.8); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+  z-index: 100; overflow-y: auto;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--paper); color: var(--ink); border-radius: 20px;
+  max-width: 660px; width: 100%; padding: 32px 28px 28px; position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin: auto;
+}
+.modal h3 { font-size: 24px; margin: 0 0 6px; color: var(--ink); }
+.modal p.sub { font-size: 14px; color: #5a6b5f; margin: 0 0 20px; }
+.modal-close {
+  position: absolute; top: 20px; right: 20px; background: none; border: none;
+  font-size: 22px; color: #5a6b5f; width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; transition: background .12s ease;
+}
+.modal-close:hover { background: rgba(23,40,31,0.08); }
+
+/* Hint Letter Comparison Table */
+.hint-table-box {
+  background: #fff; border: 1px solid #d9cead; border-radius: 14px; padding: 18px;
+  margin-bottom: 20px; overflow-x: auto;
+}
+.hint-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 16px; }
+.hint-table th { text-align: left; padding: 8px 12px; font-size: 12px; text-transform: uppercase; color: #6b7a6e; border-bottom: 2px solid #e7dcc0; }
+.hint-table td { padding: 10px 12px; border-bottom: 1px dashed #e7dcc0; }
+.char-match { color: var(--leaf); font-weight: bold; background: #eef8ec; padding: 2px 4px; border-radius: 4px; }
+.char-diff { color: var(--berry); font-weight: bold; background: #fde8ea; padding: 2px 4px; border-radius: 4px; }
+.char-empty { color: #aaa; font-style: italic; }
+
+.rule-box {
+  background: #fff9ec; border: 1.5px dashed var(--amber-dim); border-radius: 12px;
+  padding: 16px 18px; font-size: 14px; line-height: 1.6; margin-bottom: 20px;
+}
+.rule-box h4 { margin: 0 0 8px; font-size: 16px; color: var(--amber-dim); font-family: 'Baloo 2', sans-serif; }
+
+/* Custom Word List Creator Modal Form */
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--ink); }
+.form-group input, .form-group textarea {
+  width: 100%; background: #fff; border: 1.5px solid #d9cead; border-radius: 10px;
+  padding: 12px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--ink);
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+
+/* Badges Section Grid */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+.badge {
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px; padding: 16px;
+  text-align: center; opacity: 0.4; transition: opacity .2s ease, border-color .2s ease;
+}
+.badge.earned { opacity: 1; border-color: var(--amber-dim); }
+.badge .icon-svg { width: 36px; height: 36px; margin-bottom: 8px; }
+.badge .bname { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 14px; }
+.badge .bdesc { font-size: 11px; color: var(--cream-text-dim); margin-top: 3px; }
+
+/* Canvas Confetti */
+#confettiCanvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 150; width: 100vw; height: 100vh;
+}
+
+footer { padding: 30px 20px 50px; text-align: center; color: var(--cream-text-dim); font-size: 12.5px; }
+.reset-link { background: none; border: none; color: var(--berry); text-decoration: underline; font-size: 12.5px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ---------- HERO ---------- -->
+<section class="hero">
+  <svg class="compass" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="92" stroke="#e8a33d" stroke-width="1.5" stroke-opacity="0.5"/>
+    <circle cx="100" cy="100" r="70" stroke="#e8a33d" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 6"/>
+    <g id="needle" style="transform-origin:100px 100px;">
+      <path d="M100 30 L112 100 L100 100 Z" fill="#e8a33d"/>
+      <path d="M100 170 L88 100 L100 100 Z" fill="#f4ecd8" fill-opacity="0.6"/>
+    </g>
+    <circle cx="100" cy="100" r="6" fill="#f4ecd8"/>
+    <text x="100" y="22" fill="#eef1e6" font-size="11" text-anchor="middle" font-family="JetBrains Mono">N</text>
+  </svg>
+  <div class="hero-inner">
+    <span class="eyebrow">● Educational Expedition · English Alphabetical Order</span>
+    <h1>The <span>Alphabet Trail</span></h1>
+    <p class="lede">Help Janani master alphabetical ordering! Arrange words from A to Z across pioneer paths, forest creeks, and tricky prefix trails.</p>
+    <div class="name-row">
+      <input id="nameInput" type="text" placeholder="Explorer's name (Janani)" maxlength="30"/>
+      <button id="saveNameBtn">Save Explorer</button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- ---------- STATS STRIP ---------- -->
+  <div class="stats">
+    <div class="stat"><div class="num mono" id="statScore">0</div><div class="lbl">Total Score</div></div>
+    <div class="stat"><div class="num mono" id="statStreak">0 🔥</div><div class="lbl">Active Streak</div></div>
+    <div class="stat"><div class="num mono" id="statSolved">0</div><div class="lbl">Sets Ordered</div></div>
+    <div class="stat"><div class="num mono" id="statBadges">0<span style="color:var(--cream-text-dim)">/6</span></div><div class="lbl">Badges Earned</div></div>
+  </div>
+
+  <!-- ---------- QUIZ SECTION ---------- -->
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">Part 1 · The Alphabetical Sorting Quest</span>
+      <h2>Choose a Trail &amp; Sort the Words</h2>
+      <p>Drag or tap the cards to arrange the words in exact alphabetical dictionary order.</p>
+    </div>
+
+    <!-- LEVEL TABS -->
+    <div class="level-tabs" id="levelTabs"></div>
+
+    <!-- MAIN QUIZ BOARD -->
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-title-box">
+          <h3 id="currentLevelTitle">Level 1 · Pioneer Ridge</h3>
+          <p id="currentLevelDesc">Sort words that start with different letters.</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="sound-toggle-btn" id="soundToggleBtn" onclick="toggleAudio()">
+            <span id="soundIcon">🔊</span> Sound: ON
+          </button>
+          <button class="btn-secondary" style="font-size:13px; padding:8px 14px;" onclick="openCustomCreator()">
+            ➕ Add Custom Words
+          </button>
+        </div>
+      </div>
+
+      <!-- PROMPT INSTRUCTIONS -->
+      <div class="prompt-box">
+        <div class="icon">💡</div>
+        <div>
+          <p id="questionPromptText">Arrange these words in <strong>alphabetical order</strong> from 1 (first in dictionary) to 4 (last in dictionary).</p>
+        </div>
+      </div>
+
+      <!-- SORTING DECK SLOTS -->
+      <div class="sorting-deck" id="sortingDeck"></div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-row">
+        <div class="left-actions">
+          <button class="btn-primary" onclick="checkOrder()">✨ Check Order</button>
+          <button class="btn-secondary" onclick="resetCurrentSet()">🔄 Shuffle / Reset</button>
+        </div>
+        <div class="right-actions">
+          <button class="btn-hint" onclick="showRuleHintModal()">🔍 Rule Breakdown Hint</button>
+          <button class="btn-secondary" id="nextBtn" style="display:none; border-color:var(--amber); color:var(--amber);" onclick="nextSet()">Next Set ➔</button>
+        </div>
+      </div>
+
+      <!-- FEEDBACK BANNER -->
+      <div class="feedback-banner" id="feedbackBanner">
+        <span id="feedbackText"></span>
+        <button class="btn-secondary" style="padding:4px 10px; font-size:12px; margin-left:10px;" onclick="hideFeedback()">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- BADGES SECTION ---------- -->
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">Part 2 · Explorer Badges</span>
+      <h2>Achievements along the Trail</h2>
+      <p>Earn badges by completing trail levels and sorting tricky word combinations!</p>
+    </div>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <footer>
+    Progress is saved automatically on this device. <button class="reset-link" onclick="resetAllProgress()">Reset all progress</button>
+  </footer>
+</div>
+
+<!-- ---------- HINT & RULE BREAKDOWN MODAL ---------- -->
+<div class="modal-overlay" id="hintModalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeHintModal()">✕</button>
+    <h3>Alphabetical Rule Breakdown</h3>
+    <p class="sub">Here is why these words go in this specific dictionary order:</p>
+
+    <div class="hint-table-box">
+      <table class="hint-table" id="hintTable">
+        <!-- Injected via JS -->
+      </table>
+    </div>
+
+    <div class="rule-box" id="ruleBoxExplanation">
+      <!-- Injected via JS -->
+    </div>
+
+    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="closeHintModal()">Got it! Let me try</button>
+  </div>
+</div>
+
+<!-- ---------- PARENT CUSTOM WORD CREATOR MODAL ---------- -->
+<div class="modal-overlay" id="customModalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCustomModal()">✕</button>
+    <h3>Parent Word List Creator</h3>
+    <p class="sub">Add a custom spelling list or homework assignment for Janani!</p>
+
+    <div class="form-group">
+      <label for="customSetName">Trail Title</label>
+      <input type="text" id="customSetName" placeholder="e.g. Weekly Homework Words #1" maxlength="40"/>
+    </div>
+
+    <div class="form-group">
+      <label for="customWordsInput">Words (separated by commas)</label>
+      <textarea id="customWordsInput" placeholder="e.g. beetle, bee, beehive, beech"></textarea>
+      <small style="color:#6b7a6e; display:block; margin-top:4px;">Tip: Enter 4 to 6 words that you want her to order alphabetically.</small>
+    </div>
+
+    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="saveCustomWordSet()">💾 Save Custom Trail</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- SOUND SYNTHESIZER (WEB AUDIO API) ---------------- */
+let audioEnabled = true;
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+  const btn = document.getElementById('soundToggleBtn');
+  btn.innerHTML = audioEnabled ? '<span>🔊</span> Sound: ON' : '<span>🔇</span> Sound: OFF';
+}
+
+function playSound(type) {
+  if (!audioEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+
+  const now = audioCtx.currentTime;
+
+  if (type === 'correct') {
+    // Upbeat Arpeggio: C5, E5, G5, C6
+    const freqs = [523.25, 659.25, 783.99, 1046.50];
+    freqs.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.25);
+    });
+  } else if (type === 'wrong') {
+    // Gentle Error Thud
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(180, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.2);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.2);
+  } else if (type === 'fanfare') {
+    // Level Complete Fanfare
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+      gain.gain.setValueAtTime(0.25, now + idx * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.1);
+      osc.stop(now + idx * 0.1 + 0.35);
+    });
+  } else if (type === 'select') {
+    // Soft Click
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(440, now);
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
+}
+
+/* ---------------- CANVAS CONFETTI SYSTEM ---------------- */
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function triggerConfetti() {
+  particles = [];
+  const colors = ['#e8a33d', '#7ab873', '#d1566a', '#f4ecd8', '#64b5f6'];
+  for (let i = 0; i < 90; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2 - 50,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.7) * 16,
+      size: Math.random() * 8 + 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360,
+      rSpeed: (Math.random() - 0.5) * 10,
+      life: 1
+    });
+  }
+  requestAnimationFrame(updateConfetti);
+}
+
+function updateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  let active = false;
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.4; // gravity
+    p.rotation += p.rSpeed;
+    p.life -= 0.015;
+
+    if (p.life > 0) {
+      active = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    }
+  });
+
+  if (active) {
+    requestAnimationFrame(updateConfetti);
+  }
+}
+
+/* ---------------- DATASETS ---------------- */
+const LEVELS = [
+  {
+    id: 1,
+    title: "Level 1 · Pioneer Ridge",
+    desc: "Words that start with completely different first letters.",
+    badgeId: "badge1",
+    sets: [
+      { words: ["apple", "cat", "dog", "zebra"] },
+      { words: ["bear", "fox", "owl", "wolf"] },
+      { words: ["earth", "moon", "star", "sun"] },
+      { words: ["boat", "car", "plane", "train"] }
+    ]
+  },
+  {
+    id: 2,
+    title: "Level 2 · Forest Creek",
+    desc: "Words starting with the same 1st letter, but different 2nd letters.",
+    badgeId: "badge2",
+    sets: [
+      { words: ["ant", "bear", "cat", "duck"] },
+      { words: ["banana", "blue", "boat", "butter"] },
+      { words: ["game", "ghost", "giant", "green"] },
+      { words: ["lamp", "leaf", "lion", "lock"] }
+    ]
+  },
+  {
+    id: 3,
+    title: "Level 3 · Deep Woods (Tricky Prefixes)",
+    desc: "Words starting with the same first 2 or 3 letters (e.g. bee, beech, beehive, beetle).",
+    badgeId: "badge3",
+    sets: [
+      { words: ["bee", "beech", "beehive", "beetle"] }, // User's requested example!
+      { words: ["track", "trade", "trail", "train"] },
+      { words: ["spark", "speak", "speed", "spell"] },
+      { words: ["camp", "camper", "camping", "campsite"] }
+    ]
+  },
+  {
+    id: 4,
+    title: "Level 4 · Master Mountain Peak",
+    desc: "Challenging 5-word sets with subtle prefix variations.",
+    badgeId: "badge4",
+    sets: [
+      { words: ["star", "starlight", "starship", "starry", "start"] },
+      { words: ["play", "player", "playful", "playground", "playing"] },
+      { words: ["rain", "rainbow", "raindrop", "rainy", "raise"] },
+      { words: ["book", "bookcase", "booklet", "bookmark", "bookshelf"] }
+    ]
+  },
+  {
+    id: 5,
+    title: "Level 5 · Custom Parent Trail",
+    desc: "Custom word lists created by parents or teachers.",
+    badgeId: "badge5",
+    sets: []
+  }
+];
+
+const BADGES = [
+  { id: "badge1", name: "Alphabet Scout", desc: "Complete Level 1: Pioneer Ridge", icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 2L15 9H22 L16.5 13.5 L18.5 20.5 L12 16 L5.5 20.5 L7.5 13.5 L2 9 H9 L12 2Z" stroke="#e8a33d" stroke-width="1.8" stroke-linejoin="round"/></svg>` },
+  { id: "badge2", name: "Letter Explorer", desc: "Complete Level 2: Forest Creek", icon: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7ab873" stroke-width="1.8"/><path d="M12 6V12L16 14" stroke="#7ab873" stroke-width="1.8" stroke-linecap="round"/></svg>` },
+  { id: "badge3", name: "Prefix Master", desc: "Solve the tricky bee/beech/beehive/beetle set!", icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 19L12 4L20 19H4Z" stroke="#e8a33d" stroke-width="1.8"/><path d="M12 10V14" stroke="#e8a33d" stroke-width="1.8"/><circle cx="12" cy="16.5" r="0.75" fill="#e8a33d"/></svg>` },
+  { id: "badge4", name: "Mountain Sorter", desc: "Complete Level 4: Master Mountain", icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 10L14 16L18 9L21 20H3Z" stroke="#d1566a" stroke-width="1.8" stroke-linejoin="round"/></svg>` },
+  { id: "badge5", name: "Custom Builder", desc: "Create your own parent custom word list", icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M11 4H4v14h14v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="#64b5f6" stroke-width="1.8" stroke-linecap="round"/></svg>` },
+  { id: "badge6", name: "Perfect Streak", desc: "Solve 3 word sets in a row on the first try", icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#e8a33d" stroke-width="1.8" stroke-linejoin="round"/></svg>` }
+];
+
+/* ---------------- STATE MANAGEMENT ---------------- */
+let activeLevelId = 1;
+let activeSetIndex = 0;
+let currentWords = [];
+let targetCorrectOrder = [];
+let selectedIndex = null;
+let dragSrcIndex = null;
+
+let state = {
+  explorerName: "Janani",
+  score: 0,
+  streak: 0,
+  totalSolved: 0,
+  earnedBadges: [],
+  customSets: []
+};
+
+/* ---------------- LOCAL STORAGE PERSISTENCE ---------------- */
+function loadState() {
+  const saved = localStorage.getItem('janani_alphabet_trail_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    } catch(e) {}
+  }
+  document.getElementById('nameInput').value = state.explorerName || "Janani";
+
+  // Merge custom sets into Level 5
+  LEVELS[4].sets = state.customSets.length > 0 ? state.customSets : [
+    { name: "Sample Parent Set", words: ["beetle", "bee", "beehive", "beech"] }
+  ];
+
+  updateStatsUI();
+  renderBadges();
+  renderLevelTabs();
+}
+
+function saveState() {
+  localStorage.setItem('janani_alphabet_trail_state', JSON.stringify(state));
+  updateStatsUI();
+  renderBadges();
+}
+
+function resetAllProgress() {
+  if (confirm("Are you sure you want to reset all progress and score?")) {
+    localStorage.removeItem('janani_alphabet_trail_state');
+    state = { explorerName: "Janani", score: 0, streak: 0, totalSolved: 0, earnedBadges: [], customSets: [] };
+    saveState();
+    loadLevel(1, 0);
+  }
+}
+
+/* ---------------- UI RENDERERS ---------------- */
+function updateStatsUI() {
+  document.getElementById('statScore').textContent = state.score;
+  document.getElementById('statStreak').textContent = state.streak + " 🔥";
+  document.getElementById('statSolved').textContent = state.totalSolved;
+  document.getElementById('statBadges').innerHTML = `${state.earnedBadges.length}<span style="color:var(--cream-text-dim)">/6</span>`;
+}
+
+function renderBadges() {
+  const grid = document.getElementById('badgeGrid');
+  grid.innerHTML = BADGES.map(b => {
+    const isEarned = state.earnedBadges.includes(b.id);
+    return `
+      <div class="badge ${isEarned ? 'earned' : ''}">
+        <div class="icon-svg">${b.icon}</div>
+        <div class="bname">${b.name}</div>
+        <div class="bdesc">${b.desc}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderLevelTabs() {
+  const tabsContainer = document.getElementById('levelTabs');
+  tabsContainer.innerHTML = LEVELS.map(lvl => {
+    const isActive = lvl.id === activeLevelId;
+    const count = lvl.sets.length;
+    return `
+      <button class="tab-btn ${isActive ? 'active' : ''}" onclick="selectLevel(${lvl.id})">
+        ${lvl.title.split('·')[1] || lvl.title}
+        <span class="badge-pill">${count} sets</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectLevel(lvlId) {
+  activeLevelId = lvlId;
+  activeSetIndex = 0;
+  renderLevelTabs();
+  loadLevel(activeLevelId, activeSetIndex);
+}
+
+function loadLevel(lvlId, setIdx) {
+  const lvl = LEVELS.find(l => l.id === lvlId);
+  if (!lvl || lvl.sets.length === 0) {
+    if (lvlId === 5) {
+      alert("No custom word lists created yet! Click '+ Add Custom Words' to create one.");
+      openCustomCreator();
+      return;
+    }
+    return;
+  }
+
+  document.getElementById('currentLevelTitle').textContent = `${lvl.title} (Set ${setIdx + 1}/${lvl.sets.length})`;
+  document.getElementById('currentLevelDesc').textContent = lvl.desc;
+
+  const rawWords = [...lvl.sets[setIdx].words];
+  // Calculate correct alphabetical order
+  targetCorrectOrder = [...rawWords].sort((a, b) => a.localeCompare(b));
+
+  // Shuffle for initial presentation (ensuring it's not pre-sorted)
+  currentWords = [...rawWords];
+  let isSorted = true;
+  for (let i = 0; i < currentWords.length; i++) {
+    if (currentWords[i] !== targetCorrectOrder[i]) { isSorted = false; break; }
+  }
+  if (isSorted && currentWords.length > 1) {
+    // Force a shuffle if already sorted
+    currentWords.reverse();
+  }
+
+  selectedIndex = null;
+  hideFeedback();
+  document.getElementById('nextBtn').style.display = 'none';
+  renderDeck();
+}
+
+/* ---------------- DECK RENDER & DRAG / TOUCH LOGIC ---------------- */
+function renderDeck() {
+  const deck = document.getElementById('sortingDeck');
+  deck.innerHTML = '';
+
+  currentWords.forEach((word, idx) => {
+    const slot = document.createElement('div');
+    slot.className = 'word-slot';
+    slot.dataset.index = idx;
+
+    // Drag Over Events
+    slot.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      slot.classList.add('drag-over');
+    });
+    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+    slot.addEventListener('drop', (e) => {
+      e.preventDefault();
+      slot.classList.remove('drag-over');
+      const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+      if (!isNaN(fromIdx) && fromIdx !== idx) {
+        swapWords(fromIdx, idx);
+      }
+    });
+
+    const isSelected = selectedIndex === idx;
+
+    slot.innerHTML = `
+      <div class="slot-num">${idx + 1}</div>
+      <div class="word-card ${isSelected ? 'selected' : ''}" draggable="true" data-index="${idx}">
+        <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+        <span class="word-text">${word}</span>
+        <div class="card-controls">
+          <button class="btn-move" title="Move Up" onclick="moveUp(${idx}, event)">▲</button>
+          <button class="btn-move" title="Move Down" onclick="moveDown(${idx}, event)">▼</button>
+        </div>
+      </div>
+    `;
+
+    // Click selection logic for tap-to-swap
+    const cardEl = slot.querySelector('.word-card');
+    cardEl.addEventListener('click', (e) => {
+      if (e.target.classList.contains('btn-move')) return;
+      playSound('select');
+      if (selectedIndex === null) {
+        selectedIndex = idx;
+      } else if (selectedIndex === idx) {
+        selectedIndex = null; // deselect
+      } else {
+        swapWords(selectedIndex, idx);
+        selectedIndex = null;
+      }
+      renderDeck();
+    });
+
+    // Native HTML5 Drag Start
+    cardEl.addEventListener('dragstart', (e) => {
+      dragSrcIndex = idx;
+      e.dataTransfer.setData('text/plain', idx);
+      cardEl.classList.add('dragging');
+    });
+    cardEl.addEventListener('dragend', () => {
+      cardEl.classList.remove('dragging');
+    });
+
+    deck.appendChild(slot);
+  });
+}
+
+function swapWords(fromIdx, toIdx) {
+  const temp = currentWords[fromIdx];
+  currentWords[fromIdx] = currentWords[toIdx];
+  currentWords[toIdx] = temp;
+  hideFeedback();
+  renderDeck();
+}
+
+function moveUp(idx, e) {
+  e.stopPropagation();
+  if (idx > 0) {
+    swapWords(idx, idx - 1);
+    playSound('select');
+  }
+}
+
+function moveDown(idx, e) {
+  e.stopPropagation();
+  if (idx < currentWords.length - 1) {
+    swapWords(idx, idx + 1);
+    playSound('select');
+  }
+}
+
+function resetCurrentSet() {
+  loadLevel(activeLevelId, activeSetIndex);
+  playSound('select');
+}
+
+/* ---------------- VERIFICATION & CHECK LOGIC ---------------- */
+function checkOrder() {
+  let isCorrect = true;
+  const cards = document.querySelectorAll('.word-card');
+
+  currentWords.forEach((word, idx) => {
+    if (word === targetCorrectOrder[idx]) {
+      cards[idx].classList.add('correct-pos');
+      cards[idx].classList.remove('wrong-pos');
+    } else {
+      cards[idx].classList.add('wrong-pos');
+      cards[idx].classList.remove('correct-pos');
+      isCorrect = false;
+    }
+  });
+
+  const feedback = document.getElementById('feedbackBanner');
+  const feedbackText = document.getElementById('feedbackText');
+
+  if (isCorrect) {
+    playSound('correct');
+    triggerConfetti();
+    feedback.className = 'feedback-banner show success';
+    feedbackText.innerHTML = `🎉 <strong>Fantastic job, ${state.explorerName}!</strong> All words are in perfect alphabetical order!`;
+
+    state.score += 50;
+    state.streak += 1;
+    state.totalSolved += 1;
+
+    // Check Badges
+    checkBadgesUnlock();
+    saveState();
+
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+  } else {
+    playSound('wrong');
+    feedback.className = 'feedback-banner show error';
+    feedbackText.innerHTML = `❌ <strong>Not quite right yet.</strong> Check the highlighted cards or click <strong>'Rule Breakdown Hint'</strong> for guidance!`;
+    state.streak = 0;
+    saveState();
+  }
+}
+
+function checkBadgesUnlock() {
+  let newBadge = false;
+
+  // Level completion badges
+  if (activeLevelId === 1 && !state.earnedBadges.includes('badge1')) { state.earnedBadges.push('badge1'); newBadge = true; }
+  if (activeLevelId === 2 && !state.earnedBadges.includes('badge2')) { state.earnedBadges.push('badge2'); newBadge = true; }
+  if (activeLevelId === 3 && currentWords.includes('bee') && !state.earnedBadges.includes('badge3')) { state.earnedBadges.push('badge3'); newBadge = true; }
+  if (activeLevelId === 4 && !state.earnedBadges.includes('badge4')) { state.earnedBadges.push('badge4'); newBadge = true; }
+  if (state.streak >= 3 && !state.earnedBadges.includes('badge6')) { state.earnedBadges.push('badge6'); newBadge = true; }
+
+  if (newBadge) {
+    playSound('fanfare');
+  }
+}
+
+function nextSet() {
+  const lvl = LEVELS.find(l => l.id === activeLevelId);
+  if (activeSetIndex < lvl.sets.length - 1) {
+    activeSetIndex++;
+    loadLevel(activeLevelId, activeSetIndex);
+  } else {
+    playSound('fanfare');
+    alert(`🌟 Trail Level Completed! Amazing work, ${state.explorerName}! Moving to the next trail.`);
+    if (activeLevelId < LEVELS.length) {
+      selectLevel(activeLevelId + 1);
+    } else {
+      selectLevel(1);
+    }
+  }
+}
+
+function hideFeedback() {
+  document.getElementById('feedbackBanner').className = 'feedback-banner';
+}
+
+/* ---------------- RULE BREAKDOWN HINT MODAL ---------------- */
+function showRuleHintModal() {
+  const table = document.getElementById('hintTable');
+  const explanation = document.getElementById('ruleBoxExplanation');
+
+  const words = [...targetCorrectOrder];
+  const maxLen = Math.max(...words.map(w => w.length));
+
+  // Build table header
+  let html = `<thead><tr><th># Order</th><th>Word</th>`;
+  for (let l = 1; l <= maxLen; l++) {
+    html += `<th style="text-align:center;">Letter ${l}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+
+  // Determine common prefix
+  let commonLen = 0;
+  if (words.length > 0) {
+    for (let c = 0; c < words[0].length; c++) {
+      const char = words[0][c];
+      if (words.every(w => w[c] === char)) {
+        commonLen++;
+      } else {
+        break;
+      }
+    }
+  }
+
+  words.forEach((word, idx) => {
+    html += `<tr><td><strong>${idx + 1}</strong></td><td style="font-family:'Baloo 2',sans-serif; font-size:18px; font-weight:700;">${word}</td>`;
+    for (let c = 0; c < maxLen; c++) {
+      if (c < word.length) {
+        const char = word[c];
+        if (c < commonLen) {
+          html += `<td style="text-align:center;"><span class="char-match">${char}</span></td>`;
+        } else if (c === commonLen) {
+          html += `<td style="text-align:center;"><span class="char-diff">${char}</span></td>`;
+        } else {
+          html += `<td style="text-align:center;">${char}</td>`;
+        }
+      } else {
+        html += `<td style="text-align:center;"><span class="char-empty">-</span></td>`;
+      }
+    }
+    html += `</tr>`;
+  });
+  html += `</tbody>`;
+  table.innerHTML = html;
+
+  // Generate clear rule text
+  let ruleHtml = `<h4>📌 Alphabetical Rules for this Set:</h4>`;
+  if (commonLen > 0) {
+    ruleHtml += `<p>1. Notice that all these words start with the exact same prefix <strong>"${words[0].substring(0, commonLen)}"</strong> (highlighted in green).</p>`;
+    ruleHtml += `<p>2. To find the correct dictionary order, look at <strong>Letter ${commonLen + 1}</strong> (highlighted in pink/red):</p><ul>`;
+    words.forEach((w, i) => {
+      const nextChar = w[commonLen] ? `Letter '${w[commonLen]}'` : `(Shortest word finishes first!)`;
+      ruleHtml += `<li><strong>Position ${i + 1}: ${w}</strong> ➔ ${nextChar}</li>`;
+    });
+    ruleHtml += `</ul>`;
+    ruleHtml += `<p><em>Rule: When words start with the same letters, compare the first letter where they differ. Short words finish before longer words!</em></p>`;
+  } else {
+    ruleHtml += `<p>1. Compare the <strong>first letter</strong> of each word in the alphabet (A ➔ Z):</p><ul>`;
+    words.forEach((w, i) => {
+      ruleHtml += `<li><strong>${i + 1}. ${w}</strong> starts with <strong>'${w[0].toUpperCase()}'</strong></li>`;
+    });
+    ruleHtml += `</ul>`;
+  }
+  explanation.innerHTML = ruleHtml;
+
+  document.getElementById('hintModalOverlay').classList.add('show');
+}
+
+function closeHintModal() {
+  document.getElementById('hintModalOverlay').classList.remove('show');
+}
+
+/* ---------------- PARENT CUSTOM CREATOR MODAL ---------------- */
+function openCustomCreator() {
+  document.getElementById('customModalOverlay').classList.add('show');
+}
+function closeCustomModal() {
+  document.getElementById('customModalOverlay').classList.remove('show');
+}
+
+function saveCustomWordSet() {
+  const name = document.getElementById('customSetName').value.trim() || "Custom Parent List";
+  const rawInput = document.getElementById('customWordsInput').value;
+  const words = rawInput.split(',').map(w => w.trim().toLowerCase()).filter(w => w.length > 0);
+
+  if (words.length < 2) {
+    alert("Please enter at least 2 words separated by commas!");
+    return;
+  }
+
+  const newSet = { name: name, words: words };
+  state.customSets.push(newSet);
+  if (!state.earnedBadges.includes('badge5')) {
+    state.earnedBadges.push('badge5');
+  }
+
+  LEVELS[4].sets = state.customSets;
+  saveState();
+  closeCustomModal();
+  renderLevelTabs();
+  selectLevel(5);
+  playSound('fanfare');
+  alert("✨ Custom Trail saved! Janani can now practice this custom list!");
+}
+
+/* ---------------- NAME SAVE ---------------- */
+document.getElementById('saveNameBtn').addEventListener('click', () => {
+  const name = document.getElementById('nameInput').value.trim();
+  if (name) {
+    state.explorerName = name;
+    saveState();
+    playSound('select');
+    alert(`Explorer name updated to "${name}"!`);
+  }
+});
+
+/* ---------------- INITIALIZATION ---------------- */
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  loadLevel(1, 0);
+});
+</script>
+</body>
+</html>

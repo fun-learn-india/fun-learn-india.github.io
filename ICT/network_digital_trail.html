@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Digital Trail: Network Structures · Cambridge Grade 4 ICT</title>
+<meta name="description" content="Embark on an interactive ICT Digital Trail for Cambridge Primary Grade 4. Master computer networks, wired & wireless connections, the internet vs World Wide Web, servers, and clients!"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg-night:#132923;--bg-night2:#0d201b;--panel:#1b3730;--panel-line:#2c4e44;
+  --paper:#f4ecd8;--ink:#17281f;--amber:#e8a33d;--leaf:#7ab873;--berry:#d1566a;
+  --cream-text:#eef1e6;--cream-dim:#b9c4bb;--accent:#8a6fd8;--accent-hover:#9d85e3;--accent-glow:rgba(138,111,216,0.28);
+  --radius:12px;--radius-lg:20px;--shadow:0 4px 24px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-night);color:var(--cream-text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,.display{font-family:'Baloo 2',cursive}
+.mono{font-family:'JetBrains Mono',monospace}
+.container{max-width:860px;margin:0 auto;padding:0 16px}
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--bg-night2) 0%,#1f1c33 50%,#1b3730 100%);border-bottom:2px solid var(--panel-line);padding:32px 0 24px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(138,111,216,.18) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(138,111,216,.18);border:1px solid rgba(138,111,216,.4);border-radius:100px;padding:4px 16px;font-size:.78rem;font-weight:600;color:#b8a5f0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;color:var(--cream-text);line-height:1.15;margin-bottom:6px}
+.hero h1 span{color:var(--accent);text-shadow:0 0 20px var(--accent-glow)}
+.hero-sub{color:var(--cream-dim);font-size:.95rem;margin-bottom:24px}
+.name-row{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.name-row label{font-size:.9rem;color:var(--cream-dim);font-weight:600}
+.name-row input{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:100px;padding:8px 20px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;outline:none;width:200px;transition:border-color .2s}
+.name-row input:focus{border-color:var(--accent)}
+.name-row input::placeholder{color:var(--cream-dim);font-weight:500}
+.back-hub{display:inline-flex;align-items:center;gap:6px;color:var(--cream-dim);font-size:.8rem;font-weight:600;text-decoration:none;margin-bottom:12px;transition:color .18s}
+.back-hub:hover{color:var(--accent)}
+
+/* STATS */
+.stats{display:flex;background:var(--bg-night2);border-bottom:1.5px solid var(--panel-line);flex-wrap:wrap}
+.stat-cell{flex:1;min-width:90px;display:flex;flex-direction:column;align-items:center;padding:12px 8px;border-right:1px solid var(--panel-line);gap:2px}
+.stat-cell:last-child{border-right:none}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--accent)}
+.stat-lbl{font-size:.68rem;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.06em}
+
+/* LEVEL TABS */
+.level-tabs{display:flex;gap:8px;padding:20px 0 0;flex-wrap:wrap}
+.level-tab{flex:1;min-width:130px;background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 8px;text-align:center;cursor:pointer;transition:all .2s;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.92rem}
+.level-tab:hover{border-color:var(--accent);color:var(--cream-text)}
+.level-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
+.level-tab .tab-sub{font-size:.72rem;margin-top:2px;font-family:'Inter',sans-serif;font-weight:500}
+.level-tab .stars{font-size:.75rem;margin-top:3px}
+
+/* SET TABS */
+.set-tabs{display:flex;gap:6px;margin-top:12px;margin-bottom:0;flex-wrap:wrap}
+.set-tab{flex:1;min-width:110px;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:8px 6px;text-align:center;cursor:pointer;transition:all .2s;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;position:relative}
+.set-tab:hover:not(.set-locked){border-color:var(--accent);color:var(--cream-text)}
+.set-tab.active{background:var(--panel);border-color:var(--accent);color:var(--cream-text)}
+.set-tab.set-locked{opacity:.45;cursor:not-allowed}
+.set-tab .stab-sub{font-size:.67rem;font-family:'Inter',sans-serif;font-weight:500;margin-top:2px;color:var(--cream-dim)}
+.set-tab .stab-stars{font-size:.7rem;margin-top:2px}
+
+/* SECTIONS */
+.section{padding:24px 0}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-num{background:var(--accent);color:#fff;border-radius:100px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:.9rem;flex-shrink:0}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;color:var(--cream-text)}
+.section-sub{font-size:.82rem;color:var(--cream-dim);margin-top:1px}
+
+/* GAME CARD */
+.game-card{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow)}
+.game-type-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(138,111,216,.16);border:1px solid rgba(138,111,216,.35);border-radius:100px;padding:3px 12px;font-size:.75rem;font-weight:600;color:#c3b2f5;margin-bottom:14px;letter-spacing:.04em}
+.prompt-box{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;font-size:1rem;line-height:1.6;color:var(--cream-text)}
+.q-counter{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cream-dim);margin-bottom:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;border-radius:100px;transition:all .18s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff;padding:11px 28px;font-size:1rem}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 14px var(--accent-glow)}
+.btn-secondary{background:var(--panel);color:var(--cream-text);border:1.5px solid var(--panel-line);padding:9px 22px;font-size:.9rem}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-hint{background:rgba(232,163,61,.15);color:var(--amber);border:1px solid rgba(232,163,61,.3);padding:7px 18px;font-size:.82rem}
+.btn-hint:hover{background:rgba(232,163,61,.25)}
+.btn-sm{padding:7px 18px;font-size:.82rem}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
+/* MCQ */
+.mcq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:480px){.mcq-grid{grid-template-columns:1fr}}
+.mcq-opt{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:14px 16px;cursor:pointer;font-size:.95rem;color:var(--cream-text);transition:all .18s;text-align:left;display:flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;width:100%}
+.mcq-opt:hover:not(:disabled){border-color:var(--accent);background:rgba(138,111,216,.1)}
+.mcq-opt.correct{border-color:var(--leaf)!important;background:rgba(122,184,115,.18)!important;color:var(--leaf)}
+.mcq-opt.wrong{border-color:var(--berry)!important;background:rgba(209,86,106,.15)!important;color:var(--berry)}
+.mcq-opt:disabled{cursor:not-allowed;opacity:.75}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;color:var(--cream-dim);flex-shrink:0}
+
+/* FILL BLANK */
+.fill-wrap{margin-top:4px}
+.blank-input{background:var(--bg-night2);border:none;border-bottom:2px solid var(--accent);padding:6px 12px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:700;min-width:200px;outline:none;text-align:center;transition:border-color .2s}
+.blank-input:focus{border-color:var(--accent-hover)}
+.blank-input.correct{border-color:var(--leaf);color:var(--leaf)}
+.blank-input.wrong{border-color:var(--berry);color:var(--berry)}
+
+/* MATCHING */
+.match-container{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.match-col{flex:1;min-width:160px;display:flex;flex-direction:column;gap:8px}
+.match-col-title{font-size:.75rem;font-weight:700;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.match-item{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 14px;cursor:pointer;transition:all .18s;font-size:.88rem;color:var(--cream-text);user-select:none}
+.match-item:hover:not(.matched-correct):not(.matched-wrong){border-color:var(--accent)}
+.match-item.selected{border-color:var(--accent);background:rgba(138,111,216,.16)}
+.match-item.matched-correct{border-color:var(--leaf);background:rgba(122,184,115,.2);color:var(--leaf);cursor:default}
+.match-item.matched-wrong{border-color:var(--berry);background:rgba(209,86,106,.15);color:var(--berry)}
+
+/* TRUE/FALSE */
+.tf-row{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.tf-btn{flex:1;min-width:110px;padding:18px;background:var(--bg-night2);border:2px solid var(--panel-line);border-radius:var(--radius);cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;color:var(--cream-text);transition:all .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.tf-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(138,111,216,.12)}
+.tf-btn.correct{border-color:var(--leaf)!important;background:rgba(122,184,115,.2)!important;color:var(--leaf)}
+.tf-btn.wrong{border-color:var(--berry)!important;background:rgba(209,86,106,.15)!important;color:var(--berry)}
+.tf-btn:disabled{cursor:not-allowed}
+
+/* MEMORY */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:500px){.memory-grid{grid-template-columns:repeat(2,1fr)}}
+.mem-card{aspect-ratio:1;border-radius:var(--radius);cursor:pointer;perspective:600px}
+.mem-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .4s}
+.mem-card.flipped .mem-card-inner{transform:rotateY(180deg)}
+.mem-card-front,.mem-card-back{position:absolute;inset:0;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem-card-front{background:var(--panel);border:1.5px solid var(--panel-line);font-size:1.8rem;color:var(--accent)}
+.mem-card-back{background:var(--bg-night2);border:1.5px solid var(--panel-line);transform:rotateY(180deg);padding:8px;text-align:center;font-size:.76rem;color:var(--cream-text);font-weight:600;line-height:1.3}
+.mem-card.matched .mem-card-front,.mem-card.matched .mem-card-back{border-color:var(--leaf);background:rgba(122,184,115,.15)}
+.mem-card.matched .mem-card-back{color:var(--leaf)}
+
+/* FEEDBACK */
+.feedback-banner{display:none;align-items:flex-start;gap:12px;border-radius:var(--radius);padding:14px 18px;margin-top:16px;font-weight:600;font-size:.92rem;animation:slideUp .3s ease}
+.feedback-banner.show{display:flex}
+.feedback-banner.success{background:rgba(122,184,115,.18);border:1.5px solid rgba(122,184,115,.5);color:var(--leaf)}
+.feedback-banner.error{background:rgba(209,86,106,.18);border:1.5px solid rgba(209,86,106,.4);color:var(--berry)}
+.feedback-icon{font-size:1.4rem;flex-shrink:0}
+.feedback-explanation{font-size:.8rem;color:var(--cream-dim);margin-top:3px;font-weight:400;line-height:1.5}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:28px;max-width:540px;width:100%;box-shadow:var(--shadow);position:relative;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:16px;background:var(--bg-night2);border:1px solid var(--panel-line);border-radius:50%;width:30px;height:30px;cursor:pointer;color:var(--cream-dim);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.modal-close:hover{color:var(--cream-text);border-color:var(--accent)}
+.modal h3{font-family:'Baloo 2',cursive;font-weight:700;color:var(--cream-text);font-size:1.2rem;margin-bottom:14px}
+.hint-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.hint-list li{background:var(--bg-night2);border-radius:var(--radius);padding:12px 14px;font-size:.88rem;line-height:1.5;color:var(--cream-text);border-left:3px solid var(--accent)}
+
+/* LEVEL COMPLETE */
+.level-complete{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:32px 20px}
+.level-complete.show{display:flex}
+.lc-stars{font-size:2.4rem;letter-spacing:4px;margin:4px 0}
+.lc-title{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.6rem;color:var(--cream-text)}
+.lc-sub{font-size:.9rem;color:var(--cream-dim)}
+
+/* BADGES */
+.badge-grid{display:flex;gap:14px;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:16px 12px;min-width:110px;flex:1;transition:all .2s;opacity:.45;filter:grayscale(1)}
+.badge.earned{opacity:1;filter:none;border-color:var(--accent);background:rgba(138,111,216,.14);animation:badgePop .4s ease}
+@keyframes badgePop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.badge-icon{font-size:2rem}
+.badge-name{font-family:'Baloo 2',cursive;font-weight:700;font-size:.8rem;text-align:center;color:var(--cream-text)}
+.badge-desc{font-size:.67rem;color:var(--cream-dim);text-align:center;line-height:1.3}
+
+/* VOCAB */
+.vocab-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vocab-prog-bar-wrap{flex:1;background:var(--panel-line);border-radius:100px;height:10px;min-width:120px;overflow:hidden}
+.vocab-prog-bar{height:100%;background:var(--accent);border-radius:100px;transition:width .4s ease}
+.vocab-prog-label{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#c3b2f5;font-weight:700;white-space:nowrap}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.vocab-card{perspective:800px;cursor:pointer;height:265px}
+.vocab-card-inner{width:100%;height:265px;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.vocab-card.flipped .vocab-card-inner{transform:rotateY(180deg)}
+.vocab-front,.vocab-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.vocab-front{background:var(--panel);border:1.5px solid var(--panel-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;overflow:hidden}
+.vocab-front .v-emoji{font-size:2.6rem}
+.vocab-front .v-word{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.15rem;color:var(--cream-text)}
+.vocab-front .v-tap{font-size:.72rem;color:var(--cream-dim)}
+.vocab-back{background:var(--paper);border:1.5px solid var(--panel-line);transform:rotateY(180deg);display:flex;flex-direction:column;padding:14px;gap:5px;justify-content:space-between;overflow-y:auto}
+.vocab-back::-webkit-scrollbar{width:4px}
+.vocab-back::-webkit-scrollbar-thumb{background:rgba(23,40,31,.3);border-radius:2px}
+.v-reasoning{font-size:.74rem;background:rgba(138,111,216,.16);border:1px solid rgba(138,111,216,.38);border-radius:6px;padding:4px 8px;color:var(--ink);line-height:1.35;margin-bottom:2px}
+.vocab-back .v-def{font-size:.8rem;color:var(--ink);line-height:1.4;font-weight:500}
+.vocab-back .v-ex{font-size:.74rem;color:var(--ink);font-style:italic;opacity:.85;border-top:1px solid rgba(23,40,31,.2);padding-top:4px;margin-top:2px}
+.vocab-back .v-btns{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-shrink:0}
+.vocab-back .v-btns button{flex:1;padding:7px 4px;border-radius:100px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:.72rem;transition:all .18s;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.v-got{background:var(--leaf);color:#fff}
+.v-got:hover{background:#5fa85a}
+.v-still{background:rgba(23,40,31,.12);color:var(--ink);border:1px solid rgba(23,40,31,.22)!important}
+.v-still:hover{background:rgba(23,40,31,.22)}
+.vocab-card.mastered .vocab-front{border-color:var(--leaf);background:rgba(122,184,115,.12)}
+.vocab-card.mastered .v-word{color:var(--leaf)}
+
+/* GLOSSARY MODAL */
+.gloss-search{width:100%;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:100px;padding:10px 18px;color:var(--cream-text);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;margin-bottom:14px}
+.gloss-search:focus{border-color:var(--accent)}
+.gloss-list{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow-y:auto}
+.gloss-list::-webkit-scrollbar{width:6px}
+.gloss-list::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:3px}
+.gloss-row{background:var(--bg-night2);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.gloss-emoji{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.gloss-word{font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--cream-text)}
+.gloss-def{font-size:.82rem;color:var(--cream-dim);margin-top:2px;line-height:1.4}
+.gloss-ex{font-size:.76rem;color:#c3b2f5;font-style:italic;margin-top:3px}
+.gloss-row.mastered .gloss-word::after{content:" ✅";font-size:.75rem}
+
+/* SPELL BEE */
+.spell-audio-box{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:24px 20px;text-align:center;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.speaker-btn{background:var(--accent);color:#fff;border:none;border-radius:100px;padding:12px 28px;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.15rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all .2s;box-shadow:0 4px 16px var(--accent-glow)}
+.speaker-btn:hover{transform:scale(1.04);background:var(--accent-hover)}
+.speaker-btn:active{transform:scale(0.98)}
+.speaker-icon-lg{font-size:1.5rem}
+.spell-clue-box{background:rgba(138,111,216,.13);border:1.5px solid rgba(138,111,216,.35);border-radius:var(--radius);padding:14px 18px;font-size:.92rem;color:var(--cream-text);line-height:1.5;margin-bottom:16px}
+.spell-input-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px}
+.spell-input{background:var(--bg-night2);border:2px solid var(--panel-line);border-radius:100px;padding:10px 24px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;width:100%;max-width:340px;text-align:center;outline:none;transition:border-color .2s}
+.spell-input:focus{border-color:var(--accent)}
+.spell-input.correct{border-color:var(--leaf);color:var(--leaf)}
+.spell-input.wrong{border-color:var(--berry);color:var(--berry)}
+
+/* KID KEYBOARD */
+.kid-keyboard-wrap{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:12px 10px;margin:10px auto 4px;max-width:490px;text-align:center}
+.kid-keyboard-title{font-size:.78rem;font-weight:700;color:#c3b2f5;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.kid-keyboard{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;user-select:none}
+.key-btn{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:8px;width:36px;height:40px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;color:var(--cream-text);cursor:pointer;transition:all .15s;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.key-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.1);z-index:2}
+.key-btn:active{transform:scale(0.96)}
+.key-btn.key-wide{width:76px;font-size:.82rem}
+.key-btn.key-action{background:rgba(232,163,61,.22);border-color:rgba(232,163,61,.5);color:var(--amber)}
+.key-btn.key-action:hover{background:var(--amber);color:var(--bg-night2)}
+
+/* CUSTOM BUILDER MODAL */
+.custom-modal{max-width:720px;max-height:85vh;overflow-y:auto}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--cream-dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.form-control{width:100%;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:8px 12px;color:var(--cream-text);font-family:'Inter',sans-serif;font-size:.9rem;outline:none}
+.form-control:focus{border-color:var(--accent)}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.form-row .form-group{flex:1;min-width:140px}
+.q-build-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:14px;margin-bottom:14px;position:relative}
+.q-build-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--panel-line)}
+.q-build-num{font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--accent)}
+.tab-action-btn{background:none;border:none;color:var(--cream-dim);cursor:pointer;font-size:.8rem;padding:2px 4px;border-radius:4px}
+.tab-action-btn:hover{color:var(--berry)}
+
+/* PART 5 STUDY & QA STYLES */
+.study-nav-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.study-nav-btn{flex:1;min-width:140px;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 14px;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;text-align:center}
+.study-nav-btn:hover{border-color:var(--accent);color:var(--cream-text)}
+.study-nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.study-block{display:none;animation:fadeIn .25s ease}
+.study-block.active{display:block}
+.study-topic-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.study-topic-card h4{font-family:'Baloo 2',cursive;font-size:1.15rem;color:#c3b2f5;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.study-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.study-bullets li{position:relative;padding-left:22px;font-size:.9rem;line-height:1.55;color:var(--cream-text)}
+.study-bullets li::before{content:'✦';position:absolute;left:0;top:0;color:var(--amber);font-size:.8rem}
+.diagram-box{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:16px;margin-bottom:16px;text-align:center}
+.diagram-caption{font-size:.78rem;color:var(--cream-dim);margin-top:8px}
+.qa-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.qa-card:hover{border-color:var(--accent)}
+.qa-header{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(27,55,48,.4)}
+.qa-q-text{font-weight:700;font-size:.92rem;color:var(--cream-text);line-height:1.4}
+.qa-badge{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(138,111,216,.18);border:1px solid rgba(138,111,216,.38);color:#c3b2f5;white-space:nowrap}
+.qa-toggle-icon{font-size:.9rem;color:var(--amber);transition:transform .25s;flex-shrink:0}
+.qa-card.open .qa-toggle-icon{transform:rotate(180deg)}
+.qa-body{display:none;padding:16px 18px;border-top:1px solid var(--panel-line);background:var(--panel);font-size:.88rem;line-height:1.6;color:var(--cream-text)}
+.qa-card.open .qa-body{display:block;animation:fadeIn .25s ease}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px 16px;border-top:1px solid var(--panel-line);color:var(--cream-dim);font-size:.82rem;margin-top:40px}
+.footer a{color:var(--berry);text-decoration:none;font-weight:600}
+.footer a:hover{text-decoration:underline}
+.divider{border:none;border-top:1.5px solid var(--panel-line);margin:8px 0}
+@media(max-width:600px){.game-card{padding:20px 16px}.badge-grid{justify-content:center}}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:var(--bg-night)}
+::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:4px}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <a href="../index.html" class="back-hub">← Back to Expedition Hub</a><br/>
+    <div class="eyebrow">💻 ICT · Unit 3 · Grade 4 Cambridge</div>
+    <div style="margin-bottom:14px">
+      <!-- Flat Inline SVG Explorer Compass with Violet & Leaf Green Accents -->
+      <svg width="68" height="68" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" fill="#1b3730" stroke="#2c4e44" stroke-width="2"/>
+        <circle cx="32" cy="32" r="22" fill="none" stroke="#2c4e44" stroke-width="1" stroke-dasharray="3 4"/>
+        <polygon points="32,10 35,30 32,28 29,30" fill="#8a6fd8"/>
+        <polygon points="32,54 29,34 32,36 35,34" fill="#7ab873"/>
+        <polygon points="10,32 30,29 28,32 30,35" fill="#eef1e6"/>
+        <polygon points="54,32 34,35 36,32 34,29" fill="#eef1e6"/>
+        <circle cx="32" cy="32" r="4" fill="#e8a33d"/>
+        <text x="32" y="8" text-anchor="middle" fill="#b8a5f0" font-size="6" font-weight="bold" font-family="Inter,sans-serif">N</text>
+        <text x="32" y="61" text-anchor="middle" fill="#7ab873" font-size="6" font-weight="bold" font-family="Inter,sans-serif">S</text>
+        <text x="8" y="34" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">W</text>
+        <text x="57" y="34" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">E</text>
+      </svg>
+    </div>
+    <h1>Digital Trail: <span>Network Structures</span></h1>
+    <p class="hero-sub">Explore computer networks, wired &amp; wireless links, the internet vs World Wide Web, servers, and clients! 🌐📡🖥️</p>
+    <div class="name-row">
+      <label for="explorerNameInput">🧭 Explorer's Name:</label>
+      <input type="text" id="explorerNameInput" placeholder="Enter your name…" maxlength="24" autocomplete="off"/>
+      <button class="btn btn-primary btn-sm" id="startBtn" type="button">Start Trail!</button>
+    </div>
+    <div style="font-size:.78rem;color:var(--cream-dim)" id="welcomeMsg"></div>
+  </div>
+</header>
+
+<!-- STATS STRIP -->
+<div class="stats" id="statsStrip">
+  <div class="stat-cell"><span class="stat-val" id="statScore">0</span><span class="stat-lbl">💻 Tech Score</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statStreak">0🔥</span><span class="stat-lbl">Streak</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statSolved">0</span><span class="stat-lbl">Completed</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statBadges">0/5</span><span class="stat-lbl">Badges</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statDayStreak">1</span><span class="stat-lbl">Day Streak 📅</span></div>
+</div>
+
+<main class="container">
+
+  <!-- PART 1: GAME EXPEDITION -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Part 1 · The Tech Patrol Network Quest</div>
+        <div class="section-sub">Three trails · Three sets each · Base Camp definitions to Summit scenarios!</div>
+      </div>
+    </div>
+
+    <!-- LEVEL TABS -->
+    <div class="level-tabs" id="levelTabs">
+      <div class="level-tab active" data-level="0" id="tab0">
+        🌐 Trail 1<div class="tab-sub">Networks &amp; Connections</div><div class="stars" id="tabStars0">☆☆☆</div>
+      </div>
+      <div class="level-tab" data-level="1" id="tab1">
+        🖥️ Trail 2<div class="tab-sub">Web &amp; Servers</div><div class="stars" id="tabStars1">☆☆☆</div>
+      </div>
+      <div class="level-tab" data-level="2" id="tab2">
+        💻 Trail 3<div class="tab-sub">Clients &amp; Digital Life</div><div class="stars" id="tabStars2">☆☆☆</div>
+      </div>
+    </div>
+
+    <!-- SET TABS -->
+    <div class="set-tabs" id="setTabs">
+      <div class="set-tab active" data-set="0" id="stab0">
+        🏕️ Set 1<div class="stab-sub">Base Camp</div><div class="stab-stars" id="stabStars0">☆☆☆</div>
+      </div>
+      <div class="set-tab" data-set="1" id="stab1">
+        🧗 Set 2<div class="stab-sub">Ridge</div><div class="stab-stars" id="stabStars1">☆☆☆</div>
+      </div>
+      <div class="set-tab" data-set="2" id="stab2">
+        🏔️ Set 3<div class="stab-sub">Summit</div><div class="stab-stars" id="stabStars2">☆☆☆</div>
+      </div>
+    </div>
+
+    <!-- CUSTOM SET BUILDER BAR -->
+    <div style="display:flex;justify-content:flex-end;margin-top:10px;margin-bottom:14px">
+      <button class="btn btn-secondary btn-sm" id="openCustomBuilderBtn" type="button">➕ Create Custom Set</button>
+    </div>
+
+    <!-- GAME CARD -->
+    <div class="game-card" id="gameCard">
+      <div id="questionArea">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span class="game-type-badge" id="gameTypeBadge">🎯 Multiple Choice Quest</span>
+          <span class="q-counter" id="qCounter">Question 1 of 5</span>
+        </div>
+
+        <div class="prompt-box" id="questionPrompt">Loading challenge...</div>
+        <div id="answerArea"></div>
+
+        <div class="feedback-banner" id="feedbackBanner">
+          <span class="feedback-icon" id="feedbackIcon">✅</span>
+          <div>
+            <div id="feedbackMsg"></div>
+            <div class="feedback-explanation" id="feedbackExp"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-hint" id="hintBtn" type="button">💡 Hint</button>
+          <button class="btn btn-primary" id="nextBtn" style="display:none" type="button">Next Challenge →</button>
+        </div>
+      </div>
+
+      <!-- LEVEL COMPLETE SCREEN -->
+      <div class="level-complete" id="levelCompleteScreen">
+        <div style="font-size:3rem" id="lcEmoji">🎉</div>
+        <div class="lc-title" id="lcTitle">Set Complete!</div>
+        <div class="lc-stars" id="lcStars">⭐⭐⭐</div>
+        <div class="lc-sub" id="lcSub">Awesome digital exploration!</div>
+        <div class="btn-row" style="justify-content:center;margin-top:14px">
+          <button class="btn btn-secondary" id="replayBtn" type="button">↺ Replay Set</button>
+          <button class="btn btn-primary" id="nextLevelBtn" type="button">Next Set →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2: BADGES -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Part 2 · Explorer's Badge Collection 🏅</div>
+        <div class="section-sub">Unlock badges as you conquer networks, servers, clients, and Spell Bee!</div>
+      </div>
+    </div>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <!-- PART 3: VOCABULARY GLOSSARY -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Part 3 · Explorer's Glossary 📖</div>
+        <div class="section-sub">Flip each card to learn the 13 key ICT terms from Unit 3.1!</div>
+      </div>
+    </div>
+
+    <div class="vocab-progress-row">
+      <div class="vocab-prog-bar-wrap">
+        <div class="vocab-prog-bar" id="vocabProgBar" style="width:0%"></div>
+      </div>
+      <span class="vocab-prog-label" id="vocabProgLabel">0 / 13 mastered</span>
+      <button class="btn btn-secondary btn-sm" id="openGlossaryModalBtn" type="button">📖 View Full Glossary</button>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- PART 4: SPELL BEE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Part 4 · Explorer's Spell Bee 🐝</div>
+        <div class="section-sub">Listen to the ICT word, read the clue, and spell it with the touch or physical keyboard!</div>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="spell-audio-box">
+        <button class="speaker-btn" id="spellSpeakBtn" type="button">
+          <span class="speaker-icon-lg">🔊</span> Click to Hear Word
+        </button>
+        <div style="font-size:.82rem;color:var(--cream-dim)">Web Speech Synthesis · Turn up your device volume!</div>
+      </div>
+
+      <div class="spell-clue-box">
+        <strong>💡 Clue:</strong> <span id="spellClueText">Loading clue...</span>
+      </div>
+
+      <div class="spell-input-wrap">
+        <input type="text" id="spellInput" class="blank-input spell-input" placeholder="Tap keys below or type…" autocomplete="off" spellcheck="false"/>
+        <div class="kid-keyboard-wrap">
+          <div class="kid-keyboard-title">⌨️ Explorer's Touch Keyboard (A–Z)</div>
+          <div class="kid-keyboard" id="kidKeyboard"></div>
+        </div>
+      </div>
+
+      <div class="feedback-banner" id="spellFeedbackBanner">
+        <span class="feedback-icon" id="spellFeedbackIcon"></span>
+        <div>
+          <div id="spellFeedbackMsg"></div>
+          <div class="feedback-explanation" id="spellFeedbackExp"></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;margin-top:20px">
+        <button class="btn btn-secondary" id="repeatBtn" type="button">🔊 Repeat Word</button>
+        <button class="btn btn-primary" id="checkSpellBtn" type="button">Check Spelling ✔</button>
+        <button class="btn btn-primary" id="nextSpellBtn" type="button" style="display:none">Next Word →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 5: STUDY GUIDE & PRACTICE Q&A -->
+  <div class="section" id="part5StudySection">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Part 5 · Explorer's Study Guide &amp; Practice Q&amp;A 📚</div>
+        <div class="section-sub">5–8 Key Points per subtopic + Textbook Questions &amp; Exam Practice Q&amp;A</div>
+      </div>
+    </div>
+
+    <div class="study-nav-tabs">
+      <button class="study-nav-btn active" id="btnStudyNotes" type="button" onclick="switchStudyTab('notes')">📌 Key Points (5 Topics)</button>
+      <button class="study-nav-btn" id="btnStudyQa" type="button" onclick="switchStudyTab('qa')">❓ Practice Q&amp;A Collection</button>
+    </div>
+
+    <!-- TAB 1: KEY POINTS -->
+    <div class="study-block active" id="blockStudyNotes">
+      <div class="diagram-box">
+        <svg viewBox="0 0 640 200" width="100%" style="max-width:600px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="200" rx="12" fill="#0d201b"/>
+          <!-- Wired Laptops & Printer -->
+          <rect x="24" y="22" width="110" height="52" rx="8" fill="#1b3730" stroke="#8a6fd8" stroke-width="2"/>
+          <text x="79" y="45" text-anchor="middle" fill="#eef1e6" font-size="12" font-weight="bold" font-family="Inter,sans-serif">💻 Laptop Client</text>
+          <text x="79" y="62" text-anchor="middle" fill="#b9c4bb" font-size="10" font-family="Inter,sans-serif">Wired Cable</text>
+
+          <rect x="24" y="122" width="110" height="52" rx="8" fill="#1b3730" stroke="#8a6fd8" stroke-width="2"/>
+          <text x="79" y="145" text-anchor="middle" fill="#eef1e6" font-size="12" font-weight="bold" font-family="Inter,sans-serif">🖨️ Shared Printer</text>
+          <text x="79" y="162" text-anchor="middle" fill="#b9c4bb" font-size="10" font-family="Inter,sans-serif">Network Device</text>
+
+          <!-- Connections Left -> Router -->
+          <line x1="134" y1="48" x2="250" y2="95" stroke="#e07a54" stroke-width="3"/>
+          <line x1="134" y1="148" x2="250" y2="105" stroke="#e07a54" stroke-width="3"/>
+          <text x="184" y="64" fill="#e8a33d" font-size="10" font-weight="bold" font-family="Inter,sans-serif">Wired</text>
+
+          <!-- Router / Network Hub -->
+          <rect x="250" y="74" width="130" height="52" rx="10" fill="#2c4e44" stroke="#e8a33d" stroke-width="2"/>
+          <text x="315" y="97" text-anchor="middle" fill="#eef1e6" font-size="12" font-weight="bold" font-family="Inter,sans-serif">📡 Network Hub</text>
+          <text x="315" y="114" text-anchor="middle" fill="#e8a33d" font-size="10" font-family="Inter,sans-serif">Router / Wi-Fi</text>
+
+          <!-- Wireless Waves to Tablet / TV -->
+          <path d="M315,74 Q315,44 315,24" stroke="#7ab873" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="245" y="10" width="140" height="28" rx="6" fill="#1b3730" stroke="#7ab873" stroke-width="1.5"/>
+          <text x="315" y="28" text-anchor="middle" fill="#7ab873" font-size="11" font-weight="bold" font-family="Inter,sans-serif">📱 Tablet &amp; Smart TV (Wi-Fi)</text>
+
+          <!-- Connection Router -> Server -->
+          <line x1="380" y1="100" x2="480" y2="100" stroke="#8a6fd8" stroke-width="3"/>
+          <text x="430" y="91" text-anchor="middle" fill="#b8a5f0" font-size="10" font-weight="bold" font-family="Inter,sans-serif">Services</text>
+
+          <!-- Server -->
+          <rect x="480" y="54" width="136" height="92" rx="10" fill="#1b3730" stroke="#8a6fd8" stroke-width="2.5"/>
+          <text x="548" y="80" text-anchor="middle" fill="#eef1e6" font-size="13" font-weight="bold" font-family="Inter,sans-serif">🖥️ Server</text>
+          <text x="548" y="100" text-anchor="middle" fill="#b9c4bb" font-size="10" font-family="Inter,sans-serif">Files · Web Pages</text>
+          <text x="548" y="116" text-anchor="middle" fill="#b9c4bb" font-size="10" font-family="Inter,sans-serif">Emails · Programs</text>
+          <text x="548" y="132" text-anchor="middle" fill="#7ab873" font-size="10" font-family="Inter,sans-serif">Cloud Storage</text>
+        </svg>
+        <div class="diagram-caption">How a network connects <strong>Client Devices</strong> (laptops, tablets, smart TVs) via <strong>Wired</strong> or <strong>Wireless</strong> links to a <strong>Server</strong> providing services.</div>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🌐 1. Computer Networks &amp; Connections (Wired vs. Wireless)</h4>
+        <ul class="study-bullets">
+          <li><strong>What is a Computer Network?:</strong> A computer network is formed when <strong>two or more computers are connected together</strong>.</li>
+          <li><strong>Why Networks Matter:</strong> Networks allow computers and devices — such as <strong>printers</strong> and <strong>file storage</strong> — to communicate and share files and programs.</li>
+          <li><strong>Connection:</strong> A connection is the link that joins a computer or device to a network.</li>
+          <li><strong>Wired Connections:</strong> Physical connections that use <strong>cables</strong> to link computers together (commonly used for desktop computers in a school computer lab).</li>
+          <li><strong>Wireless Connections:</strong> Connections with <strong>no wires</strong> that send data through the air, such as <strong>Wi-Fi</strong> and <strong>satellites</strong>.</li>
+          <li><strong>Everyday Devices on a Network:</strong> Desktops, laptops, tablets, printers, and file storage drives can all connect to the same network.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🕸️ 2. The Internet vs. The World Wide Web</h4>
+        <ul class="study-bullets">
+          <li><strong>The Internet:</strong> A really big global <strong>network of computers connected together</strong> across the world, sending data to and from devices.</li>
+          <li><strong>Sharing Resources:</strong> The internet lets people share <strong>resources</strong> — things like files, programs, and websites.</li>
+          <li><strong>The World Wide Web (WWW):</strong> An example of a <strong>resource</strong> shared using the internet; it is made up of lots of <strong>web pages linked together</strong>.</li>
+          <li><strong>Important Difference:</strong> The internet and the World Wide Web are <strong>different things</strong>! The <strong>internet</strong> is the global network of connected computers, while the <strong>World Wide Web</strong> is the collection of web pages you view using that network.</li>
+          <li><strong>Web Browser:</strong> Software on your computer or phone (e.g., Chrome, Safari, Edge) used to <strong>access and display web pages</strong> on the World Wide Web.</li>
+          <li><strong>Search Engine:</strong> A tool used to <strong>find content</strong> — such as pictures, web pages, and videos — on the World Wide Web.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🖥️ 3. Servers, Services &amp; Staying Safe Online</h4>
+        <ul class="study-bullets">
+          <li><strong>Two Types of Network Computers:</strong> Computer networks are made up of <strong>servers</strong> and <strong>clients</strong>.</li>
+          <li><strong>What is a Server?:</strong> A server is a computer in a network that <strong>provides files, programs, and storage</strong> that other computers can use.</li>
+          <li><strong>Why Servers Are Needed:</strong> Home computers do not have enough space (and extra storage costs too much) for every program, photo, or video. Servers are usually <strong>very large</strong> and expensive to build so they can store huge amounts of data.</li>
+          <li><strong>Services:</strong> The files, programs, and storage provided by servers are called <strong>services</strong> — including <strong>web pages, films, emails, online games</strong>, and programs like <strong>Microsoft Office 365</strong> and <strong>Google Docs / Google Drive</strong>.</li>
+          <li><strong>Online Games &amp; Media:</strong> Servers host many online games (processing game commands for you) and store large photos and videos so phones and tablets do not run out of space.</li>
+          <li><strong>Global Server Companies:</strong> Large companies like <strong>Amazon, Google, and Microsoft</strong> run servers across the world for millions of people.</li>
+          <li><strong>Stay Safe! Rule:</strong> Some services on a server are not safe — they may contain <strong>viruses</strong> or content unsuitable for children. <strong>Always ask an adult before you use a new service.</strong></li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🏢 4. Data Centres &amp; Home Servers</h4>
+        <ul class="study-bullets">
+          <li><strong>What is a Data Centre?:</strong> Thousands and thousands of servers placed together in one huge facility make up a <strong>data centre</strong>.</li>
+          <li><strong>Mega Scale Fact:</strong> One of the largest data centres in China covers <strong>half a million square metres</strong> — the size of <strong>125 football pitches</strong>!</li>
+          <li><strong>School &amp; Small Networks:</strong> Not all networks are as big as the internet; schools have smaller local networks with a school server so students can log in and access shared files.</li>
+          <li><strong>Home Servers:</strong> You can even use a personal computer or a tiny computer like a <strong>Raspberry Pi</strong> as a server at home to store family photos and files.</li>
+          <li><strong>Sharing at Home:</strong> Other people in your house can connect different devices to your home server to view those shared photos and files.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>💻 5. Clients &amp; Everyday Client Devices</h4>
+        <ul class="study-bullets">
+          <li><strong>What is a Client?:</strong> A <strong>client</strong> is a device in a network that <strong>uses the services</strong> a server provides.</li>
+          <li><strong>Must Be Connected:</strong> A client <strong>must be connected to a network</strong> (wired or wireless) to reach and use a server.</li>
+          <li><strong>Common Client Computers:</strong> Most <strong>desktop</strong> and <strong>laptop computers</strong> at school and home act as client computers.</li>
+          <li><strong>Mobile Client Devices:</strong> <strong>Tablets</strong> and <strong>mobile phones</strong> also act as clients when they connect to networks and the internet.</li>
+          <li><strong>Smart Televisions as Clients:</strong> Even some <strong>televisions</strong> can be clients! They connect to the internet to access servers for watching films, online videos, and even checking emails.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 2: QA COLLECTION -->
+    <div class="study-block" id="blockStudyQa">
+      <div style="font-size:.85rem;color:var(--cream-dim);margin-bottom:14px">Tap any question to reveal the model answer — includes Textbook Questions 1–8, Activities &amp; Exam Practice! 📖</div>
+
+      <!-- TEXTBOOK QUESTIONS 1-4 (PAGE 138) -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q1. What type of software do you use to look at Web pages?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q1 · 1m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> You use a <strong>web browser</strong> to access and look at web pages on the World Wide Web.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q2. What do you use to search the World Wide Web?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q2 · 1m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> You use a <strong>search engine</strong> to find pictures, web pages, and videos on the World Wide Web.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q3. What is the difference between the internet and the World Wide Web? Write a sentence to explain this difference.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q3 · 2m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> The <strong>internet</strong> is a huge global network of connected computers, whereas the <strong>World Wide Web</strong> is a resource of linked web pages that we view using the internet.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q4. What are some advantages of using the internet?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q4 · 2-3m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Some key advantages of using the internet are:
+          <br>• It lets people <strong>share resources</strong> such as files, photos, videos, and programs across the world.
+          <br>• It allows us to <strong>communicate</strong> with friends and family through emails and messages.
+          <br>• It lets us view information and learning materials on the <strong>World Wide Web</strong> and use online programs like Google Docs or Office 365 from anywhere.
+        </div>
+      </div>
+
+      <!-- TEXTBOOK QUESTIONS 5-6 (PAGE 141) -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q5. Think about the devices that you use. What files and programs do you use that are stored on a server?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q5 · 2m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Files and programs stored on servers include <strong>web pages, photos, videos/films, emails, online games</strong>, and cloud programs such as <strong>Google Docs, Google Drive, and Microsoft Office 365</strong>.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q6. Think about your computer network in school. What services do you think it gives you when you log in on a computer?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q6 · 2-3m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> When you log in on a school computer, the school network and server can provide:
+          <br>• <strong>File storage</strong> so you can save and open your schoolwork from different computers.
+          <br>• <strong>Shared programs</strong> (such as word processors or presentation apps).
+          <br>• <strong>Shared devices</strong> like school printers, plus <strong>access to the internet</strong> and school emails.
+        </div>
+      </div>
+
+      <!-- TEXTBOOK QUESTIONS 7-8 (PAGE 144) -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q7. Describe the difference between a client computer and a server.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q7 · 2-3m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> A <strong>server</strong> is a computer in a network that <strong>provides</strong> files, programs, and storage (services) for other computers to use. A <strong>client</strong> is a device (such as a laptop, desktop, tablet, or phone) that connects to the network to <strong>use</strong> the services that a server provides.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q8. What services can a server provide to a client?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Q8 · 2m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> A server can provide services such as:
+          <br>• <strong>Films, videos, and web pages</strong>
+          <br>• <strong>Sending, receiving, and storing emails</strong>
+          <br>• <strong>Large file storage</strong> for photos and documents
+          <br>• <strong>Programs</strong> like word processors or spreadsheets (e.g., Office 365, Google Docs)
+          <br>• <strong>Hosting online games</strong> and processing game commands
+        </div>
+      </div>
+
+      <!-- CONCEPTUAL & SAFETY REASONING -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q9. Compare wired and wireless connections. Give one example of where each is used.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Conceptual · 2-3m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>• <strong>Wired connections</strong> use physical cables to link computers to a network (for example, desktop computers in a school computer room).
+          <br>• <strong>Wireless connections</strong> do not use wires and send signals through the air (for example, tablets using <strong>Wi-Fi</strong> or global data via <strong>satellites</strong>).
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q10. What is a data centre, and why do companies like Google, Amazon, and Microsoft build them?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Conceptual · 3m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> A <strong>data centre</strong> is a huge building containing thousands and thousands of servers working together (for example, one in China is the size of 125 football pitches!). Companies like Google, Amazon, and Microsoft build them so millions of people worldwide can store large photos/videos and run online programs, emails, and websites reliably without filling up their personal devices.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q11. Why should you always ask an adult before using a new service on a server?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Internet Safety · 2m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Some services on a server are not safe for children to use. They may contain harmful <strong>computer viruses</strong> or show content that is not suitable for your age, so asking a trusted adult first keeps both you and your device safe.
+        </div>
+      </div>
+
+      <!-- ESSAY PRACTICE (3-5M) -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q12. Explain how a computer network works by describing: (a) how devices connect, (b) the roles of servers and clients, and (c) how the internet differs from the World Wide Web.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Essay Practice · 5m</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Model Essay Answer:</strong>
+          <br>A <strong>computer network</strong> is made when two or more computers are connected together so they can communicate and share devices like printers, files, and programs. Devices link to a network using either <strong>wired connections</strong> (physical cables, often seen in schools) or <strong>wireless connections</strong> (such as Wi-Fi or satellites without cables).
+          <br><br>Inside a network, there are two main types of computers: <strong>servers</strong> and <strong>clients</strong>. A server is a powerful computer that stores and provides <strong>services</strong> like emails, films, web pages, and apps such as Google Docs. A client is a device — like a laptop, tablet, mobile phone, or smart TV — that connects to the network to use those services.
+          <br><br>Finally, the <strong>internet</strong> and the <strong>World Wide Web</strong> are connected but different: the internet is the giant global network of computers, while the World Wide Web is the collection of linked web pages shared over the internet that we view with a <strong>web browser</strong> and explore with a <strong>search engine</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>💻 Digital Trail: Network Structures · Cambridge Grade 4 ICT</p>
+  <p style="margin-top:6px"><a href="#" id="resetLink">⚠️ Reset All Progress</a></p>
+</footer>
+
+<!-- HINT MODAL -->
+<div class="modal-overlay" id="hintModal">
+  <div class="modal">
+    <button class="modal-close" id="hintModalClose" type="button">✕</button>
+    <h3>💡 Explorer's Hint</h3>
+    <ul class="hint-list" id="hintList"></ul>
+  </div>
+</div>
+
+<!-- GLOSSARY MODAL -->
+<div class="modal-overlay" id="glossaryModal">
+  <div class="modal" style="max-width:580px">
+    <button class="modal-close" id="glossaryClose" type="button">✕</button>
+    <h3>📖 Full Explorer's Glossary</h3>
+    <input class="gloss-search" id="glossSearch" placeholder="Search a word…" autocomplete="off"/>
+    <div class="gloss-list" id="glossList"></div>
+  </div>
+</div>
+
+<!-- CUSTOM SET BUILDER MODAL -->
+<div class="modal-overlay" id="customSetModal">
+  <div class="modal custom-modal">
+    <button class="modal-close" id="customSetClose" type="button">✕</button>
+    <h3 id="customSetModalTitle">➕ Create Custom Question Set</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customTrailSelect">Select Trail</label>
+        <select id="customTrailSelect" class="form-control">
+          <option value="0">🌐 Trail 1 · Networks &amp; Connections</option>
+          <option value="1">🖥️ Trail 2 · Web &amp; Servers</option>
+          <option value="2">💻 Trail 3 · Clients &amp; Digital Life</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="customSetName">Set Title</label>
+        <input type="text" id="customSetName" class="form-control" placeholder="e.g. Router Rescue" maxlength="30"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customSetDesc">Short Description</label>
+        <input type="text" id="customSetDesc" class="form-control" placeholder="e.g. Wi-Fi &amp; Servers" maxlength="40"/>
+      </div>
+      <div class="form-group">
+        <label for="customBadgeName">Badge Name</label>
+        <input type="text" id="customBadgeName" class="form-control" placeholder="e.g. Network Ninja" maxlength="25"/>
+      </div>
+      <div class="form-group" style="max-width:90px">
+        <label for="customBadgeEmoji">Badge Emoji</label>
+        <input type="text" id="customBadgeEmoji" class="form-control" placeholder="📡" maxlength="4" style="text-align:center"/>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:14px 0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h4 style="font-family:'Baloo 2',cursive;color:var(--cream-text)">Questions (1 to 5)</h4>
+      <button class="btn btn-secondary btn-sm" id="addQuestionBtn" type="button">➕ Add Question</button>
+    </div>
+
+    <div id="customQuestionsContainer"></div>
+
+    <div class="btn-row" style="justify-content:space-between;margin-top:20px">
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-secondary btn-sm" id="exportCustomBtn" type="button">📤 Export JSON</button>
+        <button class="btn btn-secondary btn-sm" id="importCustomBtn" type="button">📥 Import JSON</button>
+      </div>
+      <button class="btn btn-primary" id="saveCustomSetBtn" type="button">💾 Save Set &amp; Badge</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ──────────── VOCAB DATA (13 Terms from Unit 3.1) ──────────── */
+const VOCAB=[
+  {id:'v1',word:'Network',emoji:'🌐',reasoning:'"Net" (woven web) + "work" = computers woven together to work and share!',definition:'Two or more computers connected together so they can communicate and share files, programs, and devices.',example:'Our school computer network lets every classroom share one printer.'},
+  {id:'v2',word:'Connection',emoji:'🔗',reasoning:'"Connect" means to join together — a connection is the bridge linking your device to a network!',definition:'The wired or wireless link that joins a computer or device to a network.',example:'A strong internet connection lets you watch educational videos smoothly.'},
+  {id:'v3',word:'Wired',emoji:'🔌',reasoning:'Think of a physical "wire" or cable plugging straight into the back of a computer!',definition:'A physical network connection that uses cables to link computers and devices together.',example:'Desktop computers in a school computer lab often use wired connections.'},
+  {id:'v4',word:'Wireless',emoji:'📡',reasoning:'"Wire" + "-less" (without) = connecting through the air with zero cables!',definition:'A connection without physical wires, such as Wi-Fi or satellites.',example:'Janani connects her tablet to the home Wi-Fi using a wireless connection.'},
+  {id:'v5',word:'Internet',emoji:'🌍',reasoning:'"Inter-" (between) + "net" (networks) = the giant global network connecting networks across the Earth!',definition:'A really big global network of computers connected together so data and resources can be shared.',example:'People around the world use the internet to send emails and share files.'},
+  {id:'v6',word:'Resources',emoji:'📦',reasoning:'"Re-" + "source" = helpful supplies like files and apps that people draw from on a network!',definition:'Useful digital things shared over a network or the internet, such as files, programs, and web pages.',example:'The World Wide Web is an important resource shared using the internet.'},
+  {id:'v7',word:'World Wide Web',emoji:'🕸️',reasoning:'Like a giant spider "web" stretching "world-wide" — millions of web pages linked together!',definition:'A huge collection of linked web pages that we share and view using the internet.',example:'We explore pages on the World Wide Web to research Grade 4 science topics.'},
+  {id:'v8',word:'Web Browser',emoji:'🧭',reasoning:'"Browse" means to look around — a web browser is the app that lets you look around web pages!',definition:'Software on a device that fetches and shows web pages from the World Wide Web.',example:'Open a web browser on your laptop to read an online dictionary.'},
+  {id:'v9',word:'Search Engine',emoji:'🔍',reasoning:'An "engine" that powers your "search" — hunting across millions of pages in seconds!',definition:'An online tool used to find pictures, web pages, and videos on the World Wide Web.',example:'Janani typed "largest data centre" into a search engine for her ICT project.'},
+  {id:'v10',word:'Server',emoji:'🖥️',reasoning:'Just like a waiter "serves" food at a café, a server serves files, programs, and storage to other computers!',definition:'A computer in a network that provides files, programs, and storage that other computers can use.',example:'Google servers store documents so we can open Google Docs from any computer.'},
+  {id:'v11',word:'Services',emoji:'🛠️',reasoning:'What a server gives you! Emails, films, games, and cloud apps are all "services"!',definition:'The files, programs, and storage provided by a server for clients to use.',example:'Sending emails and streaming films are popular services provided by servers.'},
+  {id:'v12',word:'Client',emoji:'💻',reasoning:'A "client" is a customer — your laptop, tablet, or phone asks the server for services!',definition:'A device in a network, such as a laptop, tablet, phone, or smart TV, that uses the services a server provides.',example:'When you watch a movie on a smart TV, the television is acting as a client.'},
+  {id:'v13',word:'Data Centre',emoji:'🏢',reasoning:'A giant "centre" packed wall-to-wall with thousands of servers storing "data"!',definition:'A very large facility holding thousands and thousands of servers together.',example:'One huge data centre in China covers an area the size of 125 football pitches!'}
+];
+
+/* ──────────── SPELL BEE WORDS (12 ICT Terms) ──────────── */
+const SPELL_WORDS=[
+  {word:'network',clue:'Two or more computers connected together to share files and devices.'},
+  {word:'connection',clue:'The wired or wireless link that joins a computer to a network.'},
+  {word:'wired',clue:'A physical connection that uses cables to link computers together.'},
+  {word:'wireless',clue:'A connection with no wires, such as Wi-Fi or satellites.'},
+  {word:'internet',clue:'A really big global network of computers connected together across the world.'},
+  {word:'resources',clue:'Things like files and programs that people share using the internet.'},
+  {word:'web browser',clue:'Software used to look at web pages on the World Wide Web (2 words).'},
+  {word:'search engine',clue:'A tool used to find pictures, web pages, and videos online (2 words).'},
+  {word:'server',clue:'A computer in a network that provides files, programs, and storage.'},
+  {word:'services',clue:'Files, programs, and storage provided by servers (like email or films).'},
+  {word:'client',clue:'A device in a network that uses the services a server provides.'},
+  {word:'satellite',clue:'A spacecraft orbiting Earth that sends wireless signals across the world.'}
+];
+
+/* ──────────── QUESTION LEVELS DATA (45 Questions) ──────────── */
+const LEVELS=[
+  {
+    name:'Trail 1 · Networks & Connections',
+    sets:[
+      /* ── SET 1 · BASE CAMP ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is a computer network?',opts:['A single computer turned off','Two or more computers connected together','A keyboard plugged into a mouse','A folder full of drawings'],ans:1,exp:'A computer network is formed whenever two or more computers are connected together so they can communicate and share.'},
+          {type:'tf',q:'True or False: A connection between computers can only be made using physical wires.',ans:false,exp:'FALSE! Connections can be wired (using cables) OR wireless (no wires, such as Wi-Fi and satellites).'},
+          {type:'fill',q:'Unscramble the letters to name the physical connection that uses cables: " diewr " ➔ ___',ans:'wired',accepts:['wired'],exp:'W-I-R-E-D! Wired connections use physical cables to link computers together.'},
+          {type:'match',q:'Match each network term to its meaning.',pairs:[{term:'Network',def:'Two or more computers connected together'},{term:'Connection',def:'Links a computer to a network'},{term:'Wired',def:'Uses physical cables'},{term:'Wireless',def:'No wires (like Wi-Fi & satellites)'}],exp:'Networks join devices via wired cables or wireless signals so everyone can communicate and share resources.'},
+          {type:'mcq',q:'Which shared devices can a computer network let computers communicate with?',opts:['Only pencils and notebooks','Printers and file storage','Bicycles and skateboards','Only electric kettles'],ans:1,exp:'A network lets computers share devices such as printers and file storage, as well as files and programs.'}
+        ]
+      },
+      /* ── SET 2 · RIDGE ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'mcq',q:'In a school computer lab, desktop computers are linked together with cables along the desks. What kind of connection are they using?',opts:['Satellite connection','Wired connection','Wireless connection','Bluetooth-only connection'],ans:1,exp:'Connections that use physical cables to link computers together in school are wired connections.'},
+          {type:'tf',q:'True or False: Wi-Fi and satellites are examples of wireless connections.',ans:true,exp:'TRUE! Wi-Fi and satellites connect devices without physical cables.'},
+          {type:'fill',q:'On a network, things like files and programs that people share are called ___.',ans:'resources',accepts:['resources','resource'],exp:'The internet and local networks let people share resources such as files, programs, and web pages.'},
+          {type:'mcq',q:'What type of software do you open on your computer to view web pages?',opts:['A spreadsheet','A web browser','A paint brush','A calculator'],ans:1,exp:'A web browser is the software that accesses and displays web pages on your screen.'},
+          {type:'match',q:'Match each everyday ICT tool to what it helps you do.',pairs:[{term:'Web browser',def:'Displays web pages on your computer'},{term:'Search engine',def:'Finds pictures, pages & videos'},{term:'Wi-Fi router',def:'Provides wireless home connection'},{term:'Shared printer',def:'Prints documents from networked PCs'}],exp:'Browsers display pages, search engines locate content, routers connect wirelessly, and printers can be shared across a network.'}
+        ]
+      },
+      /* ── SET 3 · SUMMIT ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'Janani wants to find videos and pictures of volcanoes on the World Wide Web. What should she use inside her web browser?',opts:['A printer cable','A search engine','A file cabinet','A speaker'],ans:1,exp:'You use a search engine to search the World Wide Web for pictures, web pages, and videos.'},
+          {type:'tf',q:'True or False: If two laptops and a tablet connect to the same wireless router to share a printer, they have formed a computer network.',ans:true,exp:'TRUE! Two or more devices connected together (even wirelessly) to share devices or files form a computer network.'},
+          {type:'fill',q:'Unscramble the letters to name the big global network of computers: " nrtienet " ➔ ___',ans:'internet',accepts:['internet','the internet'],exp:'I-N-T-E-R-N-E-T! The internet is a really big network of computers connected together across the world.'},
+          {type:'mcq',q:'Why do schools often connect classroom computers into a network?',opts:['So each student must carry a printer','To share files, programs, and printers easily','To turn off Wi-Fi forever','So computers cannot communicate'],ans:1,exp:'Connecting computers in a network lets teachers and students share files, programs, and printers smoothly.'},
+          {type:'memory',q:'Memory Tech Hunt! Match each connection or tool to its example.',pairs:[{a:'🔌 Wired',b:'Cables in school lab'},{a:'📡 Wireless',b:'Wi-Fi & satellites'},{a:'🧭 Web Browser',b:'Shows web pages'},{a:'🔍 Search Engine',b:'Finds videos & pics'}],exp:'Awesome memory! Wired uses cables, wireless uses Wi-Fi/satellites, browsers show pages, and search engines find content.'}
+        ]
+      }
+    ]
+  },
+  {
+    name:'Trail 2 · Web & Servers',
+    sets:[
+      /* ── SET 1 · BASE CAMP ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is the difference between the internet and the World Wide Web?',opts:['They are the exact same thing','The internet is the global network of computers; the World Wide Web is the linked web pages shared on it','The World Wide Web is a cable; the internet is a screen','Only teachers can use the World Wide Web'],ans:1,exp:'The internet is the massive network of connected computers. The World Wide Web is a resource of linked web pages we access through the internet.'},
+          {type:'tf',q:'True or False: A server is a computer in a network that provides files, programs, and storage that other computers can use.',ans:true,exp:'TRUE! Servers provide files, programs, and storage (called services) to other computers on the network.'},
+          {type:'fill',q:'Files, programs, and storage provided by servers are called ___.',ans:'services',accepts:['services','service'],exp:'Services are the files, programs, and storage that servers provide — like web pages, emails, films, and online apps.'},
+          {type:'match',q:'Match each concept to its textbook definition.',pairs:[{term:'Internet',def:'Global network of connected computers'},{term:'World Wide Web',def:'Linked web pages shared over the internet'},{term:'Server',def:'Computer providing files & storage'},{term:'Data centre',def:'Thousands of servers together'}],exp:'The internet connects computers globally; the WWW holds linked web pages; servers provide services; data centres house thousands of servers.'},
+          {type:'mcq',q:'Which of these is an example of a service provided by Microsoft or Google servers?',opts:['Microsoft Office 365 and Google Docs','A wooden desk','A paper notebook','A wall clock'],ans:0,exp:'Microsoft servers provide Office 365 and Google servers provide Google Docs and Google Drive from anywhere in the world.'}
+        ]
+      },
+      /* ── SET 2 · RIDGE ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'mcq',q:'Why are servers usually very large and expensive to build compared to a home computer?',opts:['Because they need huge amounts of storage space for files and programs','Because they are made of solid gold','Because they only store one photo','Because they never connect to any network'],ans:0,exp:'Home computers do not have room for every program and file. Servers are very large so they can store huge data and serve millions of people.'},
+          {type:'tf',q:'True or False: Thousands and thousands of servers together make up a data centre.',ans:true,exp:'TRUE! One of the largest data centres in China covers half a million square metres — the size of 125 football pitches!'},
+          {type:'fill',q:'Even a personal computer or a tiny ___ Pi can be used as a home server to share family photos.',ans:'Raspberry',accepts:['raspberry'],exp:'You can use a PC or even a small Raspberry Pi at home as a server so family devices can access shared photos and files!'},
+          {type:'mcq',q:'When you play an online game or take lots of photos on a tablet, how does a server help?',opts:['It turns off your tablet screen','It stores large files and processes game commands so your device does not have to','It deletes all your homework','It prints your photos automatically'],ans:1,exp:'Servers store large photos/videos and process online game commands so small devices like phones and tablets do not run out of space.'},
+          {type:'tf',q:'True or False: Every service you find on a server is guaranteed to be safe for children.',ans:false,exp:'FALSE! Stay safe: some services on a server may have viruses or be unsuitable for children. Always ask an adult before using a new service.'}
+        ]
+      },
+      /* ── SET 3 · SUMMIT ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'Janani discovers a brand-new online game service she has never seen before. What is the safest thing to do?',opts:['Download everything immediately without checking','Ask a trusted adult before using the new service','Share her home address with the server','Turn off her antivirus'],ans:1,exp:'Always ask an adult before you use a new service on a server, because some services may contain viruses or unsafe content.'},
+          {type:'mcq',q:'When you log in to a school computer network, what services can the school server give you?',opts:['Your saved schoolwork files, shared programs, and email','Free pizza delivery','A brand-new laptop every morning','Satellite rocket fuel'],ans:0,exp:'A school server lets you open your saved files, use shared programs, print work, and access school email or web resources.'},
+          {type:'fill',q:'One of the largest data centres in China is about the size of ___ football pitches!',ans:'125',accepts:['125','one hundred twenty five','one hundred and twenty-five'],exp:'125 football pitches! That is half a million square metres filled with thousands of servers.'},
+          {type:'tf',q:'True or False: An email server lets people write, send, receive, and store emails.',ans:true,exp:'TRUE! Email is a classic server service — the server stores the emails you receive and send to other people.'},
+          {type:'memory',q:'Memory Tech Hunt! Match each server or company to what it provides.',pairs:[{a:'📧 Email Service',b:'Stores sent & received mail'},{a:'🎮 Online Games',b:'Processes game commands'},{a:'☁️ Google & Microsoft',b:'Google Drive & Office 365'},{a:'🍓 Raspberry Pi',b:'Small home photo server'}],exp:'Great recall! Servers power email, online games, cloud docs like Google Drive & Office 365, and even tiny home servers.'}
+        ]
+      }
+    ]
+  },
+  {
+    name:'Trail 3 · Clients & Digital Life',
+    sets:[
+      /* ── SET 1 · BASE CAMP ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is a "client" in a computer network?',opts:['A computer that provides storage to everyone','A device in a network that uses the services a server provides','A type of printer paper','A physical network cable'],ans:1,exp:'A client is a device (like a laptop, desktop, tablet, or phone) that connects to a network to use the services a server provides.'},
+          {type:'tf',q:'True or False: A client does NOT need to be connected to a network to access a server.',ans:false,exp:'FALSE! A client MUST be connected to a network (wired or wireless) to reach and use a server.'},
+          {type:'fill',q:'Computer networks are made up of two types of computers: servers and ___.',ans:'clients',accepts:['clients','client'],exp:'Servers provide services, and clients connect to use those services!'},
+          {type:'match',q:'Match each role in a network to what it does.',pairs:[{term:'Server',def:'Provides files, programs & storage'},{term:'Client',def:'Uses services a server provides'},{term:'Desktop / Laptop',def:'Common school & home client computers'},{term:'Smart TV',def:'Can act as a client for films & emails'}],exp:'Servers supply services while desktops, laptops, tablets, phones, and smart TVs act as clients.'},
+          {type:'mcq',q:'Which group lists ONLY devices that can act as client computers?',opts:['Laptop, tablet, mobile phone, smart TV','Toaster, spoon, lamp, chair','Printer paper, ruler, eraser','Server rack, fibre cable, battery'],ans:0,exp:'Desktops, laptops, tablets, mobile phones, and even some smart televisions can all act as client devices!'}
+        ]
+      },
+      /* ── SET 2 · RIDGE ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'mcq',q:'How can a television act as a client in a home network?',opts:['By hanging on the wall turned off','By connecting to the internet to access servers for films, videos, and emails','By cooking dinner','By becoming a printer'],ans:1,exp:'Some smart televisions connect to the internet to access servers, letting you watch online films/videos and even check emails.'},
+          {type:'tf',q:'True or False: Most desktop and laptop computers at school and at home act as client computers.',ans:true,exp:'TRUE! School and home desktops and laptops connect to servers as clients to use files, web pages, and apps.'},
+          {type:'fill',q:'Unscramble the device that can connect wirelessly to watch films from a server: " tetbal " ➔ ___',ans:'tablet',accepts:['tablet','tablets'],exp:'T-A-B-L-E-T! Tablets and mobile phones act as wireless client devices.'},
+          {type:'mcq',q:'Janani opens Google Docs on her laptop to write a story. Which device is the client and which is the server?',opts:['Laptop is the server; Google is the client','Laptop is the client; Google\'s computer is the server','Both are printers','Neither uses a network'],ans:1,exp:'Janani\'s laptop is the client requesting the writing program; Google\'s server provides Google Docs and saves her document.'},
+          {type:'tf',q:'True or False: Large companies like Amazon, Google, and Microsoft have servers across the world serving millions of clients.',ans:true,exp:'TRUE! Their global servers provide email, file storage, shopping, and software services to millions of clients.'}
+        ]
+      },
+      /* ── SET 3 · SUMMIT ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'A student tries to open a web page in a web browser on a tablet, but Wi-Fi is switched off. Why won\'t the web page load?',opts:['Because the tablet is a server','Because a client must be connected to a network to access a server','Because web browsers only work on smart TVs','Because the tablet has too many keyboards'],ans:1,exp:'A client must be connected to a network (wired or wireless) to communicate with servers and fetch web pages.'},
+          {type:'mcq',q:'Which statement best summarizes the difference between a client and a server?',opts:['A server uses services; a client builds data centres','A server provides files, programs, and storage; a client connects to use those services','Clients are always bigger than data centres','Servers can never connect to the internet'],ans:1,exp:'Servers are the providers of services (files, apps, storage), while clients are the user devices that request and use them.'},
+          {type:'fill',q:'To look up information on the World Wide Web from a client computer, you open a web ___.',ans:'browser',accepts:['browser','web browser'],exp:'A web browser is the client software that displays web pages sent from web servers.'},
+          {type:'tf',q:'True or False: A family can store photos on a single home server and view them from different phones and laptops in the house.',ans:true,exp:'TRUE! A home PC or Raspberry Pi acting as a server can share photos and files with multiple client devices at home.'},
+          {type:'memory',q:'Final Summit Match! Connect each Unit 3.1 idea to its match.',pairs:[{a:'🌍 Internet',b:'Global computer network'},{a:'🕸️ World Wide Web',b:'Linked web pages resource'},{a:'🖥️ Server',b:'Provides services'},{a:'📱 Client',b:'Uses server services'}],exp:'Summit conquered! You mastered every core concept in Unit 3.1 Network Structures!'}
+        ]
+      }
+    ]
+  }
+];
+
+/* ──────────── HINTS DATA ──────────── */
+const HINTS=[
+  [
+    [['Think about what happens when two or more computers link up.'],['Can devices connect without cables, like Wi-Fi?'],['Spell W - I - R - E - D.'],['Match Network to connected computers, Wired to cables, Wireless to no wires.'],['Think of equipment a whole classroom shares, like a printer.']],
+    [['Desktops in a school lab usually use physical cables.'],['No wires needed for Wi-Fi or satellites!'],['Starts with R: things like files and programs shared on a network.'],['Chrome, Safari, and Edge are examples of this software.'],['Match each tool to its job: viewing pages, finding content, Wi-Fi, printing.']],
+    [['What tool searches for videos and pictures online?'],['Two laptops + a tablet + a router sharing a printer = a ___!'],['Spell I - N - T - E - R - N - E - T.'],['Why share one printer instead of buying thirty?'],['Match Wired, Wireless, Browser, and Search Engine to their pairs.']]
+  ],
+  [
+    [['One is the huge network of computers; the other is the linked web pages on it.'],['Servers "serve" files, apps, and storage to other computers.'],['Starts with S: files, programs, and storage on a server.'],['Match Internet, WWW, Server, and Data Centre carefully.'],['Think of online apps from Microsoft or Google!']],
+    [['Why don\'t laptops hold every movie and program in the world?'],['Thousands and thousands of servers in one place!'],['Named after a red fruit: R - A - S - P - B - E - R - Y Pi.'],['Servers hold large photos/videos and run game commands.'],['Remember the green "Stay safe!" box in your textbook!']],
+    [['Check the "Stay safe!" tip: always ask an ___ first.'],['Think about what appears when you log in on a school PC.'],['Half a million square metres = ___ football pitches (1-2-5).'],['An email server lets you write, send, receive, and store emails.'],['Match email, online games, Google/Microsoft, and Raspberry Pi.']]
+  ],
+  [
+    [['A client is a device that USES the services a server provides.'],['Can a laptop reach an online server with zero connection?'],['Two types: servers and c___s.'],['Match Server (provides) vs Client (uses) and examples.'],['Look for the list that contains laptops, tablets, phones, and smart TVs.']],
+    [['Smart TVs connect online to stream films and check emails.'],['Most classroom and home laptops act as clients.'],['Spell T - A - B - L - E - T.'],['Who is asking for the app (client) and who provides it (server)?'],['Big tech companies run global servers for millions of people.']],
+    [['Without Wi-Fi or a cable, a client cannot reach the server.'],['Provider = Server; User device = Client.'],['Web b-r-o-w-s-e-r.'],['Home servers let family devices access shared photos.'],['Match Internet, WWW, Server, and Client to their definitions.']]
+  ]
+];
+
+/* ──────────── BUILT-IN BADGES ──────────── */
+const BADGES=[
+  {id:'b_score50',name:'📡 Signal Starter',desc:'Score 50+ points on the Digital Trail',icon:'📡',condition:s=>s.score>=50},
+  {id:'b_trail2',name:'🖥️ Server Scout',desc:'Complete all sets in Trail 2 (Web & Servers)',icon:'🖥️',condition:s=>[0,1,2].every(si=>s.starsPerActivity['1_'+si]>0)},
+  {id:'b_trail3',name:'💻 Client Captain',desc:'Complete all sets in Trail 3 (Clients)',icon:'💻',condition:s=>[0,1,2].every(si=>s.starsPerActivity['2_'+si]>0)},
+  {id:'b_star3',name:'⭐ Tech Trailblazer',desc:'Earn 3 stars on any 3 question sets',icon:'⭐',condition:s=>Object.values(s.starsPerActivity||{}).filter(st=>st===3).length>=3},
+  {id:'b_spell',name:'🐝 Spell Master',desc:'Spell all 12 ICT words correctly',icon:'🐝',condition:s=>s.spellMastered&&s.spellMastered.length>=12}
+];
+
+/* ──────────── STATE & PERSISTENCE ──────────── */
+const STORAGE_KEY='janani_ict_network_digital_trail_state';
+let STATE={
+  explorerName:'Janani',
+  score:0,
+  streak:0,
+  totalSolved:0,
+  earnedBadges:[],
+  starsPerActivity:{},
+  lastPlayedDate:null,
+  dailyStreakDays:1,
+  vocabSeen:[],
+  vocabMastered:[],
+  spellMastered:[],
+  customSets:[]
+};
+
+function loadState(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      STATE={...STATE,...parsed};
+    }
+  }catch(e){console.error('State load error:',e);}
+  checkDailyStreak();
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(STATE));
+  }catch(e){console.error('State save error:',e);}
+}
+
+function checkDailyStreak(){
+  const today=new Date().toISOString().slice(0,10);
+  if(!STATE.lastPlayedDate){
+    STATE.lastPlayedDate=today;
+    STATE.dailyStreakDays=1;
+  }else if(STATE.lastPlayedDate!==today){
+    const last=new Date(STATE.lastPlayedDate);
+    const curr=new Date(today);
+    const diffDays=Math.round((curr-last)/(1000*60*60*24));
+    if(diffDays===1)STATE.dailyStreakDays++;
+    else if(diffDays>1)STATE.dailyStreakDays=1;
+    STATE.lastPlayedDate=today;
+  }
+  saveState();
+}
+
+function escapeAttr(str){
+  return String(str||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ──────────── AUDIO ENGINE (Web Audio API) ──────────── */
+let audioCtx=null;
+function initAudio(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+}
+
+function soundSelect(){
+  initAudio();if(!audioCtx)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(440,audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.08,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.05);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+0.05);
+}
+
+function soundCorrect(){
+  initAudio();if(!audioCtx)return;
+  const notes=[523.25,659.25,783.99,1046.50]; // C5 E5 G5 C6
+  notes.forEach((freq,i)=>{
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime+i*0.09);
+    gain.gain.setValueAtTime(0.12,audioCtx.currentTime+i*0.09);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.09+0.16);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime+i*0.09);
+    osc.stop(audioCtx.currentTime+i*0.09+0.18);
+  });
+}
+
+function soundWrong(){
+  initAudio();if(!audioCtx)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type='sawtooth';
+  osc.frequency.setValueAtTime(180,audioCtx.currentTime);
+  osc.frequency.linearRampToValueAtTime(110,audioCtx.currentTime+0.22);
+  gain.gain.setValueAtTime(0.12,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.22);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+0.22);
+}
+
+function soundFanfare(){
+  initAudio();if(!audioCtx)return;
+  const notes=[440,554.37,659.25,880,1108.73];
+  notes.forEach((f,i)=>{
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(f,audioCtx.currentTime+i*0.1);
+    gain.gain.setValueAtTime(0.14,audioCtx.currentTime+i*0.1);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.1+0.28);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime+i*0.1);
+    osc.stop(audioCtx.currentTime+i*0.1+0.3);
+  });
+}
+
+/* ──────────── CONFETTI CANVAS ──────────── */
+const confettiCanvas=document.getElementById('confettiCanvas');
+const ctx=confettiCanvas.getContext('2d');
+let particles=[];
+let animId=null;
+
+function resizeCanvas(){
+  confettiCanvas.width=window.innerWidth;
+  confettiCanvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+function launchConfetti(){
+  particles=[];
+  const colors=['#8a6fd8','#7ab873','#e8a33d','#4da8da','#eef1e6','#f4ecd8'];
+  for(let i=0;i<100;i++){
+    particles.push({
+      x:confettiCanvas.width/2+(Math.random()-0.5)*200,
+      y:confettiCanvas.height*0.35+(Math.random()-0.5)*100,
+      vx:(Math.random()-0.5)*14,
+      vy:-Math.random()*12-4,
+      size:Math.random()*9+5,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,
+      rotSpeed:(Math.random()-0.5)*10,
+      gravity:0.35,
+      alpha:1
+    });
+  }
+  if(animId)cancelAnimationFrame(animId);
+  updateConfetti();
+}
+
+function updateConfetti(){
+  ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.rot+=p.rotSpeed;p.alpha-=0.008;
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,p.alpha);
+    ctx.translate(p.x,p.y);
+    ctx.rotate((p.rot*Math.PI)/180);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+    ctx.restore();
+  });
+  particles=particles.filter(p=>p.alpha>0&&p.y<confettiCanvas.height+50);
+  if(particles.length>0)animId=requestAnimationFrame(updateConfetti);
+}
+
+/* ──────────── GAME EXPEDITION ENGINE ──────────── */
+let curLvl=0;
+let curSet=0;
+let curQ=0;
+let hintsUsed=0;
+let wrongAtt=0;
+let levelWrongAtt=0;
+let levelHintsUsed=0;
+
+let matchPendingL=null;
+let matchPendingR=null;
+let matchCorrect=0;
+let matchTotal=0;
+
+let memFlipped=[];
+let memMatched=[];
+let memLock=false;
+
+function getTrailSets(lvl){
+  const baseSets=LEVELS[lvl].sets;
+  const customForTrail=(STATE.customSets||[]).filter(s=>parseInt(s.trail)===lvl);
+  return [...baseSets,...customForTrail];
+}
+
+function setKey(lvl,sIdx){
+  const sets=getTrailSets(lvl);
+  if(sets[sIdx]&&sets[sIdx].id)return 'custom_'+sets[sIdx].id;
+  return lvl+'_'+sIdx;
+}
+
+function curQuestions(){
+  const sets=getTrailSets(curLvl);
+  return sets[curSet]?sets[curSet].questions:[];
+}
+
+function renderStats(){
+  document.getElementById('statScore').textContent=STATE.score;
+  document.getElementById('statStreak').textContent=STATE.streak+'🔥';
+  document.getElementById('statSolved').textContent=STATE.totalSolved;
+  const allBadgesCount=BADGES.length+(STATE.customSets||[]).length;
+  document.getElementById('statBadges').textContent=(STATE.earnedBadges.length)+'/'+allBadgesCount;
+  document.getElementById('statDayStreak').textContent=STATE.dailyStreakDays;
+}
+
+function starsStr(n){
+  if(n===3)return '⭐⭐⭐';
+  if(n===2)return '⭐⭐☆';
+  if(n===1)return '⭐☆☆';
+  return '☆☆☆';
+}
+
+function renderLevelTabs(){
+  [0,1,2].forEach(i=>{
+    const tab=document.getElementById('tab'+i);
+    if(tab){
+      tab.classList.toggle('active',i===curLvl);
+      const sets=getTrailSets(i);
+      const totalStars=sets.reduce((acc,_,sIdx)=>acc+(STATE.starsPerActivity[setKey(i,sIdx)]||0),0);
+      const maxStars=sets.length*3;
+      const starEl=document.getElementById('tabStars'+i);
+      if(starEl)starEl.textContent=totalStars>0?`⭐ ${totalStars}/${maxStars}`:'☆☆☆';
+    }
+  });
+}
+
+function renderSetTabs(){
+  const cont=document.getElementById('setTabs');
+  cont.innerHTML='';
+  const sets=getTrailSets(curLvl);
+  sets.forEach((s,idx)=>{
+    const el=document.createElement('div');
+    const isCustom=!!s.id;
+    el.className='set-tab'+(idx===curSet?' active':'');
+    const key=setKey(curLvl,idx);
+    const starCount=STATE.starsPerActivity[key]||0;
+    el.innerHTML=`${isCustom?'✨ ':''}${escapeAttr(s.name)}<div class="stab-sub">${escapeAttr(s.desc||'Activity')}</div><div class="stab-stars">${starsStr(starCount)}</div>`;
+    el.onclick=()=>{
+      soundSelect();
+      curSet=idx;curQ=0;hintsUsed=0;wrongAtt=0;levelWrongAtt=0;levelHintsUsed=0;
+      renderSetTabs();
+      document.getElementById('levelCompleteScreen').classList.remove('show');
+      document.getElementById('questionArea').style.display='';
+      showQuestion();
+    };
+    cont.appendChild(el);
+  });
+}
+
+function showQuestion(){
+  const qs=curQuestions();
+  if(!qs||qs.length===0){
+    document.getElementById('questionPrompt').textContent='No questions in this set.';
+    document.getElementById('answerArea').innerHTML='';
+    return;
+  }
+  document.getElementById('qCounter').textContent=`Question ${curQ+1} of ${qs.length}`;
+  document.getElementById('feedbackBanner').className='feedback-banner';
+  document.getElementById('nextBtn').style.display='none';
+  hintsUsed=0;wrongAtt=0;matchPendingL=null;matchPendingR=null;
+  memFlipped=[];memMatched=[];memLock=false;
+  renderQuestion(qs[curQ]);
+}
+
+function renderQuestion(q){
+  const area=document.getElementById('answerArea');
+  area.innerHTML='';
+  document.getElementById('questionPrompt').textContent=q.q;
+
+  if(q.type==='mcq'){
+    document.getElementById('gameTypeBadge').textContent='🎯 Multiple Choice Quest';
+    const grid=document.createElement('div');grid.className='mcq-grid';
+    const letters=['A','B','C','D'];
+    q.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button');btn.type='button';btn.className='mcq-opt';btn.id='mcq_'+i;
+      const span=document.createElement('span');span.className='opt-letter';span.textContent=letters[i];
+      btn.appendChild(span);
+      btn.appendChild(document.createTextNode(opt));
+      btn.onclick=()=>handleMCQ(i,q,btn);
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+
+  }else if(q.type==='tf'){
+    document.getElementById('gameTypeBadge').textContent='⚖️ True or False Mission';
+    const row=document.createElement('div');row.className='tf-row';
+    ['✅ True','❌ False'].forEach((lbl,i)=>{
+      const btn=document.createElement('button');btn.type='button';btn.className='tf-btn';btn.id='tf_'+i;
+      btn.textContent=lbl;btn.onclick=()=>handleTF(i===0,q,btn);
+      row.appendChild(btn);
+    });
+    area.appendChild(row);
+
+  }else if(q.type==='fill'){
+    document.getElementById('gameTypeBadge').textContent='✏️ Fill-in-the-Blank Challenge';
+    const wrap=document.createElement('div');wrap.className='fill-wrap';
+    const inp=document.createElement('input');inp.className='blank-input';inp.id='fillInput';inp.placeholder='Tap keys below or type…';inp.autocomplete='off';
+    const hint=document.createElement('div');hint.style.cssText='font-size:.8rem;color:var(--cream-dim);margin-bottom:8px';hint.textContent='Tap touch keyboard below or type on your keyboard:';
+    const kbdWrap=document.createElement('div');kbdWrap.className='kid-keyboard-wrap';
+    kbdWrap.innerHTML='<div class="kid-keyboard-title">⌨️ Explorer\'s Touch Keyboard (A–Z &amp; 0–9)</div><div class="kid-keyboard" id="part1KidKeyboard"></div>';
+    const btn=document.createElement('button');btn.type='button';btn.className='btn btn-primary';btn.textContent='Check ✔';btn.style.marginTop='12px';
+    btn.onclick=()=>handleFill(q,inp,btn);
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
+    wrap.appendChild(hint);wrap.appendChild(inp);wrap.appendChild(kbdWrap);wrap.appendChild(btn);
+    area.appendChild(wrap);
+    setTimeout(()=>renderKidKeyboard('part1KidKeyboard','fillInput',true),10);
+
+  }else if(q.type==='match'){
+    document.getElementById('gameTypeBadge').textContent='🔗 Matching Pairs Patrol';
+    matchTotal=q.pairs.length;matchCorrect=0;
+    const shuffled=[...q.pairs.map((p,i)=>({...p,origIdx:i}))].sort(()=>Math.random()-.5);
+    const cont=document.createElement('div');cont.className='match-container';
+    const lc=document.createElement('div');lc.className='match-col';lc.innerHTML='<div class="match-col-title">💻 Network Terms</div>';
+    const rc=document.createElement('div');rc.className='match-col';rc.innerHTML='<div class="match-col-title">📋 Meanings &amp; Roles</div>';
+    q.pairs.forEach((pair,i)=>{
+      const el=document.createElement('div');el.className='match-item';el.textContent=pair.term;
+      el.dataset.idx=i;el.id='ml_'+i;el.onclick=()=>handleMatchClick('left',i,el,q);lc.appendChild(el);
+    });
+    shuffled.forEach(pair=>{
+      const el=document.createElement('div');el.className='match-item';el.textContent=pair.def;
+      el.dataset.idx=pair.origIdx;el.id='mr_'+pair.origIdx;el.onclick=()=>handleMatchClick('right',pair.origIdx,el,q);rc.appendChild(el);
+    });
+    cont.appendChild(lc);cont.appendChild(rc);area.appendChild(cont);
+
+  }else if(q.type==='memory'){
+    document.getElementById('gameTypeBadge').textContent='🧠 Memory Tech Hunt';
+    const cards=[];
+    q.pairs.forEach((pair,pi)=>{cards.push({text:pair.a,pid:pi});cards.push({text:pair.b,pid:pi});});
+    cards.sort(()=>Math.random()-.5);
+    const grid=document.createElement('div');grid.className='memory-grid';
+    cards.forEach((card,ci)=>{
+      const el=document.createElement('div');el.className='mem-card';el.id='mc_'+ci;el.dataset.pair=card.pid;
+      el.innerHTML=`<div class="mem-card-inner"><div class="mem-card-front">📡</div><div class="mem-card-back">${escapeAttr(card.text)}</div></div>`;
+      el.onclick=()=>handleMemClick(ci,el,q);grid.appendChild(el);
+    });
+    area.appendChild(grid);
+  }
+}
+
+function handleMCQ(i,q,btn){
+  soundSelect();
+  document.querySelectorAll('.mcq-opt').forEach(o=>o.disabled=true);
+  if(i===q.ans){btn.classList.add('correct');showFeedback(true,'Correct! Sharp tech thinking! 🎉',q.exp);onCorrect();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.mcq-opt')[q.ans].classList.add('correct');showFeedback(false,'Not quite — the highlighted answer is correct.',q.exp);onWrong();}
+}
+
+function handleTF(val,q,btn){
+  soundSelect();
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  if(val===q.ans){btn.classList.add('correct');showFeedback(true,'Correct! Great digital deduction! 🎉',q.exp);onCorrect();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.tf-btn')[q.ans?0:1].classList.add('correct');showFeedback(false,'Not quite — check the explanation below.',q.exp);onWrong();}
+}
+
+function handleFill(q,input,btn){
+  const val=input.value.trim().toLowerCase();if(!val)return;
+  const accepts=(q.accepts&&q.accepts.length?q.accepts:[q.ans]).map(a=>String(a).toLowerCase());
+  if(accepts.includes(val)){
+    input.classList.add('correct');btn.disabled=true;
+    showFeedback(true,'Correct! Spot-on spelling and recall! 🎉',q.exp);onCorrect();
+  }else{
+    input.classList.add('wrong');soundWrong();wrongAtt++;levelWrongAtt++;
+    if(wrongAtt<2){
+      showFeedback(false,'Not quite! Check spelling and try again.','');
+      setTimeout(()=>{input.classList.remove('wrong');input.value='';btn.disabled=false;document.getElementById('feedbackBanner').className='feedback-banner';},1800);
+    }else{
+      btn.disabled=true;showFeedback(false,`The answer is: "${q.ans}"`,q.exp);onWrong();
+    }
+  }
+}
+
+function handleMatchClick(side,idx,el,q){
+  if(el.classList.contains('matched-correct'))return;
+  soundSelect();
+  if(side==='left'){if(matchPendingL)matchPendingL.classList.remove('selected');matchPendingL=el;el.classList.add('selected');}
+  else{if(matchPendingR)matchPendingR.classList.remove('selected');matchPendingR=el;el.classList.add('selected');}
+  if(matchPendingL&&matchPendingR){
+    const li=parseInt(matchPendingL.dataset.idx),ri=parseInt(matchPendingR.dataset.idx);
+    if(li===ri){
+      matchPendingL.classList.remove('selected');matchPendingR.classList.remove('selected');
+      matchPendingL.classList.add('matched-correct');matchPendingR.classList.add('matched-correct');
+      soundCorrect();matchCorrect++;matchPendingL=null;matchPendingR=null;
+      if(matchCorrect===matchTotal){showFeedback(true,'All matched! You linked the network cleanly! 🎉',q.exp);onCorrect();}
+    }else{
+      const l=matchPendingL,r=matchPendingR;matchPendingL=null;matchPendingR=null;
+      l.classList.add('matched-wrong');r.classList.add('matched-wrong');soundWrong();wrongAtt++;levelWrongAtt++;
+      setTimeout(()=>{l.classList.remove('matched-wrong','selected');r.classList.remove('matched-wrong','selected');},700);
+    }
+  }
+}
+
+function handleMemClick(ci,cardEl,q){
+  if(memLock||cardEl.classList.contains('flipped')||cardEl.classList.contains('matched'))return;
+  if(memFlipped.length>=2)return;
+  soundSelect();cardEl.classList.add('flipped');
+  memFlipped.push({ci,cardEl,pair:parseInt(cardEl.dataset.pair)});
+  if(memFlipped.length===2){
+    memLock=true;const[a,b]=memFlipped;
+    if(a.pair===b.pair&&a.ci!==b.ci){
+      setTimeout(()=>{
+        a.cardEl.classList.add('matched');b.cardEl.classList.add('matched');
+        memMatched.push(a.pair);memFlipped=[];memLock=false;soundCorrect();
+        if(memMatched.length===q.pairs.length){showFeedback(true,'All pairs found! Brilliant digital memory! 🎉',q.exp);onCorrect();}
+      },500);
+    }else{
+      setTimeout(()=>{a.cardEl.classList.remove('flipped');b.cardEl.classList.remove('flipped');memFlipped=[];memLock=false;soundWrong();wrongAtt++;levelWrongAtt++;},900);
+    }
+  }
+}
+
+function showFeedback(ok,msg,exp){
+  const b=document.getElementById('feedbackBanner');
+  b.className='feedback-banner show '+(ok?'success':'error');
+  document.getElementById('feedbackIcon').textContent=ok?'✅':'❌';
+  document.getElementById('feedbackMsg').textContent=msg;
+  document.getElementById('feedbackExp').textContent=exp||'';
+  if(ok)soundCorrect();else soundWrong();
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+function onCorrect(){
+  STATE.score+=(hintsUsed>0?5:wrongAtt>0?8:10);
+  STATE.streak++;STATE.totalSolved++;saveState();renderStats();checkBadges();
+}
+
+function onWrong(){
+  STATE.streak=0;saveState();renderStats();
+}
+
+document.getElementById('nextBtn').onclick=()=>{
+  soundSelect();curQ++;
+  if(curQ>=curQuestions().length)showSetComplete();
+  else showQuestion();
+};
+
+function showSetComplete(){
+  soundFanfare();launchConfetti();
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('levelCompleteScreen').classList.add('show');
+  const stars=levelHintsUsed===0&&levelWrongAtt===0?3:levelHintsUsed<=1&&levelWrongAtt<=1?2:1;
+  const key=setKey(curLvl,curSet);
+  const prev=STATE.starsPerActivity[key]||0;
+  if(stars>prev){STATE.starsPerActivity[key]=stars;saveState();}
+
+  const sets=getTrailSets(curLvl);
+  const isLastSet=curSet===sets.length-1;
+  const isLastTrail=curLvl===LEVELS.length-1;
+  const setName=sets[curSet].name;
+
+  document.getElementById('lcEmoji').textContent=isLastSet&&isLastTrail?'🏆':(isLastSet?'🌟':'🎉');
+  document.getElementById('lcTitle').textContent=setName+' Completed!';
+  document.getElementById('lcStars').textContent=starsStr(STATE.starsPerActivity[key]||1);
+  const nextLabel=isLastSet?(isLastTrail?'Expedition Complete! 🏆':'Next Trail →'):'Next Set →';
+  document.getElementById('nextLevelBtn').textContent=nextLabel;
+  document.getElementById('nextLevelBtn').style.display=(isLastSet&&isLastTrail)?'none':'inline-flex';
+  document.getElementById('lcSub').textContent=isLastSet?`${LEVELS[curLvl].name} finished! Score: ${STATE.score}`:`Score: ${STATE.score} · Ready for the next waypoint!`;
+
+  levelWrongAtt=0;levelHintsUsed=0;
+  renderLevelTabs();renderSetTabs();checkBadges();
+}
+
+document.getElementById('nextLevelBtn').onclick=()=>{
+  const sets=getTrailSets(curLvl);
+  const isLastSet=curSet===sets.length-1;
+  if(!isLastSet){
+    curSet++;curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+    renderSetTabs();
+  }else{
+    curLvl=Math.min(curLvl+1,LEVELS.length-1);curSet=0;curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+    renderLevelTabs();renderSetTabs();
+  }
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();
+};
+
+document.getElementById('replayBtn').onclick=()=>{
+  curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();
+};
+
+document.getElementById('levelTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.level-tab');if(!tab)return;
+  curLvl=parseInt(tab.dataset.level);curSet=0;curQ=0;hintsUsed=0;wrongAtt=0;levelWrongAtt=0;levelHintsUsed=0;
+  renderLevelTabs();renderSetTabs();
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();soundSelect();
+});
+
+/* ──────────── HINTS ──────────── */
+document.getElementById('hintBtn').onclick=()=>{
+  hintsUsed++;levelHintsUsed++;
+  const hints=(HINTS[curLvl]&&HINTS[curLvl][curSet]&&HINTS[curLvl][curSet][curQ])||['Read the question carefully!','Check the Key Points in Part 5 if you need a quick clue.'];
+  const list=document.getElementById('hintList');list.innerHTML='';
+  hints.forEach(h=>{const li=document.createElement('li');li.textContent=h;list.appendChild(li);});
+  document.getElementById('hintModal').classList.add('open');soundSelect();
+};
+document.getElementById('hintModalClose').onclick=()=>document.getElementById('hintModal').classList.remove('open');
+document.getElementById('hintModal').addEventListener('click',e=>{if(e.target===document.getElementById('hintModal'))document.getElementById('hintModal').classList.remove('open');});
+
+/* ──────────── BADGES ──────────── */
+function renderBadges(){
+  const grid=document.getElementById('badgeGrid');grid.innerHTML='';
+  const customBadges=(STATE.customSets||[]).map(cs=>({
+    id:'badge_'+cs.id,
+    name:cs.badgeName||cs.name,
+    desc:'Complete custom set: '+cs.name,
+    icon:cs.badgeIcon||'🌟',
+    condition:s=>(s.starsPerActivity&&Object.keys(s.starsPerActivity).some(k=>k.includes(cs.id)))
+  }));
+
+  const allBadges=[...BADGES,...customBadges];
+  allBadges.forEach(b=>{
+    const earned=STATE.earnedBadges.includes(b.id)||b.condition(STATE);
+    if(earned&&!STATE.earnedBadges.includes(b.id)){STATE.earnedBadges.push(b.id);saveState();}
+    const el=document.createElement('div');
+    el.className='badge'+(earned?' earned':'');el.id='badge_'+b.id;
+    el.innerHTML=`<div class="badge-icon">${escapeAttr(b.icon)}</div><div class="badge-name">${escapeAttr(b.name)}</div><div class="badge-desc">${escapeAttr(b.desc)}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+function checkBadges(){
+  let changed=false;
+  const customBadges=(STATE.customSets||[]).map(cs=>({
+    id:'badge_'+cs.id,
+    condition:s=>(s.starsPerActivity&&Object.keys(s.starsPerActivity).some(k=>k.includes(cs.id)))
+  }));
+  [...BADGES,...customBadges].forEach(b=>{
+    if(!STATE.earnedBadges.includes(b.id)&&b.condition(STATE)){
+      STATE.earnedBadges.push(b.id);changed=true;
+      const el=document.getElementById('badge_'+b.id);
+      if(el)el.classList.add('earned');
+    }
+  });
+  if(changed){saveState();renderStats();}
+}
+
+/* ──────────── VOCABULARY GLOSSARY ──────────── */
+function renderVocabGrid(){
+  const grid=document.getElementById('vocabGrid');grid.innerHTML='';
+  VOCAB.forEach(v=>{
+    const card=document.createElement('div');
+    card.className='vocab-card'+(STATE.vocabMastered.includes(v.id)?' mastered':'');card.id='vc_'+v.id;
+    card.innerHTML=`<div class="vocab-card-inner"><div class="vocab-front"><div class="v-emoji">${v.emoji}</div><div class="v-word">${v.word}</div><div class="v-tap">Tap to flip 👆</div></div><div class="vocab-back"><div class="v-reasoning">💡 <strong>Why this name?</strong> ${v.reasoning}</div><div class="v-def"><strong>${v.word}</strong> — ${v.definition}</div><div class="v-ex">"${v.example}"</div><div class="v-btns"><button type="button" class="v-got" onclick="markVocab('${v.id}',true,event)">Got it! ✅</button><button type="button" class="v-still" onclick="markVocab('${v.id}',false,event)">Still learning 🔁</button></div></div></div>`;
+    card.addEventListener('click',()=>{
+      soundSelect();card.classList.toggle('flipped');
+      if(!STATE.vocabSeen.includes(v.id)){STATE.vocabSeen.push(v.id);saveState();}
+    });
+    grid.appendChild(card);
+  });
+  updateVocabProgress();
+}
+
+function markVocab(id,mastered,e){
+  e.stopPropagation();soundSelect();
+  if(mastered){
+    if(!STATE.vocabMastered.includes(id))STATE.vocabMastered.push(id);
+    document.getElementById('vc_'+id)?.classList.add('mastered');
+  }else{
+    STATE.vocabMastered=STATE.vocabMastered.filter(x=>x!==id);
+    document.getElementById('vc_'+id)?.classList.remove('mastered');
+  }
+  if(!STATE.vocabSeen.includes(id))STATE.vocabSeen.push(id);
+  saveState();updateVocabProgress();checkBadges();
+  setTimeout(()=>{const c=document.getElementById('vc_'+id);if(c)c.classList.remove('flipped');},500);
+}
+
+function updateVocabProgress(){
+  const done=STATE.vocabMastered.length,total=VOCAB.length;
+  document.getElementById('vocabProgBar').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('vocabProgLabel').textContent=done+' / '+total+' mastered';
+}
+
+document.getElementById('openGlossaryModalBtn').onclick=()=>{
+  renderGlossaryList('');document.getElementById('glossaryModal').classList.add('open');soundSelect();
+};
+document.getElementById('glossaryClose').onclick=()=>document.getElementById('glossaryModal').classList.remove('open');
+document.getElementById('glossaryModal').addEventListener('click',e=>{if(e.target===document.getElementById('glossaryModal'))document.getElementById('glossaryModal').classList.remove('open');});
+document.getElementById('glossSearch').addEventListener('input',e=>renderGlossaryList(e.target.value.toLowerCase()));
+
+function renderGlossaryList(filter){
+  const list=document.getElementById('glossList');list.innerHTML='';
+  VOCAB.filter(v=>v.word.toLowerCase().includes(filter)||v.definition.toLowerCase().includes(filter)).forEach(v=>{
+    const row=document.createElement('div');
+    row.className='gloss-row'+(STATE.vocabMastered.includes(v.id)?' mastered':'');
+    row.innerHTML=`<div class="gloss-emoji">${v.emoji}</div><div><div class="gloss-word">${v.word}</div><div class="gloss-def">${v.definition}</div><div class="gloss-ex">"${v.example}"</div></div>`;
+    list.appendChild(row);
+  });
+}
+
+/* ──────────── KID TOUCH KEYBOARD (A-Z + optional 0-9) ──────────── */
+function renderKidKeyboard(containerId,targetInputId,includeDigits=false){
+  const cont=document.getElementById(containerId);
+  if(!cont)return;
+  cont.innerHTML='';
+  const keys=(includeDigits?'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ':'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split('');
+  keys.forEach(l=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='key-btn';btn.textContent=l;
+    btn.onclick=()=>{
+      soundSelect();
+      const inp=document.getElementById(targetInputId);
+      if(inp){inp.value+=l.toLowerCase();inp.focus();}
+    };
+    cont.appendChild(btn);
+  });
+  const spc=document.createElement('button');
+  spc.type='button';spc.className='key-btn key-wide key-action';spc.textContent='␣ Space';
+  spc.onclick=()=>{
+    soundSelect();
+    const inp=document.getElementById(targetInputId);
+    if(inp){inp.value+=' ';inp.focus();}
+  };
+  cont.appendChild(spc);
+  const del=document.createElement('button');
+  del.type='button';del.className='key-btn key-wide key-action';del.textContent='⌫ Del';
+  del.onclick=()=>{
+    soundSelect();
+    const inp=document.getElementById(targetInputId);
+    if(inp){inp.value=inp.value.slice(0,-1);inp.focus();}
+  };
+  cont.appendChild(del);
+}
+
+/* ──────────── SPELL BEE ──────────── */
+let curSpellIdx=0;
+
+function speakWord(word){
+  if(!('speechSynthesis' in window)){alert('Speech synthesis is not supported on this browser.');return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(word);
+  utterance.rate=0.85;utterance.pitch=1.05;utterance.lang='en-US';
+  window.speechSynthesis.speak(utterance);
+}
+
+function loadSpellWord(){
+  const item=SPELL_WORDS[curSpellIdx];
+  document.getElementById('spellClueText').textContent=item.clue;
+  const input=document.getElementById('spellInput');
+  input.value='';input.className='blank-input spell-input';
+  document.getElementById('spellFeedbackBanner').className='feedback-banner';
+  document.getElementById('nextSpellBtn').style.display='none';
+  document.getElementById('checkSpellBtn').style.display='inline-flex';
+  renderKidKeyboard('kidKeyboard','spellInput',false);
+}
+
+document.getElementById('spellSpeakBtn').onclick=()=>{soundSelect();speakWord(SPELL_WORDS[curSpellIdx].word);};
+document.getElementById('repeatBtn').onclick=()=>{soundSelect();speakWord(SPELL_WORDS[curSpellIdx].word);};
+
+document.getElementById('checkSpellBtn').onclick=()=>{
+  const input=document.getElementById('spellInput');
+  const typed=input.value.trim().toLowerCase().replace(/\s+/g,' ');
+  const target=SPELL_WORDS[curSpellIdx].word.toLowerCase();
+  const banner=document.getElementById('spellFeedbackBanner');
+  const icon=document.getElementById('spellFeedbackIcon');
+  const msg=document.getElementById('spellFeedbackMsg');
+  const exp=document.getElementById('spellFeedbackExp');
+
+  if(typed===target){
+    input.classList.add('correct');soundCorrect();
+    banner.className='feedback-banner show success';
+    icon.textContent='✅';msg.textContent='Spell Master! Correct! 🎉';
+    exp.textContent=`"${target.toUpperCase()}" is spelled perfectly!`;
+    if(!STATE.spellMastered.includes(target)){STATE.spellMastered.push(target);saveState();checkBadges();}
+    document.getElementById('checkSpellBtn').style.display='none';
+    document.getElementById('nextSpellBtn').style.display='inline-flex';
+  }else{
+    input.classList.add('wrong');soundWrong();
+    banner.className='feedback-banner show error';
+    icon.textContent='❌';msg.textContent='Not quite right yet!';
+    exp.textContent='Listen again carefully or tap 🔊 Repeat Word to try once more.';
+  }
+};
+
+document.getElementById('nextSpellBtn').onclick=()=>{
+  soundSelect();curSpellIdx=(curSpellIdx+1)%SPELL_WORDS.length;loadSpellWord();
+};
+
+document.getElementById('spellInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter')document.getElementById('checkSpellBtn').click();
+});
+
+/* ──────────── CUSTOM SET BUILDER ──────────── */
+let editingSetId=null;
+let customQuestionsDraft=[];
+
+document.getElementById('openCustomBuilderBtn').onclick=()=>{openCustomSetModal();};
+document.getElementById('customSetClose').onclick=()=>{document.getElementById('customSetModal').classList.remove('open');};
+document.getElementById('customSetModal').addEventListener('click',e=>{if(e.target===document.getElementById('customSetModal'))document.getElementById('customSetModal').classList.remove('open');});
+
+function openCustomSetModal(setId=null){
+  editingSetId=setId;
+  if(setId){
+    const cs=STATE.customSets.find(s=>s.id===setId);
+    if(cs){
+      document.getElementById('customSetModalTitle').textContent='✏️ Edit Custom Question Set';
+      document.getElementById('customTrailSelect').value=cs.trail;
+      document.getElementById('customSetName').value=cs.name;
+      document.getElementById('customSetDesc').value=cs.desc||'';
+      document.getElementById('customBadgeName').value=cs.badgeName||'';
+      document.getElementById('customBadgeEmoji').value=cs.badgeIcon||'🌟';
+      customQuestionsDraft=JSON.parse(JSON.stringify(cs.questions||[]));
+    }
+  }else{
+    document.getElementById('customSetModalTitle').textContent='➕ Create Custom Question Set';
+    document.getElementById('customTrailSelect').value=curLvl;
+    document.getElementById('customSetName').value='';
+    document.getElementById('customSetDesc').value='';
+    document.getElementById('customBadgeName').value='';
+    document.getElementById('customBadgeEmoji').value='📡';
+    customQuestionsDraft=[createEmptyQuestion()];
+  }
+  renderCustomQuestionsBuilder();
+  document.getElementById('customSetModal').classList.add('open');
+  soundSelect();
+}
+
+function createEmptyQuestion(){
+  return {type:'mcq',q:'',opts:['','','',''],ans:0,exp:''};
+}
+
+document.getElementById('addQuestionBtn').onclick=()=>{
+  if(customQuestionsDraft.length>=5){alert('Maximum 5 questions per set allowed.');return;}
+  customQuestionsDraft.push(createEmptyQuestion());
+  renderCustomQuestionsBuilder();
+  soundSelect();
+};
+
+function removeCustomQuestion(idx){
+  if(customQuestionsDraft.length<=1){alert('At least one question is required.');return;}
+  customQuestionsDraft.splice(idx,1);
+  renderCustomQuestionsBuilder();
+  soundSelect();
+}
+
+function updateQType(idx,newType){
+  const curPrompt=customQuestionsDraft[idx].q||'';
+  const curExp=customQuestionsDraft[idx].exp||'';
+  if(newType==='mcq')customQuestionsDraft[idx]={type:'mcq',q:curPrompt,opts:['','','',''],ans:0,exp:curExp};
+  else if(newType==='tf')customQuestionsDraft[idx]={type:'tf',q:curPrompt,ans:true,exp:curExp};
+  else if(newType==='fill')customQuestionsDraft[idx]={type:'fill',q:curPrompt,ans:'',accepts:[],exp:curExp};
+  else if(newType==='match')customQuestionsDraft[idx]={type:'match',q:curPrompt,pairs:[{term:'',def:''},{term:'',def:''}],exp:curExp};
+  else if(newType==='memory')customQuestionsDraft[idx]={type:'memory',q:curPrompt,pairs:[{a:'',b:''},{a:'',b:''}],exp:curExp};
+  renderCustomQuestionsBuilder();
+}
+
+function renderCustomQuestionsBuilder(){
+  const container=document.getElementById('customQuestionsContainer');
+  container.innerHTML='';
+  customQuestionsDraft.forEach((q,idx)=>{
+    const card=document.createElement('div');card.className='q-build-card';
+    card.innerHTML=`
+      <div class="q-build-header">
+        <span class="q-build-num">Question ${idx+1}</span>
+        <button type="button" class="tab-action-btn" style="color:var(--berry)" onclick="removeCustomQuestion(${idx})">🗑️ Remove</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Question Type</label>
+          <select class="form-control" onchange="updateQType(${idx},this.value)">
+            <option value="mcq" ${q.type==='mcq'?'selected':''}>Multiple Choice (MCQ)</option>
+            <option value="tf" ${q.type==='tf'?'selected':''}>True / False</option>
+            <option value="fill" ${q.type==='fill'?'selected':''}>Fill in the Blank</option>
+            <option value="match" ${q.type==='match'?'selected':''}>Matching Pairs</option>
+            <option value="memory" ${q.type==='memory'?'selected':''}>Memory Cards</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:2">
+          <label>Question Prompt</label>
+          <input type="text" class="form-control" value="${escapeAttr(q.q)}" oninput="customQuestionsDraft[${idx}].q=this.value" placeholder="Enter question prompt..."/>
+        </div>
+      </div>
+      <div id="qBody_${idx}"></div>
+      <div class="form-group" style="margin-top:10px">
+        <label>Explanation / Fact</label>
+        <input type="text" class="form-control" value="${escapeAttr(q.exp)}" oninput="customQuestionsDraft[${idx}].exp=this.value" placeholder="Explanation revealed after answering..."/>
+      </div>
+    `;
+    container.appendChild(card);
+    renderQTypeBody(idx);
+  });
+}
+
+function renderQTypeBody(idx){
+  const q=customQuestionsDraft[idx];
+  const b=document.getElementById('qBody_'+idx);if(!b)return;
+  b.innerHTML='';
+
+  if(q.type==='mcq'){
+    let html='<div class="form-group"><label>Options &amp; Correct Answer</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+    ['A','B','C','D'].forEach((l,oi)=>{
+      html+=`<div style="display:flex;align-items:center;gap:6px">
+        <input type="radio" name="correct_${idx}" ${q.ans===oi?'checked':''} onchange="customQuestionsDraft[${idx}].ans=${oi}"/>
+        <input type="text" class="form-control" placeholder="Option ${l}" value="${escapeAttr(q.opts[oi])}" oninput="customQuestionsDraft[${idx}].opts[${oi}]=this.value"/>
+      </div>`;
+    });
+    html+='</div></div>';
+    b.innerHTML=html;
+
+  }else if(q.type==='tf'){
+    b.innerHTML=`<div class="form-group"><label>Correct Choice</label><div style="display:flex;gap:16px">
+      <label style="cursor:pointer"><input type="radio" name="tf_ans_${idx}" ${q.ans===true?'checked':''} onchange="customQuestionsDraft[${idx}].ans=true"/> True</label>
+      <label style="cursor:pointer"><input type="radio" name="tf_ans_${idx}" ${q.ans===false?'checked':''} onchange="customQuestionsDraft[${idx}].ans=false"/> False</label>
+    </div></div>`;
+
+  }else if(q.type==='fill'){
+    b.innerHTML=`<div class="form-group"><label>Accepted Answer</label>
+      <input type="text" class="form-control" placeholder="e.g. server" value="${escapeAttr(q.ans)}" oninput="customQuestionsDraft[${idx}].ans=this.value;customQuestionsDraft[${idx}].accepts=[this.value.trim()]"/>
+    </div>`;
+
+  }else if(q.type==='match'){
+    let html='<div class="form-group"><label>Matching Pairs (Term ➔ Definition)</label>';
+    q.pairs.forEach((p,pi)=>{
+      html+=`<div style="display:flex;gap:8px;margin-bottom:6px">
+        <input type="text" class="form-control" placeholder="Term (e.g. Server)" value="${escapeAttr(p.term)}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].term=this.value"/>
+        <input type="text" class="form-control" placeholder="Definition (e.g. Provides files)" value="${escapeAttr(p.def)}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].def=this.value"/>
+      </div>`;
+    });
+    html+='</div>';b.innerHTML=html;
+
+  }else if(q.type==='memory'){
+    let html='<div class="form-group"><label>Memory Pairs (Card A ➔ Card B)</label>';
+    q.pairs.forEach((p,pi)=>{
+      html+=`<div style="display:flex;gap:8px;margin-bottom:6px">
+        <input type="text" class="form-control" placeholder="Card A (e.g. Client)" value="${escapeAttr(p.a)}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].a=this.value"/>
+        <input type="text" class="form-control" placeholder="Card B (e.g. Laptop)" value="${escapeAttr(p.b)}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].b=this.value"/>
+      </div>`;
+    });
+    html+='</div>';b.innerHTML=html;
+  }
+}
+
+document.getElementById('saveCustomSetBtn').onclick=()=>{
+  const trail=parseInt(document.getElementById('customTrailSelect').value);
+  const name=document.getElementById('customSetName').value.trim()||'Custom Network Set';
+  const desc=document.getElementById('customSetDesc').value.trim()||'Tech Patrol Challenge';
+  const badgeName=document.getElementById('customBadgeName').value.trim()||name;
+  const badgeIcon=document.getElementById('customBadgeEmoji').value.trim()||'📡';
+
+  if(customQuestionsDraft.length===0){alert('Please add at least one question.');return;}
+
+  if(editingSetId){
+    const idx=STATE.customSets.findIndex(s=>s.id===editingSetId);
+    if(idx!==-1)STATE.customSets[idx]={id:editingSetId,trail,name,desc,badgeName,badgeIcon,questions:customQuestionsDraft};
+  }else{
+    const newSet={id:'cs_'+Date.now(),trail,name,desc,badgeName,badgeIcon,questions:customQuestionsDraft};
+    STATE.customSets.push(newSet);
+  }
+  saveState();renderBadges();renderLevelTabs();renderSetTabs();renderStats();
+  document.getElementById('customSetModal').classList.remove('open');
+  soundFanfare();
+};
+
+document.getElementById('exportCustomBtn').onclick=()=>{
+  const json=JSON.stringify(STATE.customSets,null,2);
+  const blob=new Blob([json],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='janani_custom_ict_network_sets.json';a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('importCustomBtn').onclick=()=>{
+  const fileInp=document.createElement('input');fileInp.type='file';fileInp.accept='.json';
+  fileInp.onchange=e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const sets=JSON.parse(ev.target.result);
+        if(Array.isArray(sets)){
+          STATE.customSets=[...STATE.customSets,...sets];
+          saveState();renderBadges();renderLevelTabs();renderSetTabs();renderStats();
+          alert('Custom sets imported successfully! 🎉');
+        }
+      }catch(err){alert('Invalid JSON file format.');}
+    };
+    reader.readAsText(file);
+  };
+  fileInp.click();
+};
+
+/* ──────────── PART 5 STUDY TAB & ACCORDIONS ──────────── */
+function switchStudyTab(tab){
+  soundSelect();
+  document.getElementById('btnStudyNotes').classList.toggle('active',tab==='notes');
+  document.getElementById('btnStudyQa').classList.toggle('active',tab==='qa');
+  document.getElementById('blockStudyNotes').classList.toggle('active',tab==='notes');
+  document.getElementById('blockStudyQa').classList.toggle('active',tab==='qa');
+}
+
+function toggleQa(card){
+  soundSelect();card.classList.toggle('open');
+}
+
+/* ──────────── USER INITIALIZATION & RESET ──────────── */
+document.getElementById('startBtn').onclick=()=>{
+  initAudio();soundSelect();
+  const name=document.getElementById('explorerNameInput').value.trim()||'Janani';
+  STATE.explorerName=name;saveState();
+  document.getElementById('welcomeMsg').textContent=`Welcome back, Explorer ${name}! Ready to explore the Digital Trail! 💻`;
+};
+
+document.getElementById('resetLink').onclick=e=>{
+  e.preventDefault();
+  if(confirm('Are you sure you want to reset all progress for this ICT expedition?')){
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+};
+
+/* ──────────── INIT ON LOAD ──────────── */
+window.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+  document.getElementById('explorerNameInput').value=STATE.explorerName||'Janani';
+  document.getElementById('welcomeMsg').textContent=`Welcome, Explorer ${STATE.explorerName||'Janani'}! 💻`;
+  renderStats();
+  renderLevelTabs();
+  renderSetTabs();
+  showQuestion();
+  renderBadges();
+  renderVocabGrid();
+  loadSpellWord();
+});
+</script>
+</body>
+</html>

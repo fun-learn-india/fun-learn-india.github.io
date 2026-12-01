@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Physical Divisions of India · Social Studies Grade 4</title>
+<meta name="description" content="Interactive expedition through the Physical Divisions of India — Northern Mountains, Northern Plains, Peninsular Plateau, and Major Rivers for Grade 4 Cambridge."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg-night: #132923;
+  --bg-night2: #0d201b;
+  --panel: #1b3730;
+  --panel-line: #2c4e44;
+  --paper: #f4ecd8;
+  --ink: #17281f;
+  --amber: #e8a33d;
+  --leaf: #7ab873;
+  --berry: #d1566a;
+  --cream-text: #eef1e6;
+  --cream-dim: #b9c4bb;
+  --accent: #7ab873;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-night);
+  color: var(--cream-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1, h2, h3, .display { font-family: 'Baloo 2', cursive; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.container { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+#confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(160deg, var(--bg-night2) 0%, #1a3d32 100%);
+  border-bottom: 2px solid var(--panel-line);
+  padding: 32px 0 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(122, 184, 115, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(122, 184, 115, 0.18); border: 1px solid rgba(122, 184, 115, 0.35);
+  border-radius: 100px; padding: 4px 16px; font-size: 0.78rem; font-weight: 600;
+  color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; color: var(--cream-text);
+  line-height: 1.1; margin-bottom: 6px;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub { color: var(--cream-dim); font-size: 0.95rem; margin-bottom: 20px; }
+.name-row { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.name-row label { font-size: 0.9rem; color: var(--cream-dim); font-weight: 600; }
+.name-row input {
+  background: var(--panel); border: 1.5px solid var(--panel-line); border-radius: 100px;
+  padding: 8px 20px; color: var(--cream-text); font-family: 'Baloo 2', cursive;
+  font-size: 1rem; font-weight: 700; outline: none; width: 200px; transition: border-color 0.2s;
+}
+.name-row input:focus { border-color: var(--accent); }
+.name-row input::placeholder { color: var(--cream-dim); font-weight: 500; }
+
+/* STATS */
+.stats {
+  display: flex; gap: 0; background: var(--bg-night2); border-bottom: 1.5px solid var(--panel-line); flex-wrap: wrap;
+}
+.stat-cell {
+  flex: 1; min-width: 90px; display: flex; flex-direction: column; align-items: center;
+  padding: 12px 8px; border-right: 1px solid var(--panel-line); gap: 2px;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-val { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.stat-lbl { font-size: 0.68rem; color: var(--cream-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* SECTIONS */
+.section { padding: 28px 0; }
+.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.section-num {
+  background: var(--accent); color: var(--bg-night2); border-radius: 100px; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', cursive;
+  font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+}
+.section-title { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; color: var(--cream-text); }
+.section-sub { font-size: 0.82rem; color: var(--cream-dim); margin-top: 1px; }
+
+/* TABS */
+.level-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.level-tab {
+  flex: 1; min-width: 130px; background: var(--panel); border: 1.5px solid var(--panel-line);
+  border-radius: var(--radius); padding: 12px 8px; text-align: center; cursor: pointer;
+  transition: all 0.2s; color: var(--cream-dim); font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 0.92rem;
+}
+.level-tab:hover { border-color: var(--accent); color: var(--cream-text); }
+.level-tab.active { background: var(--accent); border-color: var(--accent); color: var(--bg-night2); }
+.level-tab .tab-sub { font-size: 0.72rem; margin-top: 2px; font-family: 'Inter', sans-serif; font-weight: 500; }
+.level-tab .stars { font-size: 0.75rem; margin-top: 3px; }
+
+.set-tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px; }
+.set-tab {
+  flex: 1; min-width: 100px; background: var(--bg-night2); border: 1.5px solid var(--panel-line);
+  border-radius: var(--radius); padding: 8px 10px; text-align: center; cursor: pointer;
+  transition: all 0.2s; color: var(--cream-dim); font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 0.82rem;
+}
+.set-tab:hover { border-color: var(--accent); color: var(--cream-text); }
+.set-tab.active { background: var(--panel); border-color: var(--accent); color: var(--cream-text); }
+
+/* GAME CARD */
+.game-card {
+  background: var(--panel); border: 1.5px solid var(--panel-line); border-radius: var(--radius-lg);
+  padding: 28px 24px; box-shadow: var(--shadow);
+}
+.game-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+.game-type-badge {
+  display: inline-flex; align-items: center; gap: 6px; background: rgba(122, 184, 115, 0.15);
+  border: 1px solid rgba(122, 184, 115, 0.3); border-radius: 100px; padding: 3px 12px;
+  font-size: 0.78rem; font-weight: 600; color: var(--accent); letter-spacing: 0.04em;
+}
+.prompt-box {
+  background: var(--bg-night2); border: 1.5px solid var(--panel-line); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 20px; font-size: 1.05rem; line-height: 1.65; color: var(--cream-text);
+}
+.q-counter { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--cream-dim); margin-bottom: 8px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; cursor: pointer;
+  font-family: 'Baloo 2', cursive; font-weight: 700; border-radius: 100px; transition: all 0.18s; text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: var(--bg-night2); padding: 11px 28px; font-size: 1rem; }
+.btn-primary:hover { background: #6aaa63; transform: translateY(-1px); }
+.btn-secondary { background: var(--panel); color: var(--cream-text); border: 1.5px solid var(--panel-line); padding: 9px 22px; font-size: 0.9rem; }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-hint { background: rgba(232, 163, 61, 0.15); color: var(--amber); border: 1px solid rgba(232, 163, 61, 0.3); padding: 7px 18px; font-size: 0.82rem; }
+.btn-hint:hover { background: rgba(232, 163, 61, 0.25); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+
+/* MCQ GRID */
+.mcq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+@media(max-width: 520px) { .mcq-grid { grid-template-columns: 1fr; } }
+.mcq-opt {
+  background: var(--bg-night2); border: 1.5px solid var(--panel-line); border-radius: var(--radius);
+  padding: 14px 16px; cursor: pointer; font-size: 0.95rem; color: var(--cream-text); transition: all 0.18s;
+  text-align: left; display: flex; align-items: center; gap: 12px; font-family: 'Inter', sans-serif; width: 100%;
+}
+.mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(122, 184, 115, 0.08); }
+.mcq-opt.correct { border-color: var(--leaf) !important; background: rgba(122, 184, 115, 0.2) !important; color: var(--leaf); }
+.mcq-opt.wrong { border-color: var(--berry) !important; background: rgba(209, 86, 106, 0.18) !important; color: var(--berry); }
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--panel); display: flex;
+  align-items: center; justify-content: center; font-family: 'Baloo 2', cursive; font-weight: 700;
+  font-size: 0.85rem; color: var(--cream-dim); flex-shrink: 0;
+}
+
+/* FILL BLANK */
+.fill-wrap { margin-top: 10px; }
+.blank-input {
+  background: var(--bg-night2); border: none; border-bottom: 2px solid var(--accent);
+  padding: 6px 12px; color: var(--cream-text); font-family: 'Baloo 2', cursive; font-size: 1.1rem;
+  font-weight: 700; min-width: 180px; outline: none; text-align: center; transition: border-color 0.2s;
+}
+.blank-input:focus { border-color: var(--amber); }
+
+/* MATCHING GRID */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+@media(max-width: 520px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 10px; }
+.match-card {
+  background: var(--bg-night2); border: 1.5px solid var(--panel-line); border-radius: var(--radius);
+  padding: 12px 14px; font-size: 0.9rem; cursor: pointer; transition: all 0.18s; user-select: none;
+}
+.match-card:hover { border-color: var(--accent); }
+.match-card.selected { border-color: var(--amber); background: rgba(232, 163, 61, 0.15); }
+.match-card.matched { border-color: var(--leaf); background: rgba(122, 184, 115, 0.15); opacity: 0.7; pointer-events: none; }
+
+/* WORD SCRAMBLE */
+.scramble-box { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+.letter-tile {
+  background: var(--paper); color: var(--ink); font-family: 'Baloo 2', cursive; font-size: 1.5rem;
+  font-weight: 800; width: 44px; height: 48px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; transition: transform 0.15s; box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+}
+.letter-tile:hover { transform: translateY(-2px); }
+.letter-tile.used { opacity: 0.35; pointer-events: none; transform: none; }
+
+/* FEEDBACK BANNER */
+.feedback-banner {
+  margin-top: 20px; padding: 14px 18px; border-radius: var(--radius); display: none;
+  font-size: 0.95rem; line-height: 1.5; align-items: center; justify-content: space-between; gap: 12px;
+}
+.feedback-banner.show { display: flex; }
+.feedback-banner.correct { background: rgba(122, 184, 115, 0.2); border: 1.5px solid var(--leaf); color: var(--cream-text); }
+.feedback-banner.wrong { background: rgba(209, 86, 106, 0.2); border: 1.5px solid var(--berry); color: var(--cream-text); }
+
+/* BADGE VAULT */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+.badge-card {
+  background: var(--panel); border: 1.5px solid var(--panel-line); border-radius: var(--radius);
+  padding: 16px 12px; text-align: center; transition: all 0.2s; position: relative; opacity: 0.5;
+}
+.badge-card.unlocked { opacity: 1; border-color: var(--amber); background: linear-gradient(145deg, var(--panel) 0%, #264b40 100%); }
+.badge-icon { font-size: 2.2rem; margin-bottom: 6px; }
+.badge-name { font-family: 'Baloo 2', cursive; font-size: 0.88rem; font-weight: 700; color: var(--cream-text); line-height: 1.2; }
+.badge-desc { font-size: 0.7rem; color: var(--cream-dim); margin-top: 4px; }
+
+/* GLOSSARY CARD DECK */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.vocab-card {
+  perspective: 1000px; height: 265px; cursor: pointer;
+}
+.vocab-inner {
+  position: relative; width: 100%; height: 100%; transition: transform 0.6s;
+  transform-style: preserve-3d; border-radius: var(--radius);
+}
+.vocab-card.flipped .vocab-inner { transform: rotateY(180deg); }
+.vocab-front, .vocab-back {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+  border: 1.5px solid var(--panel-line);
+}
+.vocab-front {
+  background: var(--panel); text-align: center; align-items: center; justify-content: center; gap: 12px;
+}
+.vocab-front .v-emoji { font-size: 3rem; }
+.vocab-front .v-word { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; color: var(--cream-text); }
+.vocab-front .v-hint { font-size: 0.75rem; color: var(--amber); }
+
+.vocab-back {
+  background: var(--paper); color: var(--ink); transform: rotateY(180deg); text-align: left;
+}
+.vocab-back .v-word-title { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+.vocab-back .v-reasoning { font-size: 0.78rem; font-style: italic; color: #5a4827; margin-bottom: 6px; }
+.vocab-back .v-def { font-size: 0.84rem; line-height: 1.4; color: var(--ink); margin-bottom: 6px; }
+.vocab-back .v-eg { font-size: 0.78rem; color: #4a5d52; line-height: 1.3; }
+.vocab-back .v-actions { display: flex; gap: 8px; margin-top: 8px; }
+.btn-v-mark {
+  flex: 1; border: none; border-radius: 100px; padding: 6px; font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; font-family: 'Baloo 2', cursive; transition: opacity 0.2s;
+}
+.btn-v-got { background: var(--leaf); color: #0d201b; }
+.btn-v-learn { background: #e2cca1; color: var(--ink); }
+
+/* SPELL BEE */
+.spell-card {
+  background: var(--panel); border: 1.5px solid var(--panel-line); border-radius: var(--radius-lg);
+  padding: 24px; text-align: center; box-shadow: var(--shadow);
+}
+.spell-audio-btn {
+  width: 70px; height: 70px; border-radius: 50%; background: var(--amber); border: none;
+  color: var(--bg-night2); font-size: 1.8rem; cursor: pointer; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center; transition: transform 0.2s;
+}
+.spell-audio-btn:hover { transform: scale(1.08); }
+.keyboard-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 540px; margin: 16px auto 0; }
+.key-btn {
+  background: var(--bg-night2); border: 1.5px solid var(--panel-line); color: var(--cream-text);
+  font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700; width: 38px; height: 42px;
+  border-radius: 8px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.key-btn:hover { border-color: var(--accent); background: var(--panel); }
+.key-btn.wide { width: 70px; font-size: 0.85rem; }
+
+/* STUDY GUIDE & Q&A */
+.study-nav-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--panel-line); padding-bottom: 8px; }
+.study-nav-btn {
+  background: transparent; border: none; color: var(--cream-dim); font-family: 'Baloo 2', cursive;
+  font-size: 1rem; font-weight: 700; padding: 8px 16px; cursor: pointer; transition: color 0.2s; position: relative;
+}
+.study-nav-btn.active { color: var(--accent); }
+.study-nav-btn.active::after {
+  content: ''; position: absolute; bottom: -10px; left: 0; right: 0; height: 3px; background: var(--accent); border-radius: 100px;
+}
+
+.qa-card {
+  background: var(--panel); border: 1.5px solid var(--panel-line); border-radius: var(--radius);
+  margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s;
+}
+.qa-card:hover { border-color: var(--accent); }
+.qa-header {
+  padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 700; color: var(--cream-text); gap: 12px;
+}
+.qa-body {
+  padding: 0 20px 18px; font-size: 0.92rem; line-height: 1.6; color: var(--cream-dim); display: none;
+  border-top: 1px solid var(--panel-line); margin-top: 6px; padding-top: 14px;
+}
+.qa-card.open .qa-body { display: block; }
+.qa-badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 100px; background: rgba(122, 184, 115, 0.2); color: var(--accent); font-family: 'Inter', sans-serif; font-weight: 600; flex-shrink: 0; }
+
+/* MODALS */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center;
+  justify-content: center; z-index: 10000; padding: 16px;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--panel); border: 1.5px solid var(--panel-line); border-radius: var(--radius-lg);
+  max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow);
+}
+.modal-title { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; color: var(--cream-text); margin-bottom: 12px; }
+
+/* FOOTER */
+footer {
+  border-top: 1.5px solid var(--panel-line); padding: 24px 0; text-align: center; font-size: 0.85rem; color: var(--cream-dim); margin-top: 40px;
+}
+footer a { color: var(--amber); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2 5.6-5.6 2 2-5.6z"/></svg>
+      Social Studies · Cambridge Stage 4 · Expedition #15
+    </div>
+    <h1>The Physical Divisions <span>of India</span> 🏔️🌾</h1>
+    <p class="hero-sub">Explore Northern Mountains, Fertile Plains, Peninsular Plateaus & Perennial Rivers!</p>
+    
+    <div class="name-row">
+      <label for="explorerInput">Explorer Name:</label>
+      <input type="text" id="explorerInput" value="Janani" placeholder="Enter name..."/>
+    </div>
+  </div>
+</header>
+
+<!-- STATS STRIP -->
+<div class="stats">
+  <div class="stat-cell">
+    <div class="stat-val" id="statScore">0</div>
+    <div class="stat-lbl">Total Score</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-val" id="statStreak">0 🔥</div>
+    <div class="stat-lbl">Streak</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-val" id="statSolved">0/12</div>
+    <div class="stat-lbl">Sets Done</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-val" id="statBadges">0/6</div>
+    <div class="stat-lbl">Badges</div>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- PART 1: GAME QUEST ENGINE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Physical Geography Expedition</div>
+        <div class="section-sub">Select a Trail & Question Set to launch your adventure</div>
+      </div>
+    </div>
+
+    <!-- LEVEL TABS -->
+    <div class="level-tabs" id="trailTabs">
+      <div class="level-tab active" onclick="switchTrail(0)">
+        🏔️ Trail 1
+        <div class="tab-sub">Northern Mountains</div>
+        <div class="stars" id="trailStars0">☆☆☆</div>
+      </div>
+      <div class="level-tab" onclick="switchTrail(1)">
+        🌾 Trail 2
+        <div class="tab-sub">Northern Plains</div>
+        <div class="stars" id="trailStars1">☆☆☆</div>
+      </div>
+      <div class="level-tab" onclick="switchTrail(2)">
+        🏜️ Trail 3
+        <div class="tab-sub">Peninsular Plateau</div>
+        <div class="stars" id="trailStars2">☆☆☆</div>
+      </div>
+      <div class="level-tab" onclick="switchTrail(3)">
+        🌊 Trail 4
+        <div class="tab-sub">Rivers & Expeditions</div>
+        <div class="stars" id="trailStars3">☆☆☆</div>
+      </div>
+    </div>
+
+    <!-- SET TABS -->
+    <div class="set-tabs" id="setTabs">
+      <div class="set-tab active" onclick="switchSet(0)">🏕️ Set 1: Base Camp</div>
+      <div class="set-tab" onclick="switchSet(1)">⛰️ Set 2: Ridge Path</div>
+      <div class="set-tab" onclick="switchSet(2)">🏔️ Set 3: Summit Peak</div>
+    </div>
+
+    <!-- GAME CONTAINER -->
+    <div class="game-card">
+      <div class="game-header-row">
+        <span class="game-type-badge" id="gameTypeBadge">G2 · Multiple Choice</span>
+        <div>
+          <button class="btn btn-hint" onclick="showHintModal()">💡 Hint</button>
+          <button class="btn btn-secondary" style="padding:4px 12px; font-size:0.78rem; margin-left:6px;" onclick="openCustomBuilder()">➕ Custom Set</button>
+        </div>
+      </div>
+
+      <div class="q-counter" id="qCounter">Question 1 of 5</div>
+      <div class="prompt-box" id="qPrompt">Loading Question...</div>
+
+      <!-- INTERACTIVE GAME AREA -->
+      <div id="gamePlayArea"></div>
+
+      <!-- FEEDBACK STRIP -->
+      <div class="feedback-banner" id="feedbackBanner">
+        <span id="feedbackText">Great job!</span>
+        <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: BADGE VAULT -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Explorer's Badge Vault 🎖️</div>
+        <div class="section-sub">Earn badges by completing trails, mastering spellings, and custom sets</div>
+      </div>
+    </div>
+
+    <div class="badge-grid" id="badgeGrid">
+      <div class="badge-card" id="badge-trail0">
+        <div class="badge-icon">🏔️</div>
+        <div class="badge-name">Peak Explorer</div>
+        <div class="badge-desc">Complete Trail 1</div>
+      </div>
+      <div class="badge-card" id="badge-trail1">
+        <div class="badge-icon">🌾</div>
+        <div class="badge-name">Plains Pathfinder</div>
+        <div class="badge-desc">Complete Trail 2</div>
+      </div>
+      <div class="badge-card" id="badge-trail2">
+        <div class="badge-icon">🏜️</div>
+        <div class="badge-name">Plateau Pioneer</div>
+        <div class="badge-desc">Complete Trail 3</div>
+      </div>
+      <div class="badge-card" id="badge-trail3">
+        <div class="badge-icon">🌊</div>
+        <div class="badge-name">River Ranger</div>
+        <div class="badge-desc">Complete Trail 4</div>
+      </div>
+      <div class="badge-card" id="badge-spell">
+        <div class="badge-icon">🐝</div>
+        <div class="badge-name">Spell Master</div>
+        <div class="badge-desc">Master 5 Spell Bee Words</div>
+      </div>
+      <div class="badge-card" id="badge-guru">
+        <div class="badge-icon">📚</div>
+        <div class="badge-name">Geography Guru</div>
+        <div class="badge-desc">Reach 500 Total Points</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 3: GLOSSARY -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Explorer's Glossary 📖</div>
+        <div class="section-sub">Flip the cards to learn key physical geography terms & memory tips</div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div style="font-size:0.88rem; color:var(--cream-dim);">
+        Mastery Progress: <strong id="vocabMasteredCount" style="color:var(--accent);">0</strong> / 12 Words
+      </div>
+      <button class="btn btn-secondary" onclick="openGlossaryModal()">📖 Full Glossary List</button>
+    </div>
+
+    <div class="vocab-grid" id="vocabDeck"></div>
+  </section>
+
+  <!-- PART 4: SPELL BEE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Explorer's Spell Bee 🐝</div>
+        <div class="section-sub">Listen to the audio clue and spell the physical geography term</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <button class="spell-audio-btn" onclick="speakCurrentSpellWord()" title="Listen to word">🔊</button>
+      <div style="font-size:0.85rem; color:var(--amber); font-weight:700; margin-bottom:6px;" id="spellClueLabel">CLUE DEFINITION</div>
+      <div id="spellClueText" style="font-size:1rem; color:var(--cream-text); margin-bottom:18px;">Click 🔊 to hear the word!</div>
+
+      <div style="display:flex; justify-content:center; gap:8px; margin-bottom:16px;">
+        <input type="text" id="spellInput" class="blank-input" placeholder="TYPE OR USE KEYBOARD..." autocomplete="off" style="width:260px; text-transform:uppercase;"/>
+        <button class="btn btn-primary" onclick="checkSpelling()">Check 🐝</button>
+      </div>
+
+      <div class="keyboard-grid" id="onScreenKeyboard"></div>
+    </div>
+  </section>
+
+  <!-- PART 5: STUDY GUIDE & PRACTICE Q&A -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Explorer's Study Guide & Q&A Collection 📚</div>
+        <div class="section-sub">Comprehensive bulleted takeaways and model answer solutions</div>
+      </div>
+    </div>
+
+    <div class="study-nav-tabs">
+      <button class="study-nav-btn active" id="tabBtnKeyPoints" onclick="switchStudyTab('keyPoints')">📌 Key Points Takeaways</button>
+      <button class="study-nav-btn" id="tabBtnQA" onclick="switchStudyTab('qa')">❓ Practice Q&A Collection</button>
+    </div>
+
+    <div id="studyKeyPointsView">
+      <!-- VISUAL MAPS GALLERY -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:20px;">
+        <div style="background:var(--bg-night2); border:1.5px solid var(--panel-line); border-radius:var(--radius); padding:10px; text-align:center;">
+          <div style="font-family:'Baloo 2',cursive; font-weight:700; font-size:0.85rem; color:var(--amber); margin-bottom:4px;">🏔️ Himalayas Cross-Section</div>
+          <img src="images/himalayan_ranges_cross_section.jpg" alt="Himalayan Ranges Cross-Section" style="width:100%; height:120px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="openImageModal('images/himalayan_ranges_cross_section.jpg', 'Himalayan Ranges Cross-Section')"/>
+          <div style="font-size:0.72rem; color:var(--cream-dim); margin-top:4px;">Click to Expand 🔍</div>
+        </div>
+        <div style="background:var(--bg-night2); border:1.5px solid var(--panel-line); border-radius:var(--radius); padding:10px; text-align:center;">
+          <div style="font-family:'Baloo 2',cursive; font-weight:700; font-size:0.85rem; color:var(--accent); margin-bottom:4px;">🗺️ Physical Divisions</div>
+          <img src="images/india_physical_divisions_map.jpg" alt="Physical Divisions Map of India" style="width:100%; height:120px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="openImageModal('images/india_physical_divisions_map.jpg', 'Physical Divisions Map of India')"/>
+          <div style="font-size:0.72rem; color:var(--cream-dim); margin-top:4px;">Click to Expand 🔍</div>
+        </div>
+        <div style="background:var(--bg-night2); border:1.5px solid var(--panel-line); border-radius:var(--radius); padding:10px; text-align:center;">
+          <div style="font-family:'Baloo 2',cursive; font-weight:700; font-size:0.85rem; color:#e07a54; margin-bottom:4px;">💎 Central Highlands Map</div>
+          <img src="images/central_highlands_map.jpg" alt="Central Highlands Map" style="width:100%; height:120px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="openImageModal('images/central_highlands_map.jpg', 'Central Highlands Map: Plateaus, Hills, Minerals & Rivers')"/>
+          <div style="font-size:0.72rem; color:var(--cream-dim); margin-top:4px;">Click to Expand 🔍</div>
+        </div>
+        <div style="background:var(--bg-night2); border:1.5px solid var(--panel-line); border-radius:var(--radius); padding:10px; text-align:center;">
+          <div style="font-family:'Baloo 2',cursive; font-weight:700; font-size:0.85rem; color:#e8a33d; margin-bottom:4px;">⛰️ Deccan Plateau Map</div>
+          <img src="images/deccan_plateau_map.jpg" alt="Deccan Plateau Map" style="width:100%; height:120px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="openImageModal('images/deccan_plateau_map.jpg', 'Deccan Plateau Map: Ghats, Rivers & Dams')"/>
+          <div style="font-size:0.72rem; color:var(--cream-dim); margin-top:4px;">Click to Expand 🔍</div>
+        </div>
+        <div style="background:var(--bg-night2); border:1.5px solid var(--panel-line); border-radius:var(--radius); padding:10px; text-align:center;">
+          <div style="font-family:'Baloo 2',cursive; font-weight:700; font-size:0.85rem; color:#4da8da; margin-bottom:4px;">🌊 Major Rivers Map</div>
+          <img src="images/india_major_rivers_map.jpg" alt="Major Rivers Map of India" style="width:100%; height:120px; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="openImageModal('images/india_major_rivers_map.jpg', 'Major Rivers of India Map')"/>
+          <div style="font-size:0.72rem; color:var(--cream-dim); margin-top:4px;">Click to Expand 🔍</div>
+        </div>
+      </div>
+
+      <div class="qa-card open">
+        <div class="qa-header">1. The Northern Mountains (Himalayas) <span class="qa-badge">Subtopic 1</span></div>
+        <div class="qa-body" style="display:block;">
+          <ul style="padding-left:20px; line-height:1.7;">
+            <li>Sanskrit word <strong>Himalaya</strong> means <em>"Abode of Snow"</em>. Extends <strong>2,400 km</strong> from Jammu & Kashmir to Arunachal Pradesh.</li>
+            <li><strong>Himadri (Greater Himalayas)</strong>: Northernmost range, average height <strong>6,000 m</strong>, permanently covered in snow and glaciers. Contains <strong>Mount Everest</strong> (8,848 m) and Indian peaks like <strong>Kanchenjunga, Nanda Devi</strong>.</li>
+            <li><strong>Himachal (Middle Himalayas)</strong>: Average height <strong>4,500 m</strong>, famous for tea plantations, orchards, and hill stations like Shimla and Nainital. Rohtang Pass is located here.</li>
+            <li><strong>Shiwaliks (Outer Himalayas)</strong>: Lowest range (under 1,200 m), contains scenic valleys called <strong>Duns</strong> (e.g. Dehradun) and dense marshy <strong>Terai</strong> land.</li>
+          </ul>
+          <img src="images/himalayan_ranges_cross_section.jpg" alt="Himalayan Ranges Cross-Section" style="width:100%; border-radius:12px; margin-top:14px; border:1px solid var(--panel-line); cursor:pointer;" onclick="openImageModal('images/himalayan_ranges_cross_section.jpg', 'Himalayan Ranges Cross-Section')"/>
+        </div>
+      </div>
+
+      <div class="qa-card open">
+        <div class="qa-header">2. The Northern Plains & River Basins <span class="qa-badge">Subtopic 2</span></div>
+        <div class="qa-body" style="display:block;">
+          <ul style="padding-left:20px; line-height:1.7;">
+            <li>Located south of the Himalayas, stretching <strong>3,200 km</strong>. Highly fertile due to river deposits of <strong>alluvium</strong> (silt, sand, clay).</li>
+            <li><strong>Ganga Basin</strong>: Ganga originates at Gangotri Glacier, meets Yamuna at Prayagraj (Sangam), and forms the world's largest <strong>Sunderbans Delta</strong>.</li>
+            <li><strong>Brahmaputra Basin</strong>: Originates in Tibet as <em>Tsangpo</em>, enters India as <em>Dihang</em> in Arunachal Pradesh. Heavy rainfall region.</li>
+            <li><strong>Sutlej Basin</strong>: Originates in Tibet, enters India through <em>Shipki La Pass</em>. Site of the giant <strong>Bhakra-Nangal Dam</strong>.</li>
+          </ul>
+          <img src="images/india_physical_divisions_map.jpg" alt="Physical Divisions Map of India" style="width:100%; border-radius:12px; margin-top:14px; border:1px solid var(--panel-line); cursor:pointer;" onclick="openImageModal('images/india_physical_divisions_map.jpg', 'Physical Divisions Map of India')"/>
+        </div>
+      </div>
+
+      <div class="qa-card open">
+        <div class="qa-header">3. The Peninsular Plateau & Major Rivers <span class="qa-badge">Subtopic 3</span></div>
+        <div class="qa-body" style="display:block;">
+          <ul style="padding-left:20px; line-height:1.7;">
+            <li>Triangular tableland divided by the <strong>Narmada River</strong> into <strong>Central Highlands</strong> (North) and <strong>Deccan Plateau</strong> (South).</li>
+            <li><strong>Central Highlands Hills, Plateaus & Rivers</strong>:
+              <br/>• <em>Bordering Hills & Directions</em>: <strong>Aravalli Range</strong> (North-West), <strong>Vindhya Range</strong> (South), and <strong>Rajmahal Hills</strong> (North-East).
+              <br/>• <em>Plateaus Included</em>: <strong>Malwa Plateau</strong> (centre: fertile black soil for cotton) and <strong>Chota Nagpur Plateau</strong> (east: <strong>Mineral Storehouse</strong> rich in coal, iron ore, bauxite, mica, manganese).
+              <br/>• <em>Rivers & Flow Directions</em>: <strong>Chambal, Betwa, and Son</strong> (flow North into Ganga/Yamuna); <strong>Narmada and Tapi</strong> (flow West into Arabian Sea).
+            </li>
+            <li><strong>Deccan Plateau Hills, Rivers & Facts</strong>:
+              <br/>• <em>Extent & Shape</em>: Largest plateau in India, extending south of Narmada River in a triangular shape.
+              <br/>• <em>Bordering Hills & Directions</em>: Bounded by <strong>Western Ghats</strong> (West) and <strong>Eastern Ghats</strong> (East), meeting at the <strong>Nilgiri Hills Junction</strong>. Western Ghats include <strong>Nilgiri Hills, Anaimalai Hills, and Cardamom Hills</strong>.
+              <br/>• <em>Rivers & Flow Directions</em>: <strong>Godavari</strong> (<strong>Longest River of Deccan Plateau</strong>), <strong>Mahanadi, Krishna, and Kaveri</strong> (flow East into Bay of Bengal). <strong>Narmada & Tapi</strong> flow West into Arabian Sea.
+              <br/>• <em>Key Facts</em>: Longest dam in India is <strong>Hirakud Dam</strong> on River Mahanadi in Odisha.
+            </li>
+            <li><strong>River Systems</strong>: <em>Perennial rivers</em> (snow-fed: Ganga, Yamuna, Sutlej) vs <em>Non-perennial rivers</em> (rain-fed: Mahanadi, Godavari, Krishna, Kaveri).</li>
+          </ul>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;">
+            <div>
+              <div style="font-family:'Baloo 2',cursive; font-size:0.85rem; font-weight:700; color:var(--amber); margin-bottom:4px;">💎 Central Highlands Map</div>
+              <img src="images/central_highlands_map.jpg" alt="Central Highlands Map" style="width:100%; border-radius:12px; border:1px solid var(--panel-line); cursor:pointer;" onclick="openImageModal('images/central_highlands_map.jpg', 'Central Highlands Map: Plateaus, Hills, Minerals & Rivers')"/>
+            </div>
+            <div>
+              <div style="font-family:'Baloo 2',cursive; font-size:0.85rem; font-weight:700; color:var(--accent); margin-bottom:4px;">⛰️ Deccan Plateau Map</div>
+              <img src="images/deccan_plateau_map.jpg" alt="Deccan Plateau Map" style="width:100%; border-radius:12px; border:1px solid var(--panel-line); cursor:pointer;" onclick="openImageModal('images/deccan_plateau_map.jpg', 'Deccan Plateau Map: Ghats, Rivers & Dams')"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="studyQAView" style="display:none;">
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q1: What does the Sanskrit word Himalaya mean? <span class="qa-badge">1 Mark</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> The Sanskrit word <em>Himalaya</em> means <strong>"Abode of Snow"</strong>.</div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q2: Which river divides the Peninsular Plateau into the Central Highlands and Deccan Plateau? <span class="qa-badge">1 Mark</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> The <strong>Narmada River</strong> divides the Peninsular Plateau into two main parts: the Central Highlands in the north and the Deccan Plateau in the south.</div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q3: Name the rivers originating in the Central Highlands. <span class="qa-badge">2 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> 
+          <br/>1. <strong>North-flowing Rivers:</strong> <strong>Chambal, Betwa, and Son</strong> rise in the Central Highlands and flow northwards to join the Ganga and Yamuna.
+          <br/>2. <strong>West-flowing Rivers:</strong> <strong>Narmada and Tapi</strong> flow westwards through valleys into the Arabian Sea.
+        </div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q4: Describe the hill ranges and rivers of the Central Highlands. <span class="qa-badge">3 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> 
+          <br/>• <strong>Location & Boundaries:</strong> Located north of the Narmada River. Bordered by the <strong>Aravalli Range</strong> in the north-west, <strong>Vindhya Range</strong> in the south, and <strong>Rajmahal Hills</strong> in the north-east.
+          <br/>• <strong>Plateaus:</strong> Includes the <strong>Malwa Plateau</strong> (rich black soil for cotton) and <strong>Chota Nagpur Plateau</strong> (mineral storehouse for coal & iron ore).
+          <br/>• <strong>Rivers:</strong> Rivers Chambal, Betwa, and Son flow northwards into Ganga/Yamuna, while Narmada and Tapi flow westwards into the Arabian Sea.
+        </div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q5: Describe the extent, hill ranges, and main rivers of the Deccan Plateau. <span class="qa-badge">3 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> 
+          <br/>• <strong>Extent:</strong> The largest plateau in India, extending south of the Narmada River to the southern tip of India.
+          <br/>• <strong>Hill Ranges:</strong> Bounded by the <strong>Western Ghats</strong> on the west and <strong>Eastern Ghats</strong> on the east, which meet at the <strong>Nilgiri Hills</strong>. The Western Ghats include the <strong>Nilgiri, Anaimalai, and Cardamom Hills</strong>.
+          <br/>• <strong>Rivers:</strong> Main rivers are <strong>Godavari</strong> (longest river in Deccan Plateau), <strong>Mahanadi, Krishna, and Kaveri</strong>. These rain-fed non-perennial rivers flow eastwards into the Bay of Bengal.
+        </div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q6: Why do Narmada and Tapi flow westwards while Godavari and Krishna flow eastwards? <span class="qa-badge">3 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> 
+          <br/>• <strong>East-flowing Rivers (Godavari, Mahanadi, Krishna, Kaveri):</strong> Rise in the Western Ghats and flow eastwards into the Bay of Bengal following the general eastward slope of the Deccan Plateau.
+          <br/>• <strong>West-flowing Rivers (Narmada and Tapi):</strong> Flow westwards into the Arabian Sea through rocky rift valleys between mountain ranges (Vindhya and Satpura ranges).
+        </div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q7: Why are the Northern Plains so fertile for agriculture? <span class="qa-badge">2 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> The Northern Plains are extremely fertile because perennial Himalayan rivers bring down and deposit rich layers of <strong>alluvium</strong> (fine silt, sand, and minerals) every year during floods.</div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q8: How do Perennial and Non-perennial rivers differ? <span class="qa-badge">3 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> 
+          <br/>1. <strong>Perennial Rivers</strong> originate from melting snow and glaciers in high mountains and flow continuously throughout the year (e.g. Ganga, Yamuna, Sutlej).
+          <br/>2. <strong>Non-perennial Rivers</strong> depend strictly on monsoon rainfall for their water supply and may slow down or dry up during summer (e.g. Mahanadi, Godavari, Krishna).
+        </div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q9: Describe the Sunderbans Delta and its wildlife. <span class="qa-badge">3 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> The Sunderbans Delta is the world's largest river delta, formed by the Ganga and Brahmaputra rivers before entering the Bay of Bengal. It is covered with dense mangrove forests and is famous as the natural habitat of the endangered <strong>Royal Bengal Tiger</strong>.</div>
+      </div>
+      <div class="qa-card" onclick="toggleQA(this)">
+        <div class="qa-header">Q10: Why is Chota Nagpur Plateau called the mineral storehouse of India? <span class="qa-badge">3 Marks</span></div>
+        <div class="qa-body"><strong>Model Answer:</strong> Chota Nagpur Plateau is called the mineral storehouse of India because it holds the country's richest underground mineral reserves, including vast deposits of <strong>coal, iron ore, bauxite, mica, and manganese</strong>.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div>Expedition #15 · Social Studies Grade 4 · The Physical Divisions of India</div>
+    <div style="margin-top:8px;">
+      <a href="javascript:void(0)" onclick="resetAllProgress()">🔄 Reset Progress</a>
+    </div>
+  </div>
+</footer>
+
+<!-- HINT MODAL -->
+<div class="modal-overlay" id="hintModal">
+  <div class="modal">
+    <div class="modal-title">💡 Explorer Clue & Hint</div>
+    <p id="hintText" style="line-height:1.6; color:var(--cream-text); margin-bottom:20px;">Think about the physical characteristics of the region!</p>
+    <button class="btn btn-primary" onclick="closeModal('hintModal')">Got it!</button>
+  </div>
+</div>
+
+<!-- IMAGE VIEWER MODAL -->
+<div class="modal-overlay" id="imageViewerModal">
+  <div class="modal" style="max-width:850px; text-align:center;">
+    <div class="modal-title" id="imageViewerTitle">Visual Study Map</div>
+    <img id="imageViewerSrc" src="" alt="Map Diagram" style="width:100%; border-radius:12px; border:1px solid var(--panel-line); margin:12px 0;"/>
+    <button class="btn btn-primary" onclick="closeModal('imageViewerModal')">Close Map ✖</button>
+  </div>
+</div>
+
+<!-- GLOSSARY MODAL -->
+<div class="modal-overlay" id="glossaryModal">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-title">📖 Full Explorer's Glossary</div>
+    <input type="text" id="glossarySearch" placeholder="Search terms or definitions..." class="blank-input" style="width:100%; text-align:left; margin-bottom:16px; font-size:0.95rem;" oninput="filterGlossaryModal()"/>
+    <div id="glossaryModalList" style="display:flex; flex-direction:column; gap:10px; max-height:400px; overflow-y:auto;"></div>
+    <div style="margin-top:18px; text-align:right;">
+      <button class="btn btn-secondary" onclick="closeModal('glossaryModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM SET BUILDER MODAL -->
+<div class="modal-overlay" id="customBuilderModal">
+  <div class="modal">
+    <div class="modal-title">➕ Create Custom Question Set</div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label style="font-size:0.82rem; color:var(--cream-dim);">Set Title:</label>
+        <input type="text" id="customSetTitle" class="blank-input" style="width:100%; text-align:left;" placeholder="e.g. Coastal Plains & Islands"/>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div style="flex:1;">
+          <label style="font-size:0.82rem; color:var(--cream-dim);">Badge Name:</label>
+          <input type="text" id="customBadgeName" class="blank-input" style="width:100%; text-align:left;" placeholder="e.g. Magma Master"/>
+        </div>
+        <div style="width:100px;">
+          <label style="font-size:0.82rem; color:var(--cream-dim);">Badge Emoji:</label>
+          <input type="text" id="customBadgeEmoji" class="blank-input" style="width:100%; text-align:center;" placeholder="🌋"/>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:0.82rem; color:var(--cream-dim);">Question 1 Prompt:</label>
+        <input type="text" id="cQ1Prompt" class="blank-input" style="width:100%; text-align:left;" placeholder="Which ocean lies to the south of India?"/>
+      </div>
+      <div>
+        <label style="font-size:0.82rem; color:var(--cream-dim);">Options (comma separated):</label>
+        <input type="text" id="cQ1Opts" class="blank-input" style="width:100%; text-align:left;" placeholder="Indian Ocean, Pacific Ocean, Atlantic Ocean, Arctic Ocean"/>
+      </div>
+      <div>
+        <label style="font-size:0.82rem; color:var(--cream-dim);">Correct Answer (exact option text):</label>
+        <input type="text" id="cQ1Ans" class="blank-input" style="width:100%; text-align:left;" placeholder="Indian Ocean"/>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="saveCustomSet()">Save Set & Badge</button>
+        <button class="btn btn-secondary" onclick="exportCustomSets()">Export JSON 📤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   STATE MANAGEMENT & LOCAL STORAGE
+   ========================================================================== */
+const STORAGE_KEY = 'janani_social_physical_divisions_state';
+
+let state = {
+  explorerName: "Janani",
+  score: 0,
+  streak: 0,
+  totalSolved: 0,
+  earnedBadges: [],
+  starsPerActivity: {},
+  lastPlayedDate: null,
+  dailyStreakDays: 1,
+  vocabSeen: [],
+  vocabMastered: [],
+  spellMastered: [],
+  customSets: []
+};
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(saved) {
+    try {
+      state = Object.assign(state, JSON.parse(saved));
+    } catch(e) { console.error("Failed to parse state", e); }
+  }
+  
+  // Daily Streak check
+  const today = new Date().toISOString().split('T')[0];
+  if(state.lastPlayedDate) {
+    const last = new Date(state.lastPlayedDate);
+    const diffDays = Math.floor((new Date(today) - last) / (1000 * 60 * 60 * 24));
+    if(diffDays === 1) { state.dailyStreakDays++; }
+    else if(diffDays > 1) { state.dailyStreakDays = 1; }
+  } else {
+    state.dailyStreakDays = 1;
+  }
+  state.lastPlayedDate = today;
+  saveState();
+  updateStatsUI();
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateStatsUI();
+}
+
+function updateStatsUI() {
+  document.getElementById('statScore').textContent = state.score;
+  document.getElementById('statStreak').textContent = `${state.streak} 🔥`;
+  document.getElementById('statSolved').textContent = `${Object.keys(state.starsPerActivity).length}/12`;
+  document.getElementById('statBadges').textContent = `${state.earnedBadges.length}/6`;
+  document.getElementById('explorerInput').value = state.explorerName;
+
+  // Badges update
+  ['trail0', 'trail1', 'trail2', 'trail3', 'spell', 'guru'].forEach(bid => {
+    const el = document.getElementById(`badge-${bid}`);
+    if(el && state.earnedBadges.includes(bid)) el.classList.add('unlocked');
+  });
+  document.getElementById('vocabMasteredCount').textContent = state.vocabMastered.length;
+}
+
+document.getElementById('explorerInput').addEventListener('input', (e) => {
+  state.explorerName = e.target.value.trim() || "Janani";
+  saveState();
+});
+
+/* ==========================================================================
+   AUDIO SYNTHESIZER (WEB AUDIO API) & SPEECH
+   ========================================================================== */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(type) {
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  const now = audioCtx.currentTime;
+
+  if(type === 'correct') {
+    // Upbeat arpeggio: C5 E5 G5 C6
+    const freqs = [523.25, 659.25, 783.99, 1046.50];
+    freqs.forEach((f, idx) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = f;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.12, now + idx * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.2);
+      o.start(now + idx * 0.08);
+      o.stop(now + idx * 0.08 + 0.25);
+    });
+  } else if(type === 'wrong') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(180, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+    osc.start(now);
+    osc.stop(now + 0.25);
+  } else if(type === 'select') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(440, now);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  } else if(type === 'fanfare') {
+    const notes = [523.25, 659.25, 783.99, 880, 1046.50];
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.15, now + i * 0.1);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.3);
+      o.start(now + i * 0.1);
+      o.stop(now + i * 0.1 + 0.35);
+    });
+  }
+}
+
+/* ==========================================================================
+   CONFETTI EFFECT
+   ========================================================================== */
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#7ab873', '#e8a33d', '#4da8da', '#e07a54', '#ffffff'];
+
+  for(let i = 0; i < 70; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      vx: (Math.random() - 0.5) * 12,
+      vy: (Math.random() - 0.8) * 12,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 100
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let active = false;
+    particles.forEach(p => {
+      if(p.life > 0) {
+        active = true;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life -= 1.5;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+    });
+    if(active) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+/* ==========================================================================
+   QUESTION DATASET (4 TRAILS x 3 SETS x 5 QUESTIONS = 60 QUESTIONS)
+   ========================================================================== */
+const trailData = [
+  // TRAIL 1: Northern Mountains
+  {
+    title: "Northern Mountains",
+    sets: [
+      {
+        name: "Base Camp Definitions",
+        type: "G2 · Multiple Choice",
+        questions: [
+          { q: "What does the Sanskrit word 'Himalaya' mean?", opts: ["Abode of Snow", "Mountain of Fire", "Land of Rivers", "High Peak"], ans: "Abode of Snow", hint: "It refers to the permanent ice and snow covering its highest ranges." },
+          { q: "Which is the highest mountain peak in the world?", opts: ["Kanchenjunga", "Mount Everest", "Nanda Devi", "K2"], ans: "Mount Everest", hint: "It reaches 8,848 meters in Nepal." },
+          { q: "What is the average height of the Greater Himalayas (Himadri)?", opts: ["4,500 m", "1,200 m", "6,000 m", "2,400 m"], ans: "6,000 m", hint: "It is the northernmost and highest parallel range." },
+          { q: "Which mountain range forms the outer, southernmost part of the Himalayas?", opts: ["Himadri", "Himachal", "Shiwaliks", "Aravalli"], ans: "Shiwaliks", hint: "Its average height is less than 1,200 meters." },
+          { q: "Which hill ranges are located in the North-East of India?", opts: ["Garo, Khasi & Mizo Hills", "Nilgiri & Cardamom Hills", "Aravalli Hills", "Vindhya Hills"], ans: "Garo, Khasi & Mizo Hills", hint: "They are covered with dense green forests in North-East India." }
+        ]
+      },
+      {
+        name: "Passes & Glaciers",
+        type: "G3 · Fill in the Blank",
+        questions: [
+          { q: "A slow-moving river of ice found in high mountains is called a _______.", ans: "glacier", hint: "Gangotri is a famous example." },
+          { q: "Rohtang Pass connects Kullu valley with Lahaul and Spiti in _______ Pradesh.", ans: "Himachal", hint: "State known for cool summer hill stations." },
+          { q: "Scenic longitudinal valleys in the Shiwaliks are known as _______.", ans: "duns", hint: "Dehradun is the most famous example." },
+          { q: "Zoji La and Karakoram Pass are important mountain passes in the _______ range.", ans: "Himadri", hint: "The Greater Himalayas." },
+          { q: "Dense marshy land lying at the foot of the Shiwalik hills is called the _______.", ans: "terai", hint: "Used for cultivating rice, wheat and sugarcane." }
+        ]
+      },
+      {
+        name: "Features & Scenarios",
+        type: "G6 · True / False",
+        questions: [
+          { q: "The Himadri range is densely populated and covered with tea gardens.", ans: false, explanation: "False! Himadri is extremely cold with no settlements. Tea plantations are in the Himachal range." },
+          { q: "Terrace farming is practiced on mountain slopes to grow crops like rice and maize.", ans: true, explanation: "True! Step-like terraces prevent soil erosion." },
+          { q: "The Himalayas act as a natural barrier protecting India from cold northern winds.", ans: true, explanation: "True! They also block rain-bearing monsoon winds." },
+          { q: "Mount Kanchenjunga is the highest peak in the world.", ans: false, explanation: "False! Mount Everest is highest in the world; Kanchenjunga is a major peak in India." },
+          { q: "The Shiwalik hills are the highest range in the Himalayas.", ans: false, explanation: "False! Shiwaliks are the lowest range (under 1,200 m)." }
+        ]
+      }
+    ]
+  },
+  // TRAIL 2: Northern Plains
+  {
+    title: "Northern Plains",
+    sets: [
+      {
+        name: "River Origins Matching",
+        type: "G4 · Matching Pairs",
+        questions: [
+          {
+            pairs: [
+              { left: "Gangotri Glacier", right: "Origin of Ganga" },
+              { left: "Tsangpo in Tibet", right: "Brahmaputra River" },
+              { left: "Shipki La Pass", right: "Sutlej Enters India" },
+              { left: "Prayagraj (Sangam)", right: "Ganga meets Yamuna" }
+            ],
+            hint: "Match each geographic location with its river feature!"
+          }
+        ]
+      },
+      {
+        name: "River Basins & Features",
+        type: "G2 · Multiple Choice",
+        questions: [
+          { q: "Fine sand, silt and clay deposited by rivers onto plains is called:", opts: ["Alluvium", "Lava", "Granite", "Gravel"], ans: "Alluvium", hint: "It makes the Northern Plains extremely fertile." },
+          { q: "Which delta is the world's largest river delta, formed by Ganga and Brahmaputra?", opts: ["Sunderbans Delta", "Nile Delta", "Indus Delta", "Mekong Delta"], ans: "Sunderbans Delta", hint: "It is home to the Royal Bengal Tiger." },
+          { q: "Bhakra-Nangal Dam is built across which river in Punjab?", opts: ["Sutlej", "Ganga", "Yamuna", "Kaveri"], ans: "Sutlej", hint: "It generates hydroelectricity and provides irrigation." },
+          { q: "Kaziranga National Park in Assam is famous for which animal?", opts: ["One-horned Rhinoceros", "Snow Leopard", "Asiatic Lion", "Indian Elephant"], ans: "One-horned Rhinoceros", hint: "Located in the marshy floodplains of Assam." },
+          { q: "Which city is situated at the meeting point (Sangam) of Ganga and Yamuna?", opts: ["Prayagraj", "Varanasi", "Amritsar", "Kolkata"], ans: "Prayagraj", hint: "Famous for the Kumbh Mela festival." }
+        ]
+      },
+      {
+        name: "Plain Terms Scramble",
+        type: "G5 · Word Scramble",
+        questions: [
+          { word: "ALLUVIUM", clue: "Fertile silt deposited by rivers", hint: "Starts with A" },
+          { word: "SUNDERBANS", clue: "World's largest river delta", hint: "Starts with S" },
+          { word: "KAZIRANGA", clue: "Assam national park for rhinos", hint: "Starts with K" },
+          { word: "HARIDWAR", clue: "Where river Ganga enters the plains", hint: "Starts with H" },
+          { word: "TSANGPO", clue: "Name of Brahmaputra River in Tibet", hint: "Starts with T" }
+        ]
+      }
+    ]
+  },
+  // TRAIL 3: Peninsular Plateau
+  {
+    title: "Peninsular Plateau",
+    sets: [
+      {
+        name: "Highlands & Plateaus",
+        type: "G6 · True / False",
+        questions: [
+          { q: "The Peninsular Plateau is triangular in shape and has a rocky, uneven surface.", ans: true, explanation: "True! It narrows down as it extends southwards." },
+          { q: "The River Narmada divides the plateau into Central Highlands and Deccan Plateau.", ans: true, explanation: "True! Central Highlands lie north, Deccan lies south." },
+          { q: "Chota Nagpur Plateau is known as the mineral storehouse of India.", ans: true, explanation: "True! Rich in coal, iron ore, bauxite and mica." },
+          { q: "Malwa Plateau is famous for fine white sand soil.", ans: false, explanation: "False! Malwa Plateau has fine black soil suitable for cotton." },
+          { q: "The Western Ghats and Eastern Ghats meet at the Aravalli Hills.", ans: false, explanation: "False! They meet at the Nilgiri Hills in the south." }
+        ]
+      },
+      {
+        name: "Plateau Features Matching",
+        type: "G4 · Matching Pairs",
+        questions: [
+          {
+            pairs: [
+              { left: "Malwa Plateau", right: "Black Soil for Cotton" },
+              { left: "Chota Nagpur Plateau", right: "Coal & Iron Ore Rich" },
+              { left: "Deccan Plateau", right: "Largest Plateau in India" },
+              { left: "Nilgiri Hills", right: "Ghats Meeting Point" }
+            ],
+            hint: "Connect each plateau or hill range with its key characteristic!"
+          }
+        ]
+      },
+      {
+        name: "Hills & Minerals MCQ",
+        type: "G2 · Multiple Choice",
+        questions: [
+          { q: "Which hill range forms the north-western boundary of the Peninsular Plateau?", opts: ["Aravalli Range", "Western Ghats", "Shiwaliks", "Rajmahal Hills"], ans: "Aravalli Range", hint: "One of the oldest mountain ranges." },
+          { q: "The Deccan Plateau is bounded by which hill ranges on its west?", opts: ["Western Ghats", "Eastern Ghats", "Vindhyas", "Satpura"], ans: "Western Ghats", hint: "Includes Nilgiri, Anaimalai and Cardamom Hills." },
+          { q: "Which river is the longest river flowing through the Deccan Plateau?", opts: ["Godavari", "Krishna", "Kaveri", "Narmada"], ans: "Godavari", hint: "It rises in the west and flows east into Bay of Bengal." },
+          { q: "Which of these minerals is abundantly mined in Chota Nagpur Plateau?", opts: ["Coal & Iron Ore", "Gold & Silver", "Petroleum Only", "Salt"], ans: "Coal & Iron Ore", hint: "Essential raw materials for heavy industries." },
+          { q: "Which two rivers flow westwards into the Arabian Sea?", opts: ["Narmada & Tapi", "Ganga & Yamuna", "Godavari & Krishna", "Mahanadi & Kaveri"], ans: "Narmada & Tapi", hint: "They flow between rocky hills forming waterfalls." }
+        ]
+      }
+    ]
+  },
+  // TRAIL 4: Major Rivers & Expedition Facts
+  {
+    title: "Rivers & Expeditions",
+    sets: [
+      {
+        name: "Perennial vs Non-Perennial",
+        type: "G3 · Fill in the Blank",
+        questions: [
+          { q: "Rivers fed by melting glaciers that flow all year are called _______ rivers.", ans: "perennial", hint: "Ganga and Yamuna are examples." },
+          { q: "Rain-fed rivers that dry up or slow down in dry seasons are _______ rivers.", ans: "non-perennial", hint: "Mahanadi and Krishna are examples." },
+          { q: "The longest dam in India built over River Mahanadi is _______ Dam.", ans: "hirakud", hint: "Located in Odisha state." },
+          { q: "Godavari, Krishna and Kaveri empty into the Bay of _______.", ans: "bengal", hint: "Water body on India's eastern coast." },
+          { q: "India stretches 3,214 km from North to South and 2,933 km from East to _______.", ans: "west", hint: "Opposite direction of East." }
+        ]
+      },
+      {
+        name: "River Facts MCQ",
+        type: "G2 · Multiple Choice",
+        questions: [
+          { q: "Which of the following is a PERENNIAL river?", opts: ["Brahmaputra", "Godavari", "Mahanadi", "Kaveri"], ans: "Brahmaputra", hint: "It originates from glaciers in Tibet." },
+          { q: "What is India's global rank in terms of geographical area?", opts: ["7th Largest", "1st Largest", "3rd Largest", "10th Largest"], ans: "7th Largest", hint: "It is the 7th largest country in the world." },
+          { q: "Which body of water borders India on its western side?", opts: ["Arabian Sea", "Bay of Bengal", "Indian Ocean", "Red Sea"], ans: "Arabian Sea", hint: "Mumbai and Goa lie along its coast." },
+          { q: "Hirakud Dam is constructed across which river in Odisha?", opts: ["Mahanadi", "Sutlej", "Ganga", "Narmada"], ans: "Mahanadi", hint: "It is the longest dam in India." },
+          { q: "Which river enters the plains at Haridwar?", opts: ["Ganga", "Sutlej", "Brahmaputra", "Godavari"], ans: "Ganga", hint: "It originates at Gangotri Glacier." }
+        ]
+      },
+      {
+        name: "Expedition & Life Skills",
+        type: "G6 · True / False",
+        questions: [
+          { q: "Bachendri Pal was the first Indian woman to climb Mount Everest.", ans: true, explanation: "True! She reached the summit of Mount Everest in 1984." },
+          { q: "Sir Edmund Hillary and Tenzing Norgay were the first to reach Mt Everest summit in May 1953.", ans: true, explanation: "True! They reached the highest summit in the world together." },
+          { q: "Thoughtless littering and excessive tourism cause harm to mountain environments.", ans: true, explanation: "True! We must promote eco-tourism to keep mountains clean." },
+          { q: "Mawlynnong in Meghalaya is famous as one of the cleanest villages in Asia.", ans: true, explanation: "True! It is a role model for cleanliness and ecotourism." },
+          { q: "Non-perennial rivers flow at maximum capacity during dry winter months.", ans: false, explanation: "False! They are rain-fed and flow full during the monsoon." }
+        ]
+      }
+    ]
+  }
+];
+
+/* ==========================================================================
+   VOCABULARY DATASET (12 TERMS)
+   ========================================================================== */
+const vocabData = [
+  { id: 'v1', word: 'Himalaya', emoji: '🏔️', reasoning: 'Sanskrit: Hima (Snow) + Alaya (Abode/House) = House of Snow!', def: 'The highest mountain range in the world, forming India\'s northern border.', eg: 'Mount Everest is the highest peak in the Himalayas.' },
+  { id: 'v2', word: 'Glacier', emoji: '🧊', reasoning: 'From Latin "Glacies" (Ice) — a huge river made of slow-moving ice!', def: 'A large mass of ice that moves slowly down mountain slopes.', eg: 'The Ganga originates from the Gangotri Glacier.' },
+  { id: 'v3', word: 'Mountain Pass', emoji: '⛰️', reasoning: 'A natural path or route used to "pass" through high mountains.', def: 'A low gap or route through a mountain range used by travelers.', eg: 'Rohtang Pass connects Kullu valley with Lahaul and Spiti.' },
+  { id: 'v4', word: 'Alluvium', emoji: '🌾', reasoning: 'Latin "Alluvio" (to wash upon) — fertile soil washed down by rivers.', def: 'Fine silt, sand, and clay deposited by rivers, making land very fertile.', eg: 'The Northern Plains are rich in alluvium soil.' },
+  { id: 'v5', word: 'Basin', emoji: '🌊', reasoning: 'Like a wash basin bowl — an area of land drained by a main river.', def: 'The total land area watered by a main river and all its smaller streams.', eg: 'Farmers grow wheat and rice in the Ganga Basin.' },
+  { id: 'v6', word: 'Delta', emoji: '📐', reasoning: 'Named after Greek letter Delta (Δ) because of its triangular shape!', def: 'Triangular land formed by river deposits where a river enters the sea.', eg: 'The Sunderbans Delta is the world\'s largest river delta.' },
+  { id: 'v7', word: 'Perennial River', emoji: '💧', reasoning: 'Perennial = "Through the years" — rivers fed by snow that flow all year round.', def: 'A river fed by melting mountain ice that flows continuously all year.', eg: 'The Ganga and Yamuna are perennial rivers.' },
+  { id: 'v8', word: 'Non-Perennial River', emoji: '🌧️', reasoning: 'Rain-dependent rivers that pause flow when rains stop.', def: 'A river fed by rainfall that flows mainly during the monsoon season.', eg: 'Godavari and Mahanadi are non-perennial rivers.' },
+  { id: 'v9', word: 'Plateau', emoji: '⛰️', reasoning: 'French for "Flat Dish" — a high raised tableland with steep sides.', def: 'A large raised area of flat land higher than surrounding areas.', eg: 'The Deccan Plateau is the largest plateau in India.' },
+  { id: 'v10', word: 'Central Highlands', emoji: '💎', reasoning: 'Highland in the "center" of India north of the Narmada River.', def: 'The northern part of the Peninsular Plateau rich in mineral reserves.', eg: 'Chota Nagpur Plateau lies in the Central Highlands.' },
+  { id: 'v11', word: 'Terai', emoji: '🌾', reasoning: 'Persian for "Moist/Damp Land" at the base of mountains.', def: 'A marshy, wet belt of fertile land lying at the foot of Shiwalik hills.', eg: 'Sugarcane and rice grow well in the Terai region.' },
+  { id: 'v12', word: 'Dun', emoji: '🏞️', reasoning: 'Local term for scenic flat valleys sandwiched between mountain ridges.', def: 'A scenic valley lying between the Lesser Himalayas and Shiwalik ranges.', eg: 'Dehradun city is built inside a scenic Dun valley.' }
+];
+
+/* ==========================================================================
+   SPELL BEE DATASET
+   ========================================================================== */
+const spellWords = [
+  { word: "HIMALAYA", clue: "Sanskrit word meaning 'Abode of Snow' — highest range." },
+  { word: "GLACIER", clue: "A large mass of slow-moving mountain ice." },
+  { word: "ALLUVIUM", clue: "Fertile silt and sand deposited by rivers on plains." },
+  { word: "SUNDERBANS", clue: "World's largest river delta, home to Bengal Tigers." },
+  { word: "GODAVARI", clue: "Longest river flowing through the Deccan Plateau." },
+  { word: "BHAKRA", clue: "Famous dam built across the Sutlej River in Punjab." }
+];
+let currentSpellIndex = 0;
+
+/* ==========================================================================
+   GAME ENGINE LOGIC
+   ========================================================================== */
+let activeTrail = 0;
+let activeSet = 0;
+let activeQIndex = 0;
+let attemptsOnQ = 0;
+let hintUsed = false;
+let currentMatchState = { selectedLeft: null, matchedCount: 0 };
+
+function initGame() {
+  renderTrailTabs();
+  renderSetTabs();
+  loadQuestion();
+  renderVocabDeck();
+  renderSpellBee();
+}
+
+function switchTrail(idx) {
+  playSound('select');
+  activeTrail = idx;
+  activeSet = 0;
+  activeQIndex = 0;
+  renderTrailTabs();
+  renderSetTabs();
+  loadQuestion();
+}
+
+function switchSet(sIdx) {
+  playSound('select');
+  activeSet = sIdx;
+  activeQIndex = 0;
+  renderSetTabs();
+  loadQuestion();
+}
+
+function renderTrailTabs() {
+  const tabs = document.querySelectorAll('#trailTabs .level-tab');
+  tabs.forEach((tab, idx) => {
+    tab.classList.toggle('active', idx === activeTrail);
+    // Render stars
+    let totalStars = 0;
+    for(let s = 0; s < 3; s++) {
+      const key = `${idx}_${s}`;
+      if(state.starsPerActivity[key]) totalStars += state.starsPerActivity[key];
+    }
+    const starStr = totalStars >= 9 ? '⭐⭐⭐' : totalStars >= 5 ? '⭐⭐' : totalStars > 0 ? '⭐' : '☆☆☆';
+    document.getElementById(`trailStars${idx}`).textContent = starStr;
+  });
+}
+
+function renderSetTabs() {
+  const tabsContainer = document.getElementById('setTabs');
+  tabsContainer.innerHTML = '';
+  const trailObj = trailData[activeTrail];
+  trailObj.sets.forEach((setObj, sIdx) => {
+    const key = `${activeTrail}_${sIdx}`;
+    const stars = state.starsPerActivity[key] ? '⭐'.repeat(state.starsPerActivity[key]) : '';
+    const div = document.createElement('div');
+    div.className = `set-tab ${sIdx === activeSet ? 'active' : ''}`;
+    div.onclick = () => switchSet(sIdx);
+    div.innerHTML = `${setObj.name} <div style="font-size:0.7rem; color:var(--amber);">${stars}</div>`;
+    tabsContainer.appendChild(div);
+  });
+}
+
+function loadQuestion() {
+  attemptsOnQ = 0;
+  hintUsed = false;
+  document.getElementById('feedbackBanner').classList.remove('show');
+  
+  const currentSet = trailData[activeTrail].sets[activeSet];
+  const qObj = currentSet.questions[activeQIndex];
+  
+  document.getElementById('gameTypeBadge').textContent = currentSet.type;
+  document.getElementById('qCounter').textContent = `Question ${activeQIndex + 1} of ${currentSet.questions.length}`;
+  
+  const playArea = document.getElementById('gamePlayArea');
+  playArea.innerHTML = '';
+  
+  if(currentSet.type.includes('Multiple Choice')) {
+    document.getElementById('qPrompt').textContent = qObj.q;
+    const grid = document.createElement('div');
+    grid.className = 'mcq-grid';
+    const letters = ['A', 'B', 'C', 'D'];
+    qObj.opts.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'mcq-opt';
+      btn.onclick = () => checkMCQ(optText, qObj.ans, btn);
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span> <span>${optText}</span>`;
+      grid.appendChild(btn);
+    });
+    playArea.appendChild(grid);
+  } 
+  else if(currentSet.type.includes('Fill in the Blank')) {
+    document.getElementById('qPrompt').textContent = qObj.q;
+    const wrap = document.createElement('div');
+    wrap.className = 'fill-wrap';
+    wrap.style.textAlign = 'center';
+    wrap.innerHTML = `
+      <input type="text" id="blankInput" class="blank-input" placeholder="Type answer..." autocomplete="off"/>
+      <div style="margin-top:16px;">
+        <button class="btn btn-primary" onclick="checkFillBlank('${qObj.ans}')">Submit Answer 🚀</button>
+      </div>
+    `;
+    playArea.appendChild(wrap);
+    document.getElementById('blankInput').focus();
+  }
+  else if(currentSet.type.includes('True / False')) {
+    document.getElementById('qPrompt').textContent = qObj.q;
+    const grid = document.createElement('div');
+    grid.className = 'mcq-grid';
+    [true, false].forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'mcq-opt';
+      btn.style.justifyContent = 'center';
+      btn.onclick = () => checkTF(val, qObj.ans, qObj.explanation, btn);
+      btn.innerHTML = `<span style="font-family:'Baloo 2',cursive; font-size:1.2rem; font-weight:800;">${val ? '✅ TRUE' : '❌ FALSE'}</span>`;
+      grid.appendChild(btn);
+    });
+    playArea.appendChild(grid);
+  }
+  else if(currentSet.type.includes('Matching Pairs')) {
+    document.getElementById('qPrompt').textContent = "Connect each item on the left with its correct match on the right!";
+    currentMatchState = { selectedLeft: null, matchedCount: 0 };
+    const matchGrid = document.createElement('div');
+    matchGrid.className = 'match-grid';
+    
+    const leftCol = document.createElement('div');
+    leftCol.className = 'match-col';
+    const rightCol = document.createElement('div');
+    rightCol.className = 'match-col';
+
+    const pairs = qObj.pairs;
+    const shuffledRight = [...pairs].sort(() => Math.random() - 0.5);
+
+    pairs.forEach((p, idx) => {
+      const card = document.createElement('div');
+      card.className = 'match-card';
+      card.dataset.id = idx;
+      card.textContent = p.left;
+      card.onclick = () => selectMatchLeft(card, idx);
+      leftCol.appendChild(card);
+    });
+
+    shuffledRight.forEach((p) => {
+      const origIdx = pairs.findIndex(item => item.right === p.right);
+      const card = document.createElement('div');
+      card.className = 'match-card';
+      card.dataset.id = origIdx;
+      card.textContent = p.right;
+      card.onclick = () => selectMatchRight(card, origIdx, pairs.length);
+      rightCol.appendChild(card);
+    });
+
+    matchGrid.appendChild(leftCol);
+    matchGrid.appendChild(rightCol);
+    playArea.appendChild(matchGrid);
+  }
+  else if(currentSet.type.includes('Word Scramble')) {
+    document.getElementById('qPrompt').textContent = `CLUE: ${qObj.clue}`;
+    const word = qObj.word;
+    const scrambled = word.split('').sort(() => Math.random() - 0.5).join('');
+    
+    const sBox = document.createElement('div');
+    sBox.className = 'scramble-box';
+    
+    scrambled.split('').forEach((char, idx) => {
+      const tile = document.createElement('div');
+      tile.className = 'letter-tile';
+      tile.textContent = char;
+      tile.onclick = () => clickLetterTile(tile, char, word);
+      sBox.appendChild(tile);
+    });
+
+    const userAnsBox = document.createElement('div');
+    userAnsBox.id = 'scrambleAnsDisplay';
+    userAnsBox.style.cssText = "font-family:'Baloo 2',cursive; font-size:1.6rem; font-weight:800; color:var(--amber); text-align:center; min-height:40px; margin-bottom:12px; letter-spacing:0.1em;";
+    
+    const btnRow = document.createElement('div');
+    btnRow.style.textAlign = 'center';
+    btnRow.innerHTML = `
+      <button class="btn btn-secondary" onclick="resetScramble('${word}')" style="margin-right:8px;">Clear 🔄</button>
+      <button class="btn btn-primary" onclick="checkScramble('${word}')">Check Answer 🚀</button>
+    `;
+
+    playArea.appendChild(userAnsBox);
+    playArea.appendChild(sBox);
+    playArea.appendChild(btnRow);
+  }
+}
+
+/* ANSWER CHECKERS */
+function checkMCQ(userAns, correctAns, btnEl) {
+  attemptsOnQ++;
+  const opts = document.querySelectorAll('.mcq-opt');
+  opts.forEach(b => b.disabled = true);
+  
+  if(userAns === correctAns) {
+    btnEl.classList.add('correct');
+    handleCorrectAnswer();
+  } else {
+    btnEl.classList.add('wrong');
+    playSound('wrong');
+    showFeedback(false, `Incorrect. The correct answer is <strong>${correctAns}</strong>.`);
+  }
+}
+
+function checkFillBlank(correctAns) {
+  attemptsOnQ++;
+  const input = document.getElementById('blankInput');
+  const userVal = input.value.trim().toLowerCase();
+  
+  if(userVal === correctAns.toLowerCase()) {
+    handleCorrectAnswer();
+  } else {
+    playSound('wrong');
+    showFeedback(false, `Not quite! The correct word was <strong>${correctAns}</strong>.`);
+  }
+}
+
+function checkTF(userVal, correctVal, exp, btnEl) {
+  attemptsOnQ++;
+  const opts = document.querySelectorAll('.mcq-opt');
+  opts.forEach(b => b.disabled = true);
+  
+  if(userVal === correctVal) {
+    btnEl.classList.add('correct');
+    handleCorrectAnswer(exp);
+  } else {
+    btnEl.classList.add('wrong');
+    playSound('wrong');
+    showFeedback(false, exp);
+  }
+}
+
+function selectMatchLeft(cardEl, idx) {
+  playSound('select');
+  document.querySelectorAll('.match-col:first-child .match-card').forEach(c => c.classList.remove('selected'));
+  cardEl.classList.add('selected');
+  currentMatchState.selectedLeft = idx;
+}
+
+function selectMatchRight(cardEl, idx, totalPairs) {
+  if(currentMatchState.selectedLeft === null) return;
+  playSound('select');
+  
+  if(currentMatchState.selectedLeft === idx) {
+    // Matched!
+    playSound('select');
+    cardEl.classList.add('matched');
+    const leftCard = document.querySelector(`.match-col:first-child .match-card[data-id="${idx}"]`);
+    if(leftCard) leftCard.classList.add('matched');
+    currentMatchState.matchedCount++;
+    currentMatchState.selectedLeft = null;
+    
+    if(currentMatchState.matchedCount === totalPairs) {
+      handleCorrectAnswer("All matching pairs connected successfully!");
+    }
+  } else {
+    playSound('wrong');
+    cardEl.style.borderColor = 'var(--berry)';
+    setTimeout(() => { cardEl.style.borderColor = 'var(--panel-line)'; }, 600);
+  }
+}
+
+let scrambleEntered = '';
+function clickLetterTile(tileEl, char, targetWord) {
+  playSound('select');
+  tileEl.classList.add('used');
+  scrambleEntered += char;
+  document.getElementById('scrambleAnsDisplay').textContent = scrambleEntered;
+}
+
+function resetScramble(targetWord) {
+  scrambleEntered = '';
+  document.getElementById('scrambleAnsDisplay').textContent = '';
+  document.querySelectorAll('.letter-tile').forEach(t => t.classList.remove('used'));
+}
+
+function checkScramble(targetWord) {
+  attemptsOnQ++;
+  if(scrambleEntered.toUpperCase() === targetWord.toUpperCase()) {
+    handleCorrectAnswer();
+  } else {
+    playSound('wrong');
+    showFeedback(false, `Try again! Rearrange the letters to spell <strong>${targetWord}</strong>.`);
+  }
+}
+
+function handleCorrectAnswer(customMsg) {
+  playSound('correct');
+  state.streak++;
+  const pts = hintUsed ? 10 : attemptsOnQ === 1 ? 20 : 15;
+  state.score += pts;
+
+  // Check Badge unlocks
+  if(state.score >= 500 && !state.earnedBadges.includes('guru')) {
+    state.earnedBadges.push('guru');
+  }
+
+  showFeedback(true, customMsg || `Awesome job, Explorer ${state.explorerName}! +${pts} Points.`);
+  saveState();
+}
+
+function showFeedback(isCorrect, msg) {
+  const banner = document.getElementById('feedbackBanner');
+  banner.className = `feedback-banner show ${isCorrect ? 'correct' : 'wrong'}`;
+  document.getElementById('feedbackText').innerHTML = (isCorrect ? '🌟 ' : '⚠️ ') + msg;
+}
+
+function nextQuestion() {
+  const currentSet = trailData[activeTrail].sets[activeSet];
+  activeQIndex++;
+  
+  if(activeQIndex < currentSet.questions.length) {
+    loadQuestion();
+  } else {
+    // Set completed!
+    playSound('fanfare');
+    launchConfetti();
+    
+    // Save Stars
+    const key = `${activeTrail}_${activeSet}`;
+    const stars = hintUsed ? 2 : attemptsOnQ <= 1 ? 3 : 1;
+    state.starsPerActivity[key] = Math.max(state.starsPerActivity[key] || 0, stars);
+
+    // Trail Badge unlock check
+    const trailCompleted = [0,1,2].every(s => state.starsPerActivity[`${activeTrail}_${s}`]);
+    if(trailCompleted && !state.earnedBadges.includes(`trail${activeTrail}`)) {
+      state.earnedBadges.push(`trail${activeTrail}`);
+    }
+
+    saveState();
+    renderTrailTabs();
+    renderSetTabs();
+    
+    alert(`🎉 Set Complete! You earned ${'⭐'.repeat(stars)} Stars on ${currentSet.name}!`);
+    activeQIndex = 0;
+    loadQuestion();
+  }
+}
+
+function showHintModal() {
+  hintUsed = true;
+  const currentSet = trailData[activeTrail].sets[activeSet];
+  const qObj = currentSet.questions[activeQIndex];
+  document.getElementById('hintText').textContent = qObj.hint || "Review your study guide key points!";
+  document.getElementById('hintModal').classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function openImageModal(src, title) {
+  document.getElementById('imageViewerSrc').src = src;
+  document.getElementById('imageViewerTitle').textContent = title;
+  document.getElementById('imageViewerModal').classList.add('active');
+}
+
+/* ==========================================================================
+   VOCABULARY FLIP CARDS
+   ========================================================================== */
+function renderVocabDeck() {
+  const deck = document.getElementById('vocabDeck');
+  deck.innerHTML = '';
+  
+  vocabData.forEach(v => {
+    const isMastered = state.vocabMastered.includes(v.id);
+    const card = document.createElement('div');
+    card.className = 'vocab-card';
+    card.onclick = (e) => {
+      if(e.target.tagName === 'BUTTON') return;
+      card.classList.toggle('flipped');
+      if(!state.vocabSeen.includes(v.id)) {
+        state.vocabSeen.push(v.id);
+        saveState();
+      }
+    };
+
+    card.innerHTML = `
+      <div class="vocab-inner">
+        <div class="vocab-front">
+          <div class="v-emoji">${v.emoji}</div>
+          <div class="v-word">${v.word}</div>
+          <div class="v-hint">Click to Flip 🔄 ${isMastered ? '✅' : ''}</div>
+        </div>
+        <div class="vocab-back">
+          <div>
+            <div class="v-word-title">${v.word} ${v.emoji}</div>
+            <div class="v-reasoning">💡 ${v.reasoning}</div>
+            <div class="v-def"><strong>Def:</strong> ${v.def}</div>
+            <div class="v-eg"><strong>Ex:</strong> ${v.eg}</div>
+          </div>
+          <div class="v-actions">
+            <button class="btn-v-mark btn-v-got" onclick="markVocab('${v.id}', true)">Got it! ✅</button>
+            <button class="btn-v-mark btn-v-learn" onclick="markVocab('${v.id}', false)">Review 🔁</button>
+          </div>
+        </div>
+      </div>
+    `;
+    deck.appendChild(card);
+  });
+}
+
+function markVocab(vId, gotIt) {
+  if(gotIt && !state.vocabMastered.includes(vId)) {
+    state.vocabMastered.push(vId);
+    playSound('correct');
+  } else if(!gotIt && state.vocabMastered.includes(vId)) {
+    state.vocabMastered = state.vocabMastered.filter(id => id !== vId);
+  }
+  saveState();
+  renderVocabDeck();
+}
+
+function openGlossaryModal() {
+  renderGlossaryModalList(vocabData);
+  document.getElementById('glossaryModal').classList.add('active');
+}
+
+function renderGlossaryModalList(list) {
+  const container = document.getElementById('glossaryModalList');
+  container.innerHTML = '';
+  list.forEach(v => {
+    const item = document.createElement('div');
+    item.style.cssText = "background:var(--bg-night2); border:1px solid var(--panel-line); border-radius:var(--radius); padding:12px; font-size:0.9rem;";
+    item.innerHTML = `
+      <div style="font-family:'Baloo 2',cursive; font-size:1.1rem; font-weight:700; color:var(--amber);">${v.emoji} ${v.word}</div>
+      <div style="font-size:0.8rem; color:var(--cream-dim); margin-top:2px;">${v.def}</div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function filterGlossaryModal() {
+  const query = document.getElementById('glossarySearch').value.toLowerCase();
+  const filtered = vocabData.filter(v => v.word.toLowerCase().includes(query) || v.def.toLowerCase().includes(query));
+  renderGlossaryModalList(filtered);
+}
+
+/* ==========================================================================
+   SPELL BEE ENGINE
+   ========================================================================== */
+function renderSpellBee() {
+  renderKeyboard();
+  loadSpellWord();
+}
+
+function renderKeyboard() {
+  const kb = document.getElementById('onScreenKeyboard');
+  kb.innerHTML = '';
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  alphabet.forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'key-btn';
+    btn.textContent = letter;
+    btn.onclick = () => typeSpellLetter(letter);
+    kb.appendChild(btn);
+  });
+  
+  const delBtn = document.createElement('button');
+  delBtn.className = 'key-btn wide';
+  delBtn.textContent = '⌫ DEL';
+  delBtn.onclick = () => deleteSpellLetter();
+  kb.appendChild(delBtn);
+}
+
+function loadSpellWord() {
+  const item = spellWords[currentSpellIndex];
+  document.getElementById('spellClueText').textContent = item.clue;
+  document.getElementById('spellInput').value = '';
+}
+
+function speakCurrentSpellWord() {
+  const item = spellWords[currentSpellIndex];
+  if('speechSynthesis' in window) {
+    const utter = new SpeechSynthesisUtterance(item.word);
+    utter.rate = 0.85;
+    window.speechSynthesis.speak(utter);
+  } else {
+    alert(`Pronunciation: ${item.word}`);
+  }
+}
+
+function typeSpellLetter(l) {
+  playSound('select');
+  const input = document.getElementById('spellInput');
+  input.value += l;
+}
+
+function deleteSpellLetter() {
+  playSound('select');
+  const input = document.getElementById('spellInput');
+  input.value = input.value.slice(0, -1);
+}
+
+function checkSpelling() {
+  const item = spellWords[currentSpellIndex];
+  const userVal = document.getElementById('spellInput').value.trim().toUpperCase();
+  
+  if(userVal === item.word) {
+    playSound('correct');
+    if(!state.spellMastered.includes(item.word)) {
+      state.spellMastered.push(item.word);
+      if(state.spellMastered.length >= 5 && !state.earnedBadges.includes('spell')) {
+        state.earnedBadges.push('spell');
+      }
+      saveState();
+    }
+    alert("🐝 Excellent Spelling! +15 Points.");
+    currentSpellIndex = (currentSpellIndex + 1) % spellWords.length;
+    loadSpellWord();
+  } else {
+    playSound('wrong');
+    alert(`Oops! The correct spelling is ${item.word}. Try again!`);
+  }
+}
+
+/* ==========================================================================
+   STUDY GUIDE & Q&A ACCORDION
+   ========================================================================== */
+function switchStudyTab(tab) {
+  document.getElementById('tabBtnKeyPoints').classList.toggle('active', tab === 'keyPoints');
+  document.getElementById('tabBtnQA').classList.toggle('active', tab === 'qa');
+  document.getElementById('studyKeyPointsView').style.display = tab === 'keyPoints' ? 'block' : 'none';
+  document.getElementById('studyQAView').style.display = tab === 'qa' ? 'block' : 'none';
+}
+
+function toggleQA(cardEl) {
+  cardEl.classList.toggle('open');
+}
+
+/* ==========================================================================
+   CUSTOM QUESTION SET BUILDER
+   ========================================================================== */
+function openCustomBuilder() {
+  document.getElementById('customBuilderModal').classList.add('active');
+}
+
+function saveCustomSet() {
+  const title = document.getElementById('customSetTitle').value.trim();
+  const bName = document.getElementById('customBadgeName').value.trim();
+  const bEmoji = document.getElementById('customBadgeEmoji').value.trim() || '🏆';
+  const qPrompt = document.getElementById('cQ1Prompt').value.trim();
+  const qOpts = document.getElementById('cQ1Opts').value.split(',').map(s => s.trim());
+  const qAns = document.getElementById('cQ1Ans').value.trim();
+
+  if(!title || !qPrompt || !qAns) {
+    alert("Please fill out all required fields!");
+    return;
+  }
+
+  const customSet = {
+    title, bName, bEmoji,
+    questions: [{ q: qPrompt, opts: qOpts, ans: qAns, hint: "Custom Set Question" }]
+  };
+
+  state.customSets.push(customSet);
+  saveState();
+  closeModal('customBuilderModal');
+  alert("🎉 Custom Question Set & Badge Created!");
+}
+
+function exportCustomSets() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.customSets));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href", dataStr);
+  downloadAnchor.setAttribute("download", "janani_physical_divisions_custom_sets.json");
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+function resetAllProgress() {
+  if(confirm("Are you sure you want to reset all game progress and scores?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+}
+
+// INITIALIZE APP ON LOAD
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  initGame();
+});
+</script>
+</body>
+</html>

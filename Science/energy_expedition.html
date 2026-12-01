@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Energy Safari Expedition · Primary Science Grade 4</title>
+<meta name="description" content="Embark on an interactive Energy Safari for Grade 4 Cambridge Primary Science. Master forms of energy, energy transfers, transformations, and food chains!"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg-night:#132923;--bg-night2:#0d201b;--panel:#1b3730;--panel-line:#2c4e44;
+  --paper:#f4ecd8;--ink:#17281f;--amber:#e8a33d;--leaf:#7ab873;--berry:#d1566a;
+  --cream-text:#eef1e6;--cream-dim:#b9c4bb;--accent:#e07a54;--accent-glow:rgba(224,122,84,0.25);
+  --radius:12px;--radius-lg:20px;--shadow:0 4px 24px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-night);color:var(--cream-text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,.display{font-family:'Baloo 2',cursive}
+.mono{font-family:'JetBrains Mono',monospace}
+.container{max-width:860px;margin:0 auto;padding:0 16px}
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--bg-night2) 0%,#241e1b 50%,#1b3730 100%);border-bottom:2px solid var(--panel-line);padding:32px 0 24px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(224,122,84,.16) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(224,122,84,.18);border:1px solid rgba(224,122,84,.35);border-radius:100px;padding:4px 16px;font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;color:var(--cream-text);line-height:1.15;margin-bottom:6px}
+.hero h1 span{color:var(--accent);text-shadow:0 0 20px var(--accent-glow)}
+.hero-sub{color:var(--cream-dim);font-size:.95rem;margin-bottom:24px}
+.name-row{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.name-row label{font-size:.9rem;color:var(--cream-dim);font-weight:600}
+.name-row input{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:100px;padding:8px 20px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;outline:none;width:200px;transition:border-color .2s}
+.name-row input:focus{border-color:var(--accent)}
+.name-row input::placeholder{color:var(--cream-dim);font-weight:500}
+
+/* STATS */
+.stats{display:flex;background:var(--bg-night2);border-bottom:1.5px solid var(--panel-line);flex-wrap:wrap}
+.stat-cell{flex:1;min-width:90px;display:flex;flex-direction:column;align-items:center;padding:12px 8px;border-right:1px solid var(--panel-line);gap:2px}
+.stat-cell:last-child{border-right:none}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--accent)}
+.stat-lbl{font-size:.68rem;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.06em}
+
+/* LEVEL TABS */
+.level-tabs{display:flex;gap:8px;padding:20px 0 0;flex-wrap:wrap}
+.level-tab{flex:1;min-width:130px;background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 8px;text-align:center;cursor:pointer;transition:all .2s;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.92rem}
+.level-tab:hover{border-color:var(--accent);color:var(--cream-text)}
+.level-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
+.level-tab .tab-sub{font-size:.72rem;margin-top:2px;font-family:'Inter',sans-serif;font-weight:500}
+.level-tab .stars{font-size:.75rem;margin-top:3px}
+
+/* SET TABS */
+.set-tabs{display:flex;gap:6px;margin-top:12px;margin-bottom:0}
+.set-tab{flex:1;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:8px 6px;text-align:center;cursor:pointer;transition:all .2s;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;position:relative}
+.set-tab:hover:not(.set-locked){border-color:var(--accent);color:var(--cream-text)}
+.set-tab.active{background:var(--panel);border-color:var(--accent);color:var(--cream-text)}
+.set-tab.set-locked{opacity:.45;cursor:not-allowed}
+.set-tab .stab-sub{font-size:.67rem;font-family:'Inter',sans-serif;font-weight:500;margin-top:2px;color:var(--cream-dim)}
+.set-tab .stab-stars{font-size:.7rem;margin-top:2px}
+
+/* SECTIONS */
+.section{padding:24px 0}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-num{background:var(--accent);color:#fff;border-radius:100px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:.9rem;flex-shrink:0}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;color:var(--cream-text)}
+.section-sub{font-size:.82rem;color:var(--cream-dim);margin-top:1px}
+
+/* GAME CARD */
+.game-card{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow)}
+.game-type-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(224,122,84,.15);border:1px solid rgba(224,122,84,.3);border-radius:100px;padding:3px 12px;font-size:.75rem;font-weight:600;color:var(--accent);margin-bottom:14px;letter-spacing:.04em}
+.prompt-box{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;font-size:1rem;line-height:1.6;color:var(--cream-text)}
+.q-counter{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cream-dim);margin-bottom:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;border-radius:100px;transition:all .18s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff;padding:11px 28px;font-size:1rem}
+.btn-primary:hover{background:#ea8a66;transform:translateY(-1px);box-shadow:0 4px 14px var(--accent-glow)}
+.btn-secondary{background:var(--panel);color:var(--cream-text);border:1.5px solid var(--panel-line);padding:9px 22px;font-size:.9rem}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-hint{background:rgba(232,163,61,.15);color:var(--amber);border:1px solid rgba(232,163,61,.3);padding:7px 18px;font-size:.82rem}
+.btn-hint:hover{background:rgba(232,163,61,.25)}
+.btn-sm{padding:7px 18px;font-size:.82rem}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
+/* MCQ */
+.mcq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:480px){.mcq-grid{grid-template-columns:1fr}}
+.mcq-opt{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:14px 16px;cursor:pointer;font-size:.95rem;color:var(--cream-text);transition:all .18s;text-align:left;display:flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;width:100%}
+.mcq-opt:hover:not(:disabled){border-color:var(--accent);background:rgba(224,122,84,.08)}
+.mcq-opt.correct{border-color:var(--leaf)!important;background:rgba(122,184,115,.18)!important;color:var(--leaf)}
+.mcq-opt.wrong{border-color:var(--berry)!important;background:rgba(209,86,106,.15)!important;color:var(--berry)}
+.mcq-opt:disabled{cursor:not-allowed;opacity:.75}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;color:var(--cream-dim);flex-shrink:0}
+
+/* FILL BLANK */
+.fill-wrap{margin-top:4px}
+.fill-sentence{font-size:1rem;line-height:1.7;color:var(--cream-text);margin-bottom:14px}
+.blank-input{background:var(--bg-night2);border:none;border-bottom:2px solid var(--accent);padding:6px 12px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:700;min-width:180px;outline:none;text-align:center;transition:border-color .2s}
+.blank-input:focus{border-color:#f19a79}
+.blank-input.correct{border-color:var(--leaf);color:var(--leaf)}
+.blank-input.wrong{border-color:var(--berry);color:var(--berry)}
+
+/* MATCHING */
+.match-container{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.match-col{flex:1;min-width:160px;display:flex;flex-direction:column;gap:8px}
+.match-col-title{font-size:.75rem;font-weight:700;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.match-item{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 14px;cursor:pointer;transition:all .18s;font-size:.88rem;color:var(--cream-text);user-select:none}
+.match-item:hover:not(.matched-correct):not(.matched-wrong){border-color:var(--accent)}
+.match-item.selected{border-color:var(--accent);background:rgba(224,122,84,.14)}
+.match-item.matched-correct{border-color:var(--leaf);background:rgba(122,184,115,.2);color:var(--leaf);cursor:default}
+.match-item.matched-wrong{border-color:var(--berry);background:rgba(209,86,106,.15);color:var(--berry)}
+
+/* TRUE/FALSE */
+.tf-row{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.tf-btn{flex:1;min-width:110px;padding:18px;background:var(--bg-night2);border:2px solid var(--panel-line);border-radius:var(--radius);cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;color:var(--cream-text);transition:all .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.tf-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(224,122,84,.1)}
+.tf-btn.correct{border-color:var(--leaf)!important;background:rgba(122,184,115,.2)!important;color:var(--leaf)}
+.tf-btn.wrong{border-color:var(--berry)!important;background:rgba(209,86,106,.15)!important;color:var(--berry)}
+.tf-btn:disabled{cursor:not-allowed}
+
+/* MEMORY */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:500px){.memory-grid{grid-template-columns:repeat(2,1fr)}}
+.mem-card{aspect-ratio:1;border-radius:var(--radius);cursor:pointer;perspective:600px}
+.mem-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .4s}
+.mem-card.flipped .mem-card-inner{transform:rotateY(180deg)}
+.mem-card-front,.mem-card-back{position:absolute;inset:0;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem-card-front{background:var(--panel);border:1.5px solid var(--panel-line);font-size:1.8rem;color:var(--accent)}
+.mem-card-back{background:var(--bg-night2);border:1.5px solid var(--panel-line);transform:rotateY(180deg);padding:8px;text-align:center;font-size:.76rem;color:var(--cream-text);font-weight:600;line-height:1.3}
+.mem-card.matched .mem-card-front,.mem-card.matched .mem-card-back{border-color:var(--leaf);background:rgba(122,184,115,.15)}
+.mem-card.matched .mem-card-back{color:var(--leaf)}
+
+/* FEEDBACK */
+.feedback-banner{display:none;align-items:flex-start;gap:12px;border-radius:var(--radius);padding:14px 18px;margin-top:16px;font-weight:600;font-size:.92rem;animation:slideUp .3s ease}
+.feedback-banner.show{display:flex}
+.feedback-banner.success{background:rgba(122,184,115,.18);border:1.5px solid rgba(122,184,115,.5);color:var(--leaf)}
+.feedback-banner.error{background:rgba(209,86,106,.18);border:1.5px solid rgba(209,86,106,.4);color:var(--berry)}
+.feedback-icon{font-size:1.4rem;flex-shrink:0}
+.feedback-explanation{font-size:.8rem;color:var(--cream-dim);margin-top:3px;font-weight:400;line-height:1.5}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:28px;max-width:540px;width:100%;box-shadow:var(--shadow);position:relative;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:16px;background:var(--bg-night2);border:1px solid var(--panel-line);border-radius:50%;width:30px;height:30px;cursor:pointer;color:var(--cream-dim);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.modal-close:hover{color:var(--cream-text);border-color:var(--accent)}
+.modal h3{font-family:'Baloo 2',cursive;font-weight:700;color:var(--cream-text);font-size:1.2rem;margin-bottom:14px}
+.hint-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.hint-list li{background:var(--bg-night2);border-radius:var(--radius);padding:12px 14px;font-size:.88rem;line-height:1.5;color:var(--cream-text);border-left:3px solid var(--accent)}
+
+/* LEVEL COMPLETE */
+.level-complete{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:32px 20px}
+.level-complete.show{display:flex}
+.lc-stars{font-size:2.4rem;letter-spacing:4px;margin:4px 0}
+.lc-title{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.6rem;color:var(--cream-text)}
+.lc-sub{font-size:.9rem;color:var(--cream-dim)}
+
+/* BADGES */
+.badge-grid{display:flex;gap:14px;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);border:1.5px solid var(--panel-line);border-radius:var(--radius-lg);padding:16px 12px;min-width:110px;flex:1;transition:all .2s;opacity:.45;filter:grayscale(1)}
+.badge.earned{opacity:1;filter:none;border-color:var(--accent);background:rgba(224,122,84,.12);animation:badgePop .4s ease}
+@keyframes badgePop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.badge-icon{font-size:2rem}
+.badge-name{font-family:'Baloo 2',cursive;font-weight:700;font-size:.8rem;text-align:center;color:var(--cream-text)}
+.badge-desc{font-size:.67rem;color:var(--cream-dim);text-align:center;line-height:1.3}
+
+/* VOCAB */
+.vocab-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vocab-prog-bar-wrap{flex:1;background:var(--panel-line);border-radius:100px;height:10px;min-width:120px;overflow:hidden}
+.vocab-prog-bar{height:100%;background:var(--accent);border-radius:100px;transition:width .4s ease}
+.vocab-prog-label{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent);font-weight:700;white-space:nowrap}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.vocab-card{perspective:800px;cursor:pointer;height:265px}
+.vocab-card-inner{width:100%;height:265px;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.vocab-card.flipped .vocab-card-inner{transform:rotateY(180deg)}
+.vocab-front,.vocab-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.vocab-front{background:var(--panel);border:1.5px solid var(--panel-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;overflow:hidden}
+.vocab-front .v-emoji{font-size:2.6rem}
+.vocab-front .v-word{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.15rem;color:var(--cream-text)}
+.vocab-front .v-tap{font-size:.72rem;color:var(--cream-dim)}
+.vocab-back{background:var(--paper);border:1.5px solid var(--panel-line);transform:rotateY(180deg);display:flex;flex-direction:column;padding:14px;gap:5px;justify-content:space-between;overflow-y:auto}
+.vocab-back::-webkit-scrollbar{width:4px}
+.vocab-back::-webkit-scrollbar-thumb{background:rgba(23,40,31,.3);border-radius:2px}
+.v-reasoning{font-size:.74rem;background:rgba(224,122,84,.15);border:1px solid rgba(224,122,84,.35);border-radius:6px;padding:4px 8px;color:var(--ink);line-height:1.35;margin-bottom:2px}
+.vocab-back .v-def{font-size:.8rem;color:var(--ink);line-height:1.4;font-weight:500}
+.vocab-back .v-ex{font-size:.74rem;color:var(--ink);font-style:italic;opacity:.85;border-top:1px solid rgba(23,40,31,.2);padding-top:4px;margin-top:2px}
+.vocab-back .v-btns{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-shrink:0}
+.vocab-back .v-btns button{flex:1;padding:7px 4px;border-radius:100px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:.72rem;transition:all .18s;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.v-got{background:var(--leaf);color:#fff}
+.v-got:hover{background:#5fa85a}
+.v-still{background:rgba(23,40,31,.12);color:var(--ink);border:1px solid rgba(23,40,31,.22)!important}
+.v-still:hover{background:rgba(23,40,31,.22)}
+.vocab-card.mastered .vocab-front{border-color:var(--leaf);background:rgba(122,184,115,.12)}
+.vocab-card.mastered .v-word{color:var(--leaf)}
+
+/* GLOSSARY MODAL */
+.gloss-search{width:100%;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:100px;padding:10px 18px;color:var(--cream-text);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;margin-bottom:14px}
+.gloss-search:focus{border-color:var(--accent)}
+.gloss-list{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow-y:auto}
+.gloss-list::-webkit-scrollbar{width:6px}
+.gloss-list::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:3px}
+.gloss-row{background:var(--bg-night2);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.gloss-emoji{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.gloss-word{font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--cream-text)}
+.gloss-def{font-size:.82rem;color:var(--cream-dim);margin-top:2px;line-height:1.4}
+.gloss-ex{font-size:.76rem;color:var(--accent);font-style:italic;margin-top:3px}
+.gloss-row.mastered .gloss-word::after{content:" ✅";font-size:.75rem}
+
+/* SPELL BEE */
+.spell-audio-box{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:24px 20px;text-align:center;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.speaker-btn{background:var(--accent);color:#fff;border:none;border-radius:100px;padding:12px 28px;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.15rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all .2s;box-shadow:0 4px 16px var(--accent-glow)}
+.speaker-btn:hover{transform:scale(1.04);background:#ea8a66}
+.speaker-btn:active{transform:scale(0.98)}
+.speaker-icon-lg{font-size:1.5rem}
+.spell-clue-box{background:rgba(224,122,84,.12);border:1.5px solid rgba(224,122,84,.3);border-radius:var(--radius);padding:14px 18px;font-size:.92rem;color:var(--cream-text);line-height:1.5;margin-bottom:16px}
+.spell-input-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px}
+.spell-input{background:var(--bg-night2);border:2px solid var(--panel-line);border-radius:100px;padding:10px 24px;color:var(--cream-text);font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;width:100%;max-width:340px;text-align:center;outline:none;transition:border-color .2s}
+.spell-input:focus{border-color:var(--accent)}
+.spell-input.correct{border-color:var(--leaf);color:var(--leaf)}
+.spell-input.wrong{border-color:var(--berry);color:var(--berry)}
+
+/* KID KEYBOARD */
+.kid-keyboard-wrap{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:12px 10px;margin:10px auto 4px;max-width:490px;text-align:center}
+.kid-keyboard-title{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.kid-keyboard{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;user-select:none}
+.key-btn{background:var(--panel);border:1.5px solid var(--panel-line);border-radius:8px;width:36px;height:40px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:700;font-size:1.15rem;color:var(--cream-text);cursor:pointer;transition:all .15s;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.key-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.1);z-index:2}
+.key-btn:active{transform:scale(0.96)}
+.key-btn.key-wide{width:72px;font-size:.82rem}
+.key-btn.key-action{background:rgba(232,163,61,.22);border-color:rgba(232,163,61,.5);color:var(--amber)}
+.key-btn.key-action:hover{background:var(--amber);color:var(--bg-night2)}
+
+/* CUSTOM BUILDER MODAL */
+.custom-modal{max-width:720px;max-height:85vh;overflow-y:auto}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--cream-dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.form-control{width:100%;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:8px 12px;color:var(--cream-text);font-family:'Inter',sans-serif;font-size:.9rem;outline:none}
+.form-control:focus{border-color:var(--accent)}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.form-row .form-group{flex:1;min-width:140px}
+.q-build-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:14px;margin-bottom:14px;position:relative}
+.q-build-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--panel-line)}
+.q-build-num{font-family:'Baloo 2',cursive;font-weight:700;font-size:1rem;color:var(--accent)}
+.tab-action-btn{background:none;border:none;color:var(--cream-dim);cursor:pointer;font-size:.8rem;padding:2px 4px;border-radius:4px}
+.tab-action-btn:hover{color:var(--berry)}
+
+/* PART 5 STUDY & QA STYLES */
+.study-nav-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.study-nav-btn{flex:1;min-width:140px;background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:10px 14px;color:var(--cream-dim);font-family:'Baloo 2',cursive;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;text-align:center}
+.study-nav-btn:hover{border-color:var(--accent);color:var(--cream-text)}
+.study-nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.study-block{display:none;animation:fadeIn .25s ease}
+.study-block.active{display:block}
+.study-topic-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.study-topic-card h4{font-family:'Baloo 2',cursive;font-size:1.15rem;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.study-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.study-bullets li{position:relative;padding-left:22px;font-size:.9rem;line-height:1.5;color:var(--cream-text)}
+.study-bullets li::before{content:'✦';position:absolute;left:0;top:0;color:var(--amber);font-size:.8rem}
+.qa-card{background:var(--bg-night2);border:1.5px solid var(--panel-line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.qa-card:hover{border-color:var(--accent)}
+.qa-header{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(27,55,48,.4)}
+.qa-q-text{font-weight:700;font-size:.92rem;color:var(--cream-text);line-height:1.4}
+.qa-badge{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(224,122,84,.15);border:1px solid rgba(224,122,84,.3);color:var(--accent);white-space:nowrap}
+.qa-toggle-icon{font-size:.9rem;color:var(--amber);transition:transform .25s;flex-shrink:0}
+.qa-card.open .qa-toggle-icon{transform:rotate(180deg)}
+.qa-body{display:none;padding:16px 18px;border-top:1px solid var(--panel-line);background:var(--panel);font-size:.88rem;line-height:1.6;color:var(--cream-text)}
+.qa-card.open .qa-body{display:block;animation:fadeIn .25s ease}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px 16px;border-top:1px solid var(--panel-line);color:var(--cream-dim);font-size:.82rem;margin-top:40px}
+.footer a{color:var(--berry);text-decoration:none;font-weight:600}
+.footer a:hover{text-decoration:underline}
+.divider{border:none;border-top:1.5px solid var(--panel-line);margin:8px 0}
+@media(max-width:600px){.game-card{padding:20px 16px}.badge-grid{justify-content:center}}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:var(--bg-night)}
+::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:4px}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">⚡ Primary Science · Grade 4 Cambridge</div>
+    <div style="margin-bottom:14px">
+      <!-- Flat Inline SVG Explorer Compass with Coral Orange & Leaf Green Accents -->
+      <svg width="68" height="68" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" fill="#1b3730" stroke="#2c4e44" stroke-width="2"/>
+        <circle cx="32" cy="32" r="22" fill="none" stroke="#2c4e44" stroke-width="1" stroke-dasharray="3 4"/>
+        <polygon points="32,10 35,30 32,28 29,30" fill="#e07a54"/>
+        <polygon points="32,54 29,34 32,36 35,34" fill="#7ab873"/>
+        <polygon points="10,32 30,29 28,32 30,35" fill="#eef1e6"/>
+        <polygon points="54,32 34,35 36,32 34,29" fill="#eef1e6"/>
+        <circle cx="32" cy="32" r="4" fill="#e8a33d"/>
+        <text x="32" y="8" text-anchor="middle" fill="#e07a54" font-size="6" font-weight="bold" font-family="Inter,sans-serif">N</text>
+        <text x="32" y="61" text-anchor="middle" fill="#7ab873" font-size="6" font-weight="bold" font-family="Inter,sans-serif">S</text>
+        <text x="8" y="34" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">W</text>
+        <text x="57" y="34" text-anchor="middle" fill="#eef1e6" font-size="6" font-weight="bold" font-family="Inter,sans-serif">E</text>
+      </svg>
+    </div>
+    <h1>Energy Safari <span>Expedition</span></h1>
+    <p class="hero-sub">Explore forms of energy, transfers, chains, and ecosystems! ⚡🔥🌱</p>
+    <div class="name-row">
+      <label for="explorerNameInput">🧭 Explorer's Name:</label>
+      <input type="text" id="explorerNameInput" placeholder="Enter your name…" maxlength="24" autocomplete="off"/>
+      <button class="btn btn-primary btn-sm" id="startBtn">Start Safari!</button>
+    </div>
+    <div style="font-size:.78rem;color:var(--cream-dim)" id="welcomeMsg"></div>
+  </div>
+</header>
+
+<!-- STATS STRIP -->
+<div class="stats" id="statsStrip">
+  <div class="stat-cell"><span class="stat-val" id="statScore">0</span><span class="stat-lbl">⚡ Energy Score</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statStreak">0🔥</span><span class="stat-lbl">Streak</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statSolved">0</span><span class="stat-lbl">Completed</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statBadges">0/5</span><span class="stat-lbl">Badges</span></div>
+  <div class="stat-cell"><span class="stat-val" id="statDayStreak">1</span><span class="stat-lbl">Day Streak 📅</span></div>
+</div>
+
+<main class="container">
+
+  <!-- PART 1: GAME EXPEDITION -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Part 1 · The Energy Safari Quest</div>
+        <div class="section-sub">Three trails · Three sets each · Base Camp definitions to Summit inferences!</div>
+      </div>
+    </div>
+
+    <!-- LEVEL TABS -->
+    <div class="level-tabs" id="levelTabs">
+      <div class="level-tab active" data-level="0" id="tab0">
+        ⚡ Trail 1<div class="tab-sub">Energy Around Us</div><div class="stars" id="tabStars0">☆☆☆</div>
+      </div>
+      <div class="level-tab" data-level="1" id="tab1">
+        🔄 Trail 2<div class="tab-sub">Transfers &amp; Chains</div><div class="stars" id="tabStars1">☆☆☆</div>
+      </div>
+      <div class="level-tab" data-level="2" id="tab2">
+        🌿 Trail 3<div class="tab-sub">Energy &amp; Living Things</div><div class="stars" id="tabStars2">☆☆☆</div>
+      </div>
+    </div>
+
+    <!-- SET TABS -->
+    <div class="set-tabs" id="setTabs">
+      <div class="set-tab active" data-set="0" id="stab0">
+        🏕️ Set 1<div class="stab-sub">Base Camp</div><div class="stab-stars" id="stabStars0">☆☆☆</div>
+      </div>
+      <div class="set-tab" data-set="1" id="stab1">
+        🧗 Set 2<div class="stab-sub">Ridge</div><div class="stab-stars" id="stabStars1">☆☆☆</div>
+      </div>
+      <div class="set-tab" data-set="2" id="stab2">
+        🏔️ Set 3<div class="stab-sub">Summit</div><div class="stab-stars" id="stabStars2">☆☆☆</div>
+      </div>
+    </div>
+
+    <!-- CUSTOM SET BUILDER BAR -->
+    <div style="display:flex;justify-content:flex-end;margin-top:10px;margin-bottom:14px">
+      <button class="btn btn-secondary btn-sm" id="openCustomBuilderBtn" type="button">➕ Create Custom Set</button>
+    </div>
+
+    <!-- GAME CARD -->
+    <div class="game-card" id="gameCard">
+      <div id="questionArea">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span class="game-type-badge" id="gameTypeBadge">🎯 Multiple Choice Quest</span>
+          <span class="q-counter" id="qCounter">Question 1 of 5</span>
+        </div>
+
+        <div class="prompt-box" id="questionPrompt">Loading challenge...</div>
+        <div id="answerArea"></div>
+
+        <div class="feedback-banner" id="feedbackBanner">
+          <span class="feedback-icon" id="feedbackIcon">✅</span>
+          <div>
+            <div id="feedbackMsg"></div>
+            <div class="feedback-explanation" id="feedbackExp"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-hint" id="hintBtn" type="button">💡 Hint</button>
+          <button class="btn btn-primary" id="nextBtn" style="display:none" type="button">Next Challenge →</button>
+        </div>
+      </div>
+
+      <!-- LEVEL COMPLETE SCREEN -->
+      <div class="level-complete" id="levelCompleteScreen">
+        <div style="font-size:3rem" id="lcEmoji">🎉</div>
+        <div class="lc-title" id="lcTitle">Set Complete!</div>
+        <div class="lc-stars" id="lcStars">⭐⭐⭐</div>
+        <div class="lc-sub" id="lcSub">Incredible scientific exploration!</div>
+        <div class="btn-row" style="justify-content:center;margin-top:14px">
+          <button class="btn btn-secondary" id="replayBtn" type="button">↺ Replay Set</button>
+          <button class="btn btn-primary" id="nextLevelBtn" type="button">Next Set →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2: BADGES -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Part 2 · Explorer's Badge Collection 🏅</div>
+        <div class="section-sub">Earn badges as you master energy concepts and complete missions!</div>
+      </div>
+    </div>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <!-- PART 3: VOCABULARY GLOSSARY -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Part 3 · Explorer's Glossary 📖</div>
+        <div class="section-sub">Flip the cards to learn key energy words and test your knowledge!</div>
+      </div>
+    </div>
+
+    <div class="vocab-progress-row">
+      <div class="vocab-prog-bar-wrap">
+        <div class="vocab-prog-bar" id="vocabProgBar" style="width:0%"></div>
+      </div>
+      <span class="vocab-prog-label" id="vocabProgLabel">0 / 12 mastered</span>
+      <button class="btn btn-secondary btn-sm" id="openGlossaryModalBtn" type="button">📖 View Full Glossary</button>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- PART 4: SPELL BEE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Part 4 · Explorer's Spell Bee 🐝</div>
+        <div class="section-sub">Listen to the word, read the clue, and spell it correctly!</div>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="spell-audio-box">
+        <button class="speaker-btn" id="spellSpeakBtn" type="button">
+          <span class="speaker-icon-lg">🔊</span> Click to Hear Word
+        </button>
+        <div style="font-size:.82rem;color:var(--cream-dim)">Web Speech Synthesis · Turn up your device volume!</div>
+      </div>
+
+      <div class="spell-clue-box">
+        <strong>💡 Clue:</strong> <span id="spellClueText">Loading clue...</span>
+      </div>
+
+      <div class="spell-input-wrap">
+        <input type="text" id="spellInput" class="blank-input spell-input" placeholder="Tap keys below or type…" autocomplete="off" spellcheck="false"/>
+        <div class="kid-keyboard-wrap">
+          <div class="kid-keyboard-title">⌨️ Explorer's Touch Keyboard (A–Z)</div>
+          <div class="kid-keyboard" id="kidKeyboard"></div>
+        </div>
+      </div>
+
+      <div class="feedback-banner" id="spellFeedbackBanner">
+        <span class="feedback-icon" id="spellFeedbackIcon"></span>
+        <div>
+          <div id="spellFeedbackMsg"></div>
+          <div class="feedback-explanation" id="spellFeedbackExp"></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;margin-top:20px">
+        <button class="btn btn-secondary" id="repeatBtn" type="button">🔊 Repeat Word</button>
+        <button class="btn btn-primary" id="checkSpellBtn" type="button">Check Spelling ✔</button>
+        <button class="btn btn-primary" id="nextSpellBtn" type="button" style="display:none">Next Word →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 5: REVISION NOTES & PRACTICE Q&A -->
+  <div class="section" id="part5StudySection">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Part 5 · Explorer's Study Guide &amp; Practice Q&amp;A 📚</div>
+        <div class="section-sub">5–10 Key Points per topic + Practice Exam Q&amp;A for writing tests</div>
+      </div>
+    </div>
+
+    <div class="study-nav-tabs">
+      <button class="study-nav-btn active" id="btnStudyNotes" onclick="switchStudyTab('notes')">📌 Key Points (6 Topics)</button>
+      <button class="study-nav-btn" id="btnStudyQa" onclick="switchStudyTab('qa')">❓ Practice Q&amp;A Collection</button>
+    </div>
+
+    <!-- TAB 1: KEY POINTS -->
+    <div class="study-block active" id="blockStudyNotes">
+      <div class="study-topic-card">
+        <h4>⚡ 1. Introduction to Energy &amp; Everyday Forms</h4>
+        <ul class="study-bullets">
+          <li><strong>What is Energy?:</strong> Energy is the <strong>ability to do work</strong>, make things happen, or cause things to change.</li>
+          <li><strong>Stored Energy:</strong> Things that do not move can still possess energy (e.g., <strong>chemical energy stored in food</strong>, batteries, or stretched springs).</li>
+          <li><strong>Energy in Our Bodies:</strong> Humans store energy from food. When released, it powers our heartbeat, breathing, and muscle movements.</li>
+          <li><strong>Movement Energy (Kinetic):</strong> Energy of anything moving — running water, blowing wind, a kicking foot, or a rolling ball.</li>
+          <li><strong>Light Energy:</strong> Energy traveling in straight rays that enables vision. The <strong>Sun</strong> is Earth's primary natural light source.</li>
+          <li><strong>Heat Energy (Thermal):</strong> Energy making things warm or hot (e.g., campfires, cooking stoves, radiators).</li>
+          <li><strong>Sound Energy:</strong> Produced by <strong>vibrating objects</strong> traveling through air, water, or solids to our ears.</li>
+          <li><strong>Electrical Energy:</strong> Energy flowing through wires to power appliances (lights, fans, kettles, computers).</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🔄 2. Everyday Energy Changes &amp; Force</h4>
+        <ul class="study-bullets">
+          <li><strong>Energy Causes Change:</strong> Whenever an object heats up, moves, dries, melts, boils, or makes a sound, energy is actively at work.</li>
+          <li><strong>Pushing a Stroller:</strong> Muscle energy transfers into <strong>movement energy</strong>, making the stroller roll forward.</li>
+          <li><strong>Clothes Drying:</strong> Heat and light energy from the Sun warm wet laundry, causing water to <strong>evaporate</strong>.</li>
+          <li><strong>Cooking an Egg:</strong> Heat energy from the stove pan transforms raw liquid egg into solid cooked food.</li>
+          <li><strong>Baby Rattle:</strong> Arm movement transfers energy to the rattle; beads vibrate against plastic to create <strong>sound energy</strong>.</li>
+          <li><strong>Sofia &amp; Zara's Ball Throw:</strong> Sofia's push gives the ball movement energy. If she throws with too little force, <strong>gravity pulls it down</strong> and air slows it before reaching Zara. Throwing with <strong>more force transfers more energy</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🔗 3. Energy Transfers &amp; Energy Chains</h4>
+        <ul class="study-bullets">
+          <li><strong>Definition of Energy Transfer:</strong> When energy moves from <strong>one object to another</strong> or from <strong>one place to another</strong>.</li>
+          <li><strong>Energy Chains:</strong> Visual diagrams showing energy flow with arrows: <code>Energy Source ➔ Receiver</code>.</li>
+          <li><strong>Everyday Energy Chains:</strong>
+            <br>• Sun drying washing: <code>Sun ➔ Washing</code>
+            <br>• Donkey grazing: <code>Grass ➔ Donkey</code> (food energy transfer)
+            <br>• Wind moving balloons: <code>Wind / Air ➔ Balloons</code>
+            <br>• Campfire cooking: <code>Fire ➔ Chicken / Meat</code>
+            <br>• Watching TV: <code>Television ➔ Eyes &amp; Ears</code> (light &amp; sound transfer)
+          </li>
+          <li><strong>Ice Melting in Hand:</strong> Heat energy naturally moves from <strong>warmer objects (warm hand)</strong> to <strong>colder objects (ice)</strong>, melting the solid ice.</li>
+          <li><strong>Spinning Top Toy:</strong> Finger twist <strong>transfers movement energy</strong> to the top, keeping it spinning until friction slows it down.</li>
+          <li><strong>Solar Water Heater:</strong> <code>Sun (light/heat) ➔ Solar Panels ➔ Water Tank ➔ Hot Shower</code>.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🔬 4. Heat Transfer Investigation (Class 4 Spoon Experiment)</h4>
+        <ul class="study-bullets">
+          <li><strong>The Experiment:</strong> Metal spoon placed in hot water; bead attached to handle with petroleum jelly.</li>
+          <li><strong>Why the Bead Falls:</strong> Heat energy from hot water conducts up the metal spoon to the jelly, melting it until gravity drops the bead.</li>
+          <li><strong>Experimental Results:</strong> At 40°C = 12 mins; 60°C = 8 mins; 80°C = 5 mins; 100°C = 2 mins.</li>
+          <li><strong>The Pattern:</strong> <strong>As water temperature increases, time taken for the bead to fall decreases.</strong></li>
+          <li><strong>Scientific Reason:</strong> Higher temperature means greater thermal energy and faster heat transfer through the spoon.</li>
+          <li><strong>Predicting at 30°C:</strong> Adding ~2 minutes per 10°C drop predicts approximately <strong>14 minutes</strong> at 30°C.</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>💡 5. Energy Transformations &amp; Daily Life</h4>
+        <ul class="study-bullets">
+          <li><strong>Energy Transformation:</strong> Energy cannot disappear; it <strong>changes from one form to another</strong>.</li>
+          <li><strong>Light Bulb:</strong> <code>Electrical Energy ➔ Light Energy + Heat Energy</code>.</li>
+          <li><strong>Electric Kettle:</strong> <code>Electrical Energy ➔ Heat Energy (boils water) + Sound Energy (bubbling/whistling)</code>.</li>
+          <li><strong>Rubbing Cold Hands:</strong> <code>Movement Energy ➔ Heat Energy (via friction) + Sound Energy</code>.</li>
+          <li><strong>Knocking on a Door:</strong> <code>Movement Energy ➔ Sound Energy</code>.</li>
+          <li><strong>Sunflower:</strong> <code>Light Energy ➔ Stored Chemical Food Energy (photosynthesis)</code>.</li>
+          <li><strong>Vikal's Classroom Routine:</strong> Rubbing hands (movement ➔ heat), whiteboard lights (electrical ➔ light), computer (electrical ➔ light + sound + heat), eating banana (food energy), kicking ball (food energy ➔ leg movement ➔ ball movement), bell ringing (electrical ➔ sound vibrations through air).</li>
+        </ul>
+      </div>
+
+      <div class="study-topic-card">
+        <h4>🌿 6. Energy in Living Things: Food Chains &amp; Feeding Roles</h4>
+        <ul class="study-bullets">
+          <li><strong>The Sun's Power:</strong> The <strong>Sun</strong> is the ultimate source of energy for all living things.</li>
+          <li><strong>Producers:</strong> Green plants that make their own food using sunlight (photosynthesis). <strong>Every food chain begins with a producer.</strong></li>
+          <li><strong>Consumers:</strong> Organisms that cannot make food and must eat other living things for energy.</li>
+          <li><strong>Herbivores:</strong> Consumers that eat <strong>only plants</strong> (e.g. rabbits, deer, snails, caterpillars, locusts).</li>
+          <li><strong>Carnivores:</strong> Consumers that eat <strong>only other animals</strong> (e.g. eagles, tigers, lions, snakes).</li>
+          <li><strong>Omnivores:</strong> Consumers eating <strong>both plants and animals</strong> (e.g. rats, bears, humans).</li>
+          <li><strong>What Food Chain Arrows Mean:</strong> The arrow (➔) shows the <strong>direction of energy transfer</strong> from the eaten organism to the consumer.</li>
+          <li><strong>Predator &amp; Prey:</strong> Predator hunts (eagle/tiger); prey is hunted (rabbit/deer/rat).</li>
+          <li><strong>Standard Food Chains:</strong>
+            <br>• <code>Cabbage ➔ Snail ➔ Duck</code>
+            <br>• <code>Leaf ➔ Caterpillar ➔ Bird</code>
+            <br>• <code>Corn ➔ Locust ➔ Lizard ➔ Cat</code>
+            <br>• <code>Melon ➔ Mouse ➔ Snake ➔ Eagle</code>
+            <br>• <code>Grass ➔ Deer ➔ Bear ➔ Tiger</code>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 2: QA COLLECTION -->
+    <div class="study-block" id="blockStudyQa">
+      <div style="font-size:.85rem;color:var(--cream-dim);margin-bottom:14px">Tap any question to toggle the model answer! 📖</div>
+
+      <!-- SHORT ANSWER 1-2M -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q1. What is energy?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">1 Mark</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Energy is the ability to do work, make things move, or cause things to change.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q2. Do objects that do not move have energy? Give an example.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">2 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Yes, stationary objects can have <strong>stored energy</strong>. For example, the food we eat, fuel in a car, or a stretched rubber band contains stored chemical or elastic energy waiting to be released.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q3. Name four everyday forms of energy.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">2 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Four everyday forms of energy are:
+          <br>1. <strong>Movement energy</strong> (kinetic energy)
+          <br>2. <strong>Heat energy</strong> (thermal energy)
+          <br>3. <strong>Light energy</strong>
+          <br>4. <strong>Sound energy</strong> (or Electrical energy)
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q4. What is an energy chain, and what do the arrows show?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">2 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> An energy chain is a diagram showing how energy moves from one object to another. The arrows represent the <strong>direction of energy transfer</strong>.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q5. Why does a block of ice melt if you hold it in your hand?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Ex</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Heat energy always moves from a warmer object to a colder object. Because your hand is warm and the ice is cold, <strong>heat energy is transferred from your hand to the ice</strong>, warming it past 0°C and causing it to melt into liquid water.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q6. Explain how energy makes a spinning top toy work using the words 'energy' and 'transfer'.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Ex</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> When you twist the stem, <strong>movement energy</strong> from your fingers is <strong>transferred</strong> to the spinning top, which makes the top spin around its tip.
+        </div>
+      </div>
+
+      <!-- CONCEPTUAL REASONING 2-3M -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q7. Sofia threw a ball to Zara, but the ball landed on the ground before reaching Zara. Why was it able to move, why did it fall short, and what should Sofia do next?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">3 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>• <strong>Why it moved:</strong> Sofia applied a force on the ball, giving it <strong>movement energy</strong>.
+          <br>• <strong>Why it fell short:</strong> Sofia gave it too little energy, and <strong>gravity</strong> pulled the ball down to the ground while air resistance slowed it.
+          <br>• <strong>What Sofia should do:</strong> Sofia must throw the ball with <strong>greater force</strong> to transfer more movement energy so the ball travels the full distance to Zara.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q8. Describe the energy changes that occur when an electric light bulb and an electric kettle are used.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">2-3 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>• <strong>Light bulb:</strong> <code>Electrical Energy ➔ Light Energy + Heat Energy</code>.
+          <br>• <strong>Electric kettle:</strong> <code>Electrical Energy ➔ Heat Energy (to boil water) + Sound Energy (bubbling/whistling)</code>.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q9. Why must green plants always be at the start of every food chain?</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">2 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong> Green plants are <strong>producers</strong>. They are the only living things capable of capturing <strong>light energy from the Sun</strong> to make their own food through photosynthesis. Animals cannot make food from sunlight, so all food chains rely on plants to start the flow of energy.
+        </div>
+      </div>
+
+      <!-- INVESTIGATION & ESSAY 3-5M -->
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q10. Class 4 investigated energy transfer using a metal spoon in hot water with a bead stuck with petroleum jelly. Describe the results, the observed pattern, and predict the time taken at 30°C.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">4-5 Marks</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>• <strong>Why the bead fell:</strong> Heat energy from the hot water conducted up the metal spoon to the jelly, melting it until gravity pulled the bead down.
+          <br>• <strong>Quickest &amp; Longest:</strong> The bead took the longest at <strong>40°C (12 minutes)</strong> and fell quickest at <strong>100°C (2 minutes)</strong>.
+          <br>• <strong>Pattern:</strong> <strong>As the water temperature increases, the time taken for the bead to fall off decreases.</strong>
+          <br>• <strong>Reason:</strong> Higher temperature water transfers more thermal energy faster up the metal spoon.
+          <br>• <strong>Prediction at 30°C:</strong> Following the trend of adding ~2 minutes per 10°C drop, at 30°C it will take approximately <strong>14 minutes</strong>.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q11. Trace the energy changes in Vikal's winter school day: rubbing hands, room lights, teacher's computer, eating a banana, playing football, and the end-of-break bell.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Essay Practice</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>1. <strong>Rubbing hands:</strong> Muscle movement energy ➔ Heat energy (friction warms hands).
+          <br>2. <strong>Room lights:</strong> Electrical energy ➔ Light energy (+ heat energy).
+          <br>3. <strong>Computer:</strong> Electrical energy ➔ Light energy (screen) + Sound energy (speakers) + Heat energy.
+          <br>4. <strong>Banana:</strong> Body receives <strong>stored chemical food energy</strong>.
+          <br>5. <strong>Football:</strong> Stored chemical food energy ➔ Leg muscle movement energy ➔ Ball movement energy.
+          <br>6. <strong>Bell:</strong> Electrical energy ➔ Sound vibrations traveling through the air to students' ears.
+        </div>
+      </div>
+
+      <div class="qa-card" onclick="toggleQa(this)">
+        <div class="qa-header">
+          <div class="qa-q-text">Q12. Put these scrambled food chains in order: (a) snail ➔ cabbage ➔ duck; (b) bird ➔ caterpillar ➔ leaf; (c) lizard ➔ corn ➔ cat ➔ locust; (d) melon ➔ eagle ➔ snake ➔ mouse.</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="qa-badge">Textbook Ex</span>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+        </div>
+        <div class="qa-body">
+          <strong>Answer:</strong>
+          <br>(a) <code>Cabbage (Producer) ➔ Snail (Herbivore) ➔ Duck (Omnivore/Carnivore)</code>
+          <br>(b) <code>Leaf (Producer) ➔ Caterpillar (Herbivore) ➔ Bird (Carnivore)</code>
+          <br>(c) <code>Corn (Producer) ➔ Locust (Herbivore) ➔ Lizard (Carnivore) ➔ Cat (Carnivore)</code>
+          <br>(d) <code>Melon (Producer) ➔ Mouse (Herbivore/Omnivore) ➔ Snake (Carnivore) ➔ Eagle (Apex Predator)</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>⚡ Energy Safari Expedition · Cambridge Grade 4 Primary Science</p>
+  <p style="margin-top:6px"><a href="#" id="resetLink">⚠️ Reset All Progress</a></p>
+</footer>
+
+<!-- HINT MODAL -->
+<div class="modal-overlay" id="hintModal">
+  <div class="modal">
+    <button class="modal-close" id="hintModalClose">✕</button>
+    <h3>💡 Explorer's Hint</h3>
+    <ul class="hint-list" id="hintList"></ul>
+  </div>
+</div>
+
+<!-- GLOSSARY MODAL -->
+<div class="modal-overlay" id="glossaryModal">
+  <div class="modal" style="max-width:580px">
+    <button class="modal-close" id="glossaryClose">✕</button>
+    <h3>📖 Full Explorer's Glossary</h3>
+    <input class="gloss-search" id="glossSearch" placeholder="Search a word…" autocomplete="off"/>
+    <div class="gloss-list" id="glossList"></div>
+  </div>
+</div>
+
+<!-- CUSTOM SET BUILDER MODAL -->
+<div class="modal-overlay" id="customSetModal">
+  <div class="modal custom-modal">
+    <button class="modal-close" id="customSetClose">✕</button>
+    <h3 id="customSetModalTitle">➕ Create Custom Question Set</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customTrailSelect">Select Trail</label>
+        <select id="customTrailSelect" class="form-control">
+          <option value="0">⚡ Trail 1 · Energy Around Us</option>
+          <option value="1">🔄 Trail 2 · Transfers &amp; Chains</option>
+          <option value="2">🌿 Trail 3 · Living Things &amp; Food Chains</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="customSetName">Set Title</label>
+        <input type="text" id="customSetName" class="form-control" placeholder="e.g. Solar Safari" maxlength="30"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="customSetDesc">Short Description</label>
+        <input type="text" id="customSetDesc" class="form-control" placeholder="e.g. Sun &amp; Heat Power" maxlength="40"/>
+      </div>
+      <div class="form-group">
+        <label for="customBadgeName">Badge Name</label>
+        <input type="text" id="customBadgeName" class="form-control" placeholder="e.g. Solar Champion" maxlength="25"/>
+      </div>
+      <div class="form-group" style="max-width:90px">
+        <label for="customBadgeEmoji">Badge Emoji</label>
+        <input type="text" id="customBadgeEmoji" class="form-control" placeholder="☀️" maxlength="4" style="text-align:center"/>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:14px 0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h4 style="font-family:'Baloo 2',cursive;color:var(--cream-text)">Questions (1 to 5)</h4>
+      <button class="btn btn-secondary btn-sm" id="addQuestionBtn" type="button">➕ Add Question</button>
+    </div>
+
+    <div id="customQuestionsContainer"></div>
+
+    <div class="btn-row" style="justify-content:space-between;margin-top:20px">
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-secondary btn-sm" id="exportCustomBtn" type="button">📤 Export JSON</button>
+        <button class="btn btn-secondary btn-sm" id="importCustomBtn" type="button">📥 Import JSON</button>
+      </div>
+      <button class="btn btn-primary" id="saveCustomSetBtn" type="button">💾 Save Set &amp; Badge</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ──────────── VOCAB DATA (12 Terms) ──────────── */
+const VOCAB=[
+  {id:'v1',word:'Energy',emoji:'⚡',reasoning:'"En" (inside) + "ergon" (work) in Greek = inner power to do work and make things happen!',definition:'The ability to do work, make things move, or cause things to change.',example:'Food gives our bodies the energy needed to run, jump, and learn.'},
+  {id:'v2',word:'Movement Energy',emoji:'🏃',reasoning:'Anything moving has this energy — also called "Kinetic" from Greek "kinesis" (motion)!',definition:'The form of energy possessed by any moving object, such as wind, rolling balls, or running animals.',example:'When you push a stroller, your arm muscles give it movement energy.'},
+  {id:'v3',word:'Heat Energy',emoji:'🔥',reasoning:'"Thermal" energy from moving atoms — the faster they wiggle, the hotter it gets!',definition:'The form of energy that makes things warm or hot, capable of cooking food or melting ice.',example:'Heat energy transfers from a hot stove into a pan to fry an egg.'},
+  {id:'v4',word:'Light Energy',emoji:'💡',reasoning:'Travels in straight waves at the fastest speed in the universe so our eyes can see!',definition:'A bright form of energy that travels in straight rays and allows living things to see the world.',example:'Light energy from the Sun helps green plants make their own food.'},
+  {id:'v5',word:'Sound Energy',emoji:'🔊',reasoning:'Made of vibrations! When air shakes back and forth, our eardrums detect it as sound!',definition:'Energy produced by vibrating objects that travels as waves through air, water, or solids.',example:'A ringing school bell creates sound energy that tells students break time has ended.'},
+  {id:'v6',word:'Electrical Energy',emoji:'🔌',reasoning:'Named after electrons moving through metal wires like an invisible rushing river!',definition:'Energy generated by moving electric charges through wires to power appliances.',example:'Electrical energy powers our classroom whiteboard projector and computer.'},
+  {id:'v7',word:'Energy Transfer',emoji:'🔄',reasoning:'"Trans" means across + "fer" means carry — carrying energy across from one object to another!',definition:'The movement of energy from one object or place to another object or place.',example:'When you hold an ice cube, heat energy transfers from your hand to the ice.'},
+  {id:'v8',word:'Producer',emoji:'🌱',reasoning:'"Produce" means to make or create — green plants produce their own food!',definition:'A green plant that makes its own food using sunlight through photosynthesis.',example:'Grass is a producer that forms the very first link in a grassland food chain.'},
+  {id:'v9',word:'Consumer',emoji:'🍽️',reasoning:'"Consume" means to eat or use up — animals cannot make food, so they must consume it!',definition:'Any living animal that gets its energy by eating other plants or animals.',example:'A deer is a consumer because it must eat grass and leaves to survive.'},
+  {id:'v10',word:'Herbivore',emoji:'🌿',reasoning:'"Herba" (plant) + "vore" (devourer/eater) = an animal that eats only plants!',definition:'A consumer that eats only plants, fruits, seeds, or leaves.',example:'Rabbits and caterpillars are herbivores that feed on green leaves.'},
+  {id:'v11',word:'Carnivore',emoji:'🥩',reasoning:'"Carn" (meat/flesh) + "vore" (eater) = an animal that eats only meat!',definition:'A consumer that eats only other animals for energy.',example:'The tiger is a powerful carnivore that hunts deer in the forest.'},
+  {id:'v12',word:'Omnivore',emoji:'🥗',reasoning:'"Omni" (all/everything) + "vore" (eater) = eats both plants and animals!',definition:'A living creature that eats both plant foods and animal meat.',example:'Bears and rats are omnivores because they eat berries, seeds, fish, and insects.'}
+];
+
+/* ──────────── SPELL BEE WORDS (10 Terms) ──────────── */
+const SPELL_WORDS=[
+  {word:'energy',clue:'The power to do work, make things move, or cause changes.'},
+  {word:'movement',clue:'The form of energy possessed by anything that is in motion.'},
+  {word:'heat',clue:'The form of energy that makes things warm or hot and melts ice.'},
+  {word:'sound',clue:'Energy produced by vibrating objects that we hear with our ears.'},
+  {word:'transfer',clue:'The movement of energy from one object to another object.'},
+  {word:'producer',clue:'A green plant that makes its own food using sunlight.'},
+  {word:'consumer',clue:'An animal that gets energy by eating other living things.'},
+  {word:'herbivore',clue:'A consumer that eats only plants and leaves.'},
+  {word:'carnivore',clue:'A consumer that hunts and eats only other animals.'},
+  {word:'omnivore',clue:'A creature that eats both plants and meat, like a bear or rat.'}
+];
+
+/* ──────────── QUESTION LEVELS DATA (45 Questions) ──────────── */
+const LEVELS=[
+  {
+    name:'Trail 1 · Energy Around Us',
+    sets:[
+      /* ── SET 1 · BASE CAMP ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is energy?',opts:['The weight of a heavy object','The ability to do work or cause change','A type of rock found underground','Only electricity flowing in wires'],ans:1,exp:'Energy is defined in science as the ability to do work, make things move, or cause things to change.'},
+          {type:'tf',q:'True or False: Things that do not move can still contain stored energy.',ans:true,exp:'TRUE! Objects at rest can store energy, such as chemical energy stored in food, batteries, or stretched rubber bands.'},
+          {type:'tf',q:'True or False: Our human bodies contain energy from the food we eat.',ans:true,exp:'TRUE! Our bodies store chemical energy from food. This energy powers our heartbeat, breathing, running, and thinking.'},
+          {type:'match',q:'Match each energy source or object to the primary form of energy it provides.',pairs:[{term:'Blowing wind',def:'Movement energy'},{term:'Sunlight',def:'Light & heat energy'},{term:'Beaten drum',def:'Sound energy'},{term:'Electric battery',def:'Electrical energy'}],exp:'Wind has movement energy, the Sun provides light and heat, drums vibrate to make sound, and batteries supply electrical energy.'},
+          {type:'fill',q:'Unscramble the letters to name the form of energy from the Sun that lets our eyes see: " ghitl " ➔ ___',ans:'light',accepts:['light'],exp:'L-I-G-H-T! Light energy travels in straight rays from the Sun and light bulbs, allowing us to see our surroundings.'}
+        ]
+      },
+      /* ── SET 2 · RIDGE ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'mcq',q:'Look at a burning campfire. Which forms of energy does the fire give off?',opts:['Only sound energy','Heat energy and light energy','Only electrical energy','Movement energy only'],ans:1,exp:'A campfire releases both heat energy (which warms us and cooks food) and bright light energy (which illuminates the dark).'},
+          {type:'tf',q:'True or False: A stove burner gives off movement energy to freeze water.',ans:false,exp:'FALSE! A stove gives off heat energy to warm or boil things, not movement energy to freeze.'},
+          {type:'fill',q:'Wet clothes hanging on a washing line dry because ___ energy from the Sun makes water evaporate.',ans:'heat',accepts:['heat','thermal'],exp:'Heat energy from sunlight warms the water droplets in the clothes, turning liquid water into invisible water vapour.'},
+          {type:'fill',q:'Unscramble the mixed-up word to name the energy of a child sliding down a playground slide: " veomtnem " ➔ ___ energy',ans:'movement',accepts:['movement','kinetic'],exp:'M-O-V-E-M-E-N-T! Any object that is traveling or sliding possesses movement energy.'},
+          {type:'match',q:'Match each everyday action to how energy causes a change.',pairs:[{term:'Pushing a pram',def:'Makes the stroller roll forward'},{term:'Frying an egg in a pan',def:'Heat energy cooks liquid into solid food'},{term:'Baby shaking a rattle',def:'Movement creates rattling sound vibrations'},{term:'Spinning pinwheel',def:'Wind energy turns the paper blades'}],exp:'Energy is the cause of all change: pushing creates motion, heat cooks food, shaking creates sound, and wind turns blades.'}
+        ]
+      },
+      /* ── SET 3 · SUMMIT ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'Sofia threw a ball to Zara. The ball flew through the air. Why was the ball able to move through the air?',opts:['Because the ball wanted to reach Zara','Because Sofia applied a force giving it movement energy','Because the wind pulled it without force','Because the ball contains fuel like a car'],ans:1,exp:'When Sofia pushed the ball forward with her hand, she exerted a force that transferred movement energy to the ball.'},
+          {type:'mcq',q:'The ball fell to the ground before it could reach Zara. Why did the ball not travel far enough?',opts:['Sofia gave it too little energy and gravity pulled it down','The ball ran out of air','Zara blew the ball away','The ball turned into a liquid'],ans:0,exp:'Sofia applied too little force, so the ball lacked sufficient movement energy. Downward gravity and air resistance caused it to hit the grass.'},
+          {type:'tf',q:'True or False: To make the ball reach Zara, Sofia should throw it with more force to give it more movement energy.',ans:true,exp:'TRUE! Applying a greater pushing force transfers more movement energy, enabling the ball to travel the full distance.'},
+          {type:'fill',q:'Unscramble these two forms of energy: " ehta " is ___ energy, and " nosdu " is ___ energy.',ans:'heat sound',accepts:['heat sound','heat and sound','heat, sound'],exp:'EHTA = HEAT, and NOSDU = SOUND! Both are major everyday forms of energy.'},
+          {type:'memory',q:'Memory Safari! Match each form of energy to its real-world example.',pairs:[{a:'⚡ Electrical',b:'Powers TV & kettle'},{a:'🔥 Heat',b:'Melted petroleum jelly'},{a:'🔊 Sound',b:'Ringing school bell'},{a:'🏃 Movement',b:'Spinning top toy'}],exp:'Fantastic memory! Electrical powers appliances, heat melts and warms, sound vibrates in our ears, and movement keeps toys spinning.'}
+        ]
+      }
+    ]
+  },
+  {
+    name:'Trail 2 · Transfers & Chains',
+    sets:[
+      /* ── SET 1 · BASE CAMP ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What do we call the movement of energy from one object to another object?',opts:['Energy waste','Energy transfer','Energy stoppage','Energy reflection'],ans:1,exp:'An energy transfer happens whenever energy moves from one object to another (like heat moving from a hand to an ice cube).'},
+          {type:'tf',q:'True or False: We can draw an energy chain with arrows to show how energy moves between objects.',ans:true,exp:'TRUE! An energy chain uses arrows (➔) to show the path energy travels from an energy source to a receiver.'},
+          {type:'fill',q:'Complete the energy chain for drying clothes in the sunshine: The ___ ➔ wet washing.',ans:'sun',accepts:['sun','the sun'],exp:'The Sun is the source of heat and light energy that transfers to the wet laundry to evaporate the moisture.'},
+          {type:'match',q:'Match each energy chain to the real-world event it represents.',pairs:[{term:'Grass ➔ Donkey',def:'Animal eating food for energy'},{term:'Wind ➔ Balloon',def:'Moving air pushing balloons into sky'},{term:'Fire ➔ Chicken',def:'Heat cooking food on a campfire'},{term:'TV Set ➔ Viewer',def:'Sound and light transferring to person'}],exp:'Energy chains clearly trace how energy moves: from plants into animals, from wind into balloons, and from fire into food.'},
+          {type:'tf',q:'True or False: Knocking on a door transfers movement energy from your knuckles into sound energy.',ans:true,exp:'TRUE! The physical strike of your knuckles vibrates the wooden door, creating sound waves that travel to people inside.'}
+        ]
+      },
+      /* ── SET 2 · RIDGE ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'mcq',q:'When Vikal rubs his cold hands together, which energy transformation occurs?',opts:['Light energy transforms into sound','Movement energy transforms into heat energy','Electrical energy turns into food','Heat transforms into coldness'],ans:1,exp:'Friction between rubbing palms transforms movement energy into heat energy, warming up cold hands.'},
+          {type:'fill',q:'A spinning top toy spins because movement energy from your fingers is ___ to the toy.',ans:'transferred',accepts:['transferred','transfered','transferred to','given'],exp:'Movement energy is transferred from your hand to the top when you twist its stem.'},
+          {type:'tf',q:'True or False: An electric kettle transforms electrical energy into heat energy (to boil water) and sound energy (bubbling).',ans:true,exp:'TRUE! Appliances often release multiple forms of energy: the kettle produces useful heat plus audible sound.'},
+          {type:'mcq',q:'A solar water heater sits on a rooftop. What is the correct energy chain to heat shower water?',opts:['Shower ➔ Water tank ➔ Sun','Sun ➔ Solar panels ➔ Water heater ➔ Shower','Solar panels ➔ Sun ➔ Shower','Water heater ➔ Sun ➔ Clouds'],ans:1,exp:'The Sun shines on solar panels, which absorb energy to heat water in the storage tank before flowing to the hot shower.'},
+          {type:'match',q:'Match each household device to its energy transformation.',pairs:[{term:'Light bulb',def:'Electrical ➔ Light + Heat'},{term:'Electric fan',def:'Electrical ➔ Movement of blades'},{term:'Power drill',def:'Electrical ➔ Movement + Sound'},{term:'Sunflower',def:'Light ➔ Stored chemical food'}],exp:'Every device transforms energy: bulbs make light, fans move air, drills rotate bits, and plants make food via photosynthesis.'}
+        ]
+      },
+      /* ── SET 3 · SUMMIT ── */
+      {
+        name:'Set 3 · Summit',desc:'Investigation',
+        questions:[
+          {type:'mcq',q:'Class 4 stuck a bead to a metal spoon with petroleum jelly and placed it in hot water. Why did the bead fall off?',opts:['The metal spoon melted completely','Heat energy conducted up the spoon and melted the jelly','The water turned into ice','The bead dissolved in air'],ans:1,exp:'Heat energy from hot water was conducted up the metal spoon handle to the jelly. The jelly melted, dropping the bead.'},
+          {type:'mcq',q:'In Class 4\'s experiment, at 40°C the bead fell in 12 minutes, and at 100°C it fell in 2 minutes. At which temperature did it fall quickest?',opts:['40°C','70°C','100°C','Both took the same time'],ans:2,exp:'At 100°C, boiling water transferred heat most rapidly up the spoon, melting the jelly in just 2 minutes.'},
+          {type:'tf',q:'True or False: As the water temperature increases, the time taken for the bead to fall off decreases.',ans:true,exp:'TRUE! There is an inverse pattern: hotter water transfers heat faster, so the bead falls in fewer minutes.'},
+          {type:'fill',q:'Following the pattern (approx. 2 mins added per 10°C drop), predict the time taken at 30°C: ___ minutes.',ans:'14',accepts:['14','fourteen','14 minutes','14 mins'],exp:'At 40°C it took 12 mins. A 10°C drop to 30°C adds about 2 minutes: 12 + 2 = 14 minutes!'},
+          {type:'mcq',q:'Vikal ate a banana at break and then kicked a football. Where did Vikal get the energy to kick the ball?',opts:['From the sound of the bell','From the stored chemical energy in the banana','Directly from the sunbeam','From his football boots'],ans:1,exp:'Food contains stored chemical energy. Vikal\'s body digested the banana, converting food energy into muscle movement energy.'}
+        ]
+      }
+    ]
+  },
+  {
+    name:'Trail 3 · Living Things & Food Chains',
+    sets:[
+      /* ── SET 1 · BASE CAMP ── */
+      {
+        name:'Set 1 · Base Camp',desc:'Definitions',
+        questions:[
+          {type:'mcq',q:'What is a "producer" in an ecosystem food chain?',opts:['An animal that eats insects','A green plant that makes its own food using sunlight','A predator like a lion or eagle','A decomposer fungus'],ans:1,exp:'Producers are green plants. They use sunlight, water, and carbon dioxide to produce their own food through photosynthesis.'},
+          {type:'mcq',q:'What do the arrows (➔) in a food chain represent?',opts:['Which animal runs the fastest','The direction of energy transfer','The direction the animals walk','Which animal is the largest'],ans:1,exp:'Arrows in a food chain show where energy transfers: from the organism eaten to the organism that eats it.'},
+          {type:'tf',q:'True or False: Herbivores are consumers that eat only plants.',ans:true,exp:'TRUE! Herbivores (like deer, cows, rabbits, and caterpillars) get their energy exclusively from plant material.'},
+          {type:'match',q:'Match each ecosystem role to its scientific definition.',pairs:[{term:'Producer',def:'Green plant making food via sunlight'},{term:'Herbivore',def:'Consumer that eats only plants'},{term:'Carnivore',def:'Consumer eating only other animals'},{term:'Omnivore',def:'Creature eating both plants & meat'}],exp:'Producers make food; herbivores eat plants; carnivores eat meat; omnivores eat both plants and meat.'},
+          {type:'fill',q:'All food chains on land begin with light energy from the ___.',ans:'sun',accepts:['sun','the sun'],exp:'The Sun provides the solar energy that plants absorb to manufacture food, kicking off every food chain.'}
+        ]
+      },
+      /* ── SET 2 · RIDGE ── */
+      {
+        name:'Set 2 · Ridge',desc:'Application',
+        questions:[
+          {type:'mcq',q:'Put this scrambled food chain into the correct scientific order: " snail ➔ cabbage ➔ duck "',opts:['duck ➔ snail ➔ cabbage','cabbage ➔ snail ➔ duck','snail ➔ duck ➔ cabbage','cabbage ➔ duck ➔ snail'],ans:1,exp:'Cabbage (producer) is eaten by snail (herbivore), which is eaten by duck (omnivore/carnivore): cabbage ➔ snail ➔ duck.'},
+          {type:'mcq',q:'Put this scrambled food chain in order: " bird ➔ caterpillar ➔ leaf "',opts:['leaf ➔ caterpillar ➔ bird','caterpillar ➔ bird ➔ leaf','bird ➔ leaf ➔ caterpillar','leaf ➔ bird ➔ caterpillar'],ans:0,exp:'Leaf (producer) ➔ caterpillar (herbivore) ➔ bird (carnivore). Energy moves from plant to insect to bird.'},
+          {type:'mcq',q:'Put this 4-step food chain in order: " lizard ➔ corn ➔ cat ➔ locust "',opts:['cat ➔ lizard ➔ locust ➔ corn','corn ➔ locust ➔ lizard ➔ cat','locust ➔ corn ➔ cat ➔ lizard','corn ➔ cat ➔ lizard ➔ locust'],ans:1,exp:'Corn (plant producer) ➔ locust (herbivore) ➔ lizard (carnivore) ➔ cat (carnivore).'},
+          {type:'mcq',q:'Put this 4-step food chain in order: " melon ➔ eagle ➔ snake ➔ mouse "',opts:['melon ➔ mouse ➔ snake ➔ eagle','eagle ➔ snake ➔ mouse ➔ melon','mouse ➔ melon ➔ snake ➔ eagle','melon ➔ eagle ➔ snake ➔ mouse'],ans:0,exp:'Melon (plant producer) ➔ mouse (consumer) ➔ snake (predator) ➔ eagle (top predator).'},
+          {type:'fill',q:'In the food chain "grass ➔ deer ➔ tiger", the herbivore prey is the ___.',ans:'deer',accepts:['deer','the deer'],exp:'The deer is the plant-eating herbivore that serves as prey for the tiger.'}
+        ]
+      },
+      /* ── SET 3 · SUMMIT ── */
+      {
+        name:'Set 3 · Summit',desc:'Scenario',
+        questions:[
+          {type:'mcq',q:'In the food chain "grass ➔ deer ➔ tiger", why is grass always placed first?',opts:['Because grass is the shortest living thing','Because grass is a producer that makes its own food using sunlight','Because tigers like green colour','Because deer plant the grass seeds'],ans:1,exp:'Grass is a producer. It captures light energy to create food. Animals cannot make food from sunlight, so plants must be first.'},
+          {type:'tf',q:'True or False: A rat is an omnivore because it eats grains/seeds and also insects/meat.',ans:true,exp:'TRUE! Rats feed on both plant foods (grains, nuts, fruits) and animal matter (insects, bird eggs), making them omnivores.'},
+          {type:'mcq',q:'Look at these living things: plant, eagle, rabbit. Which correctly shows the flow of energy?',opts:['eagle ➔ rabbit ➔ plant','plant ➔ eagle ➔ rabbit','plant ➔ rabbit ➔ eagle','rabbit ➔ plant ➔ eagle'],ans:2,exp:'Plant (producer) ➔ rabbit (herbivore prey) ➔ eagle (carnivore predator). Energy flows from plant to herbivore to predator.'},
+          {type:'tf',q:'True or False: Bears are omnivores that eat berries and catch fish, so they can eat both producers and consumers.',ans:true,exp:'TRUE! Bears eat berries and roots (producers) as well as fish and rodents (consumers), making them versatile omnivores.'},
+          {type:'memory',q:'Memory Safari! Match each animal or plant to its feeding role.',pairs:[{a:'🌱 Sunflower',b:'Producer (makes food)'},{a:'🦌 Wild Deer',b:'Herbivore (eats grass)'},{a:'🦅 Golden Eagle',b:'Carnivore (eats meat)'},{a:'🐻 Brown Bear',b:'Omnivore (eats both)'}],exp:'Awesome memory! Sunflowers produce food, deer eat plants, eagles hunt meat, and bears eat both plants and animals.'}
+        ]
+      }
+    ]
+  }
+];
+
+/* ──────────── HINTS DATA ──────────── */
+const HINTS=[
+  [
+    [['Energy means ability to do work or make changes.','Think about what moves or changes.'],['Stored energy can wait quietly in batteries or food.','Motion is not required for stored energy.'],['Where does your power to run come from? Food!','Food stores chemical energy.'],['Match wind to moving, sun to light/heat, drum to sound.'],['Spell L - I - G - H - T.']],
+    [['Campfires give off warmth and illumination.','Two forms: heat and light.'],['Stoves produce heat, not cold.'],['Sunlight provides thermal heat to dry water.'],['Spell M - O - V - E - M - E - N - T.'],['Match pram to moving, egg to cooking heat, rattle to sound.']],
+    [['Pushing a ball is applying a physical force.','Force gives it movement energy.'],['Gravity pulls falling objects down to the ground.'],['More force = more movement energy to fly further.'],['EHTA is heat; NOSDU is sound.'],['Match each energy type to its real-world function.']]
+  ],
+  [
+    [['Transfer means moving from one place/object to another.'],['Arrows show the path energy travels.'],['The bright star in our sky that dries wet clothes: S - U - N.'],['Trace the energy from source to receiver.'],['Knocking vibrates wood to produce sound.']],
+    [['Friction between rubbing hands generates heat.'],['The energy is transferred from your hand.'],['Kettles produce heat to boil and bubbling sound.'],['Sun ➔ Solar panel ➔ Water tank ➔ Shower.'],['Bulbs make light, fans move air, drills rotate with sound.']],
+    [['Heat conducted up the spoon to melt the jelly.'],['Look at the table: 100°C took only 2 minutes!'],['Hotter water = shorter melting time.'],['Follow the pattern: 12 + 2 = 14 minutes.'],['Bananas provide stored chemical food energy.']]
+  ],
+  [
+    [['Producers make food via sunlight (green plants).'],['Arrows show where the energy transfers to.'],['Herb = plant; vore = eater.'],['Match producer to plant, carnivore to meat eater.'],['The giant star providing light energy: S - U - N.']],
+    [['Start with cabbage, then snail, then duck.'],['Start with leaf, then caterpillar, then bird.'],['Start with corn, then locust, then lizard, then cat.'],['Start with melon, then mouse, then snake, then eagle.'],['The deer is the plant eater.']],
+    [['Plants make food from sunlight, so they come first.'],['Omnivores eat both plants and meat.'],['Plant ➔ Rabbit ➔ Eagle.'],['Bears eat berries and catch fish.'],['Match sunflower to producer, bear to omnivore.']]
+  ]
+];
+
+/* ──────────── BUILT-IN BADGES ──────────── */
+const BADGES=[
+  {id:'b_score50',name:'⚡ Energy Pioneer',desc:'Score 50+ points in the expedition',icon:'⚡',condition:s=>s.score>=50},
+  {id:'b_trail2',name:'🔬 Chain Master',desc:'Complete all sets in Trail 2 (Transfers)',icon:'🔄',condition:s=>[0,1,2].every(si=>s.starsPerActivity['1_'+si]>0)},
+  {id:'b_trail3',name:'🦁 Food Web Champion',desc:'Complete all sets in Trail 3 (Living Things)',icon:'🌿',condition:s=>[0,1,2].every(si=>s.starsPerActivity['2_'+si]>0)},
+  {id:'b_star3',name:'💡 Master of Power',desc:'Earn 3 stars on any 3 question sets',icon:'⭐',condition:s=>Object.values(s.starsPerActivity||{}).filter(st=>st===3).length>=3},
+  {id:'b_spell',name:'🐝 Spell Master',desc:'Spell all 10 science words correctly',icon:'🐝',condition:s=>s.spellMastered&&s.spellMastered.length>=10}
+];
+
+/* ──────────── STATE & PERSISTENCE ──────────── */
+const STORAGE_KEY='janani_science_energy_expedition_state';
+let STATE={
+  explorerName:'Janani',
+  score:0,
+  streak:0,
+  totalSolved:0,
+  earnedBadges:[],
+  starsPerActivity:{},
+  lastPlayedDate:null,
+  dailyStreakDays:1,
+  vocabSeen:[],
+  vocabMastered:[],
+  spellMastered:[],
+  customSets:[]
+};
+
+function loadState(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      STATE={...STATE,...parsed};
+    }
+  }catch(e){console.error('State load error:',e);}
+  checkDailyStreak();
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(STATE));
+  }catch(e){console.error('State save error:',e);}
+}
+
+function checkDailyStreak(){
+  const today=new Date().toISOString().slice(0,10);
+  if(!STATE.lastPlayedDate){
+    STATE.lastPlayedDate=today;
+    STATE.dailyStreakDays=1;
+  }else if(STATE.lastPlayedDate!==today){
+    const last=new Date(STATE.lastPlayedDate);
+    const curr=new Date(today);
+    const diffDays=Math.round((curr-last)/(1000*60*60*24));
+    if(diffDays===1)STATE.dailyStreakDays++;
+    else if(diffDays>1)STATE.dailyStreakDays=1;
+    STATE.lastPlayedDate=today;
+  }
+  saveState();
+}
+
+/* ──────────── AUDIO ENGINE (Web Audio API) ──────────── */
+let audioCtx=null;
+function initAudio(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+}
+
+function soundSelect(){
+  initAudio();if(!audioCtx)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(440,audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.08,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.05);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+0.05);
+}
+
+function soundCorrect(){
+  initAudio();if(!audioCtx)return;
+  const notes=[523.25,659.25,783.99,1046.50]; // C5, E5, G5, C6 arpeggio
+  notes.forEach((freq,i)=>{
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime+i*0.09);
+    gain.gain.setValueAtTime(0.12,audioCtx.currentTime+i*0.09);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.09+0.16);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime+i*0.09);
+    osc.stop(audioCtx.currentTime+i*0.09+0.18);
+  });
+}
+
+function soundWrong(){
+  initAudio();if(!audioCtx)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type='sawtooth';
+  osc.frequency.setValueAtTime(180,audioCtx.currentTime);
+  osc.frequency.linearRampToValueAtTime(110,audioCtx.currentTime+0.22);
+  gain.gain.setValueAtTime(0.12,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.22);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+0.22);
+}
+
+function soundFanfare(){
+  initAudio();if(!audioCtx)return;
+  const notes=[440,554.37,659.25,880,1108.73];
+  notes.forEach((f,i)=>{
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(f,audioCtx.currentTime+i*0.1);
+    gain.gain.setValueAtTime(0.14,audioCtx.currentTime+i*0.1);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+i*0.1+0.28);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime+i*0.1);
+    osc.stop(audioCtx.currentTime+i*0.1+0.3);
+  });
+}
+
+/* ──────────── CONFETTI CANVAS ──────────── */
+const confettiCanvas=document.getElementById('confettiCanvas');
+const ctx=confettiCanvas.getContext('2d');
+let particles=[];
+let animId=null;
+
+function resizeCanvas(){
+  confettiCanvas.width=window.innerWidth;
+  confettiCanvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+function launchConfetti(){
+  particles=[];
+  const colors=['#e07a54','#7ab873','#e8a33d','#4da8da','#eef1e6','#f4ecd8'];
+  for(let i=0;i<100;i++){
+    particles.push({
+      x:confettiCanvas.width/2+(Math.random()-0.5)*200,
+      y:confettiCanvas.height*0.35+(Math.random()-0.5)*100,
+      vx:(Math.random()-0.5)*14,
+      vy:-Math.random()*12-4,
+      size:Math.random()*9+5,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,
+      rotSpeed:(Math.random()-0.5)*10,
+      gravity:0.35,
+      alpha:1
+    });
+  }
+  if(animId)cancelAnimationFrame(animId);
+  updateConfetti();
+}
+
+function updateConfetti(){
+  ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.rot+=p.rotSpeed;p.alpha-=0.008;
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,p.alpha);
+    ctx.translate(p.x,p.y);
+    ctx.rotate((p.rot*Math.PI)/180);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+    ctx.restore();
+  });
+  particles=particles.filter(p=>p.alpha>0&&p.y<confettiCanvas.height+50);
+  if(particles.length>0)animId=requestAnimationFrame(updateConfetti);
+}
+
+/* ──────────── GAME EXPEDITION ENGINE ──────────── */
+let curLvl=0;
+let curSet=0;
+let curQ=0;
+let hintsUsed=0;
+let wrongAtt=0;
+let levelWrongAtt=0;
+let levelHintsUsed=0;
+
+// Matching State
+let matchPendingL=null;
+let matchPendingR=null;
+let matchCorrect=0;
+let matchTotal=0;
+
+// Memory State
+let memFlipped=[];
+let memMatched=[];
+let memLock=false;
+
+function getTrailSets(lvl){
+  const baseSets=LEVELS[lvl].sets;
+  const customForTrail=(STATE.customSets||[]).filter(s=>parseInt(s.trail)===lvl);
+  return [...baseSets,...customForTrail];
+}
+
+function setKey(lvl,sIdx){
+  const sets=getTrailSets(lvl);
+  if(sets[sIdx]&&sets[sIdx].id)return 'custom_'+sets[sIdx].id;
+  return lvl+'_'+sIdx;
+}
+
+function curQuestions(){
+  const sets=getTrailSets(curLvl);
+  return sets[curSet]?sets[curSet].questions:[];
+}
+
+function renderStats(){
+  document.getElementById('statScore').textContent=STATE.score;
+  document.getElementById('statStreak').textContent=STATE.streak+'🔥';
+  document.getElementById('statSolved').textContent=STATE.totalSolved;
+  const allBadgesCount=BADGES.length+(STATE.customSets||[]).length;
+  document.getElementById('statBadges').textContent=(STATE.earnedBadges.length)+'/'+allBadgesCount;
+  document.getElementById('statDayStreak').textContent=STATE.dailyStreakDays;
+}
+
+function starsStr(n){
+  if(n===3)return '⭐⭐⭐';
+  if(n===2)return '⭐⭐☆';
+  if(n===1)return '⭐☆☆';
+  return '☆☆☆';
+}
+
+function renderLevelTabs(){
+  [0,1,2].forEach(i=>{
+    const tab=document.getElementById('tab'+i);
+    if(tab){
+      tab.classList.toggle('active',i===curLvl);
+      const sets=getTrailSets(i);
+      const totalStars=sets.reduce((acc,_,sIdx)=>acc+(STATE.starsPerActivity[setKey(i,sIdx)]||0),0);
+      const maxStars=sets.length*3;
+      const starEl=document.getElementById('tabStars'+i);
+      if(starEl)starEl.textContent=totalStars>0?`⭐ ${totalStars}/${maxStars}`:'☆☆☆';
+    }
+  });
+}
+
+function renderSetTabs(){
+  const cont=document.getElementById('setTabs');
+  cont.innerHTML='';
+  const sets=getTrailSets(curLvl);
+  sets.forEach((s,idx)=>{
+    const el=document.createElement('div');
+    const isCustom=!!s.id;
+    el.className='set-tab'+(idx===curSet?' active':'');
+    const key=setKey(curLvl,idx);
+    const starCount=STATE.starsPerActivity[key]||0;
+    el.innerHTML=`${isCustom?'✨ ':''}${s.name}<div class="stab-sub">${s.desc||'Activity'}</div><div class="stab-stars">${starsStr(starCount)}</div>`;
+    el.onclick=()=>{
+      soundSelect();
+      curSet=idx;curQ=0;hintsUsed=0;wrongAtt=0;levelWrongAtt=0;levelHintsUsed=0;
+      renderSetTabs();
+      document.getElementById('levelCompleteScreen').classList.remove('show');
+      document.getElementById('questionArea').style.display='';
+      showQuestion();
+    };
+    cont.appendChild(el);
+  });
+}
+
+function showQuestion(){
+  const qs=curQuestions();
+  if(!qs||qs.length===0){
+    document.getElementById('questionPrompt').textContent='No questions in this set.';
+    document.getElementById('answerArea').innerHTML='';
+    return;
+  }
+  document.getElementById('qCounter').textContent=`Question ${curQ+1} of ${qs.length}`;
+  document.getElementById('feedbackBanner').className='feedback-banner';
+  document.getElementById('nextBtn').style.display='none';
+  hintsUsed=0;wrongAtt=0;matchPendingL=null;matchPendingR=null;
+  memFlipped=[];memMatched=[];memLock=false;
+  renderQuestion(qs[curQ]);
+}
+
+function renderQuestion(q){
+  const area=document.getElementById('answerArea');
+  area.innerHTML='';
+  document.getElementById('questionPrompt').textContent=q.q;
+
+  if(q.type==='mcq'){
+    document.getElementById('gameTypeBadge').textContent='🎯 Multiple Choice Quest';
+    const grid=document.createElement('div');grid.className='mcq-grid';
+    const letters=['A','B','C','D'];
+    q.opts.forEach((opt,i)=>{
+      const btn=document.createElement('button');btn.className='mcq-opt';btn.id='mcq_'+i;
+      btn.innerHTML=`<span class="opt-letter">${letters[i]}</span>${opt}`;
+      btn.onclick=()=>handleMCQ(i,q,btn);
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+
+  }else if(q.type==='tf'){
+    document.getElementById('gameTypeBadge').textContent='⚖️ True or False Mission';
+    const row=document.createElement('div');row.className='tf-row';
+    ['✅ True','❌ False'].forEach((lbl,i)=>{
+      const btn=document.createElement('button');btn.className='tf-btn';btn.id='tf_'+i;
+      btn.textContent=lbl;btn.onclick=()=>handleTF(i===0,q,btn);
+      row.appendChild(btn);
+    });
+    area.appendChild(row);
+
+  }else if(q.type==='fill'){
+    document.getElementById('gameTypeBadge').textContent='✏️ Fill-in-the-Blank Challenge';
+    const wrap=document.createElement('div');wrap.className='fill-wrap';
+    const inp=document.createElement('input');inp.className='blank-input';inp.id='fillInput';inp.placeholder='Tap keys below or type…';inp.autocomplete='off';
+    const hint=document.createElement('div');hint.style.cssText='font-size:.8rem;color:var(--cream-dim);margin-bottom:8px';hint.textContent='Tap touch keyboard below or type on your keyboard:';
+    const kbdWrap=document.createElement('div');kbdWrap.className='kid-keyboard-wrap';
+    kbdWrap.innerHTML='<div class="kid-keyboard-title">⌨️ Explorer\'s Touch Keyboard (A–Z)</div><div class="kid-keyboard" id="part1KidKeyboard"></div>';
+    const btn=document.createElement('button');btn.className='btn btn-primary';btn.textContent='Check ✔';btn.style.marginTop='12px';
+    btn.onclick=()=>handleFill(q,inp,btn);
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
+    wrap.appendChild(hint);wrap.appendChild(inp);wrap.appendChild(kbdWrap);wrap.appendChild(btn);
+    area.appendChild(wrap);
+    setTimeout(()=>renderKidKeyboard('part1KidKeyboard','fillInput'),10);
+
+  }else if(q.type==='match'){
+    document.getElementById('gameTypeBadge').textContent='🔗 Matching Pairs Safari';
+    matchTotal=q.pairs.length;matchCorrect=0;
+    const shuffled=[...q.pairs.map((p,i)=>({...p,origIdx:i}))].sort(()=>Math.random()-.5);
+    const cont=document.createElement('div');cont.className='match-container';
+    const lc=document.createElement('div');lc.className='match-col';lc.innerHTML='<div class="match-col-title">⚡ Sources &amp; Roles</div>';
+    const rc=document.createElement('div');rc.className='match-col';rc.innerHTML='<div class="match-col-title">📋 Forms &amp; Definitions</div>';
+    q.pairs.forEach((pair,i)=>{
+      const el=document.createElement('div');el.className='match-item';el.textContent=pair.term;
+      el.dataset.idx=i;el.id='ml_'+i;el.onclick=()=>handleMatchClick('left',i,el,q);lc.appendChild(el);
+    });
+    shuffled.forEach(pair=>{
+      const el=document.createElement('div');el.className='match-item';el.textContent=pair.def;
+      el.dataset.idx=pair.origIdx;el.id='mr_'+pair.origIdx;el.onclick=()=>handleMatchClick('right',pair.origIdx,el,q);rc.appendChild(el);
+    });
+    cont.appendChild(lc);cont.appendChild(rc);area.appendChild(cont);
+
+  }else if(q.type==='memory'){
+    document.getElementById('gameTypeBadge').textContent='🧠 Memory Safari Hunt';
+    const cards=[];
+    q.pairs.forEach((pair,pi)=>{cards.push({text:pair.a,pid:pi});cards.push({text:pair.b,pid:pi});});
+    cards.sort(()=>Math.random()-.5);
+    const grid=document.createElement('div');grid.className='memory-grid';
+    cards.forEach((card,ci)=>{
+      const el=document.createElement('div');el.className='mem-card';el.id='mc_'+ci;el.dataset.pair=card.pid;
+      el.innerHTML=`<div class="mem-card-inner"><div class="mem-card-front">⚡</div><div class="mem-card-back">${card.text}</div></div>`;
+      el.onclick=()=>handleMemClick(ci,el,q);grid.appendChild(el);
+    });
+    area.appendChild(grid);
+  }
+}
+
+function handleMCQ(i,q,btn){
+  soundSelect();
+  document.querySelectorAll('.mcq-opt').forEach(o=>o.disabled=true);
+  if(i===q.ans){btn.classList.add('correct');showFeedback(true,'Correct! Brilliant scientific thinking! 🎉',q.exp);onCorrect();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.mcq-opt')[q.ans].classList.add('correct');showFeedback(false,'Not quite — the highlighted answer was correct.',q.exp);onWrong();}
+}
+
+function handleTF(val,q,btn){
+  soundSelect();
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  if(val===q.ans){btn.classList.add('correct');showFeedback(true,'Correct! Excellent deduction! 🎉',q.exp);onCorrect();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.tf-btn')[q.ans?0:1].classList.add('correct');showFeedback(false,'Not quite — see the correct scientific fact above.',q.exp);onWrong();}
+}
+
+function handleFill(q,input,btn){
+  const val=input.value.trim().toLowerCase();if(!val)return;
+  if(q.accepts.map(a=>a.toLowerCase()).includes(val)){
+    input.classList.add('correct');btn.disabled=true;
+    showFeedback(true,'Correct! Perfect spelling and recall! 🎉',q.exp);onCorrect();
+  }else{
+    input.classList.add('wrong');soundWrong();wrongAtt++;levelWrongAtt++;
+    if(wrongAtt<2){
+      showFeedback(false,'Not quite! Check spelling and try again.','');
+      setTimeout(()=>{input.classList.remove('wrong');input.value='';btn.disabled=false;document.getElementById('feedbackBanner').className='feedback-banner';},1800);
+    }else{
+      btn.disabled=true;showFeedback(false,`The answer is: "${q.ans}"`,q.exp);onWrong();
+    }
+  }
+}
+
+function handleMatchClick(side,idx,el,q){
+  if(el.classList.contains('matched-correct'))return;
+  soundSelect();
+  if(side==='left'){if(matchPendingL)matchPendingL.classList.remove('selected');matchPendingL=el;el.classList.add('selected');}
+  else{if(matchPendingR)matchPendingR.classList.remove('selected');matchPendingR=el;el.classList.add('selected');}
+  if(matchPendingL&&matchPendingR){
+    const li=parseInt(matchPendingL.dataset.idx),ri=parseInt(matchPendingR.dataset.idx);
+    if(li===ri){
+      matchPendingL.classList.remove('selected');matchPendingR.classList.remove('selected');
+      matchPendingL.classList.add('matched-correct');matchPendingR.classList.add('matched-correct');
+      soundCorrect();matchCorrect++;matchPendingL=null;matchPendingR=null;
+      if(matchCorrect===matchTotal){showFeedback(true,'All matched! You master energy flows! 🎉',q.exp);onCorrect();}
+    }else{
+      const l=matchPendingL,r=matchPendingR;matchPendingL=null;matchPendingR=null;
+      l.classList.add('matched-wrong');r.classList.add('matched-wrong');soundWrong();wrongAtt++;levelWrongAtt++;
+      setTimeout(()=>{l.classList.remove('matched-wrong','selected');r.classList.remove('matched-wrong','selected');},700);
+    }
+  }
+}
+
+function handleMemClick(ci,cardEl,q){
+  if(memLock||cardEl.classList.contains('flipped')||cardEl.classList.contains('matched'))return;
+  if(memFlipped.length>=2)return;
+  soundSelect();cardEl.classList.add('flipped');
+  memFlipped.push({ci,cardEl,pair:parseInt(cardEl.dataset.pair)});
+  if(memFlipped.length===2){
+    memLock=true;const[a,b]=memFlipped;
+    if(a.pair===b.pair&&a.ci!==b.ci){
+      setTimeout(()=>{
+        a.cardEl.classList.add('matched');b.cardEl.classList.add('matched');
+        memMatched.push(a.pair);memFlipped=[];memLock=false;soundCorrect();
+        if(memMatched.length===q.pairs.length){showFeedback(true,'All pairs found! Superb scientific memory! 🎉',q.exp);onCorrect();}
+      },500);
+    }else{
+      setTimeout(()=>{a.cardEl.classList.remove('flipped');b.cardEl.classList.remove('flipped');memFlipped=[];memLock=false;soundWrong();wrongAtt++;levelWrongAtt++;},900);
+    }
+  }
+}
+
+function showFeedback(ok,msg,exp){
+  const b=document.getElementById('feedbackBanner');
+  b.className='feedback-banner show '+(ok?'success':'error');
+  document.getElementById('feedbackIcon').textContent=ok?'✅':'❌';
+  document.getElementById('feedbackMsg').textContent=msg;
+  document.getElementById('feedbackExp').textContent=exp||'';
+  if(ok)soundCorrect();else soundWrong();
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+function onCorrect(){
+  STATE.score+=(hintsUsed>0?5:wrongAtt>0?8:10);
+  STATE.streak++;STATE.totalSolved++;saveState();renderStats();checkBadges();
+}
+
+function onWrong(){
+  STATE.streak=0;saveState();renderStats();
+}
+
+document.getElementById('nextBtn').onclick=()=>{
+  soundSelect();curQ++;
+  if(curQ>=curQuestions().length)showSetComplete();
+  else showQuestion();
+};
+
+function showSetComplete(){
+  soundFanfare();launchConfetti();
+  document.getElementById('questionArea').style.display='none';
+  document.getElementById('levelCompleteScreen').classList.add('show');
+  const stars=levelHintsUsed===0&&levelWrongAtt===0?3:levelHintsUsed<=1&&levelWrongAtt<=1?2:1;
+  const key=setKey(curLvl,curSet);
+  const prev=STATE.starsPerActivity[key]||0;
+  if(stars>prev){STATE.starsPerActivity[key]=stars;saveState();}
+  
+  const sets=getTrailSets(curLvl);
+  const isLastSet=curSet===sets.length-1;
+  const isLastTrail=curLvl===LEVELS.length-1;
+  const setName=sets[curSet].name;
+  
+  document.getElementById('lcEmoji').textContent=isLastSet&&isLastTrail?'🏆':(isLastSet?'🌟':'🎉');
+  document.getElementById('lcTitle').textContent=setName+' Completed!';
+  document.getElementById('lcStars').textContent=starsStr(STATE.starsPerActivity[key]||1);
+  const nextLabel=isLastSet?(isLastTrail?'Expedition Complete! 🏆':'Next Trail →'):'Next Set →';
+  document.getElementById('nextLevelBtn').textContent=nextLabel;
+  document.getElementById('nextLevelBtn').style.display=(isLastSet&&isLastTrail)?'none':'inline-flex';
+  document.getElementById('lcSub').textContent=isLastSet?`${LEVELS[curLvl].name} all finished! Score: ${STATE.score}`:`Score: ${STATE.score} · Ready for the next summit!`;
+  
+  levelWrongAtt=0;levelHintsUsed=0;
+  renderLevelTabs();renderSetTabs();checkBadges();
+}
+
+document.getElementById('nextLevelBtn').onclick=()=>{
+  const sets=getTrailSets(curLvl);
+  const isLastSet=curSet===sets.length-1;
+  if(!isLastSet){
+    curSet++;curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+    renderSetTabs();
+  }else{
+    curLvl=Math.min(curLvl+1,LEVELS.length-1);curSet=0;curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+    renderLevelTabs();renderSetTabs();
+  }
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();
+};
+
+document.getElementById('replayBtn').onclick=()=>{
+  curQ=0;levelWrongAtt=0;levelHintsUsed=0;
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();
+};
+
+document.getElementById('levelTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.level-tab');if(!tab)return;
+  curLvl=parseInt(tab.dataset.level);curSet=0;curQ=0;hintsUsed=0;wrongAtt=0;levelWrongAtt=0;levelHintsUsed=0;
+  renderLevelTabs();renderSetTabs();
+  document.getElementById('levelCompleteScreen').classList.remove('show');
+  document.getElementById('questionArea').style.display='';
+  showQuestion();soundSelect();
+});
+
+/* ──────────── HINTS ──────────── */
+document.getElementById('hintBtn').onclick=()=>{
+  hintsUsed++;levelHintsUsed++;
+  const hints=(HINTS[curLvl]&&HINTS[curLvl][curSet]&&HINTS[curLvl][curSet][curQ])||['Review the prompt carefully!','Think about which form of energy is transferring.'];
+  const list=document.getElementById('hintList');list.innerHTML='';
+  hints.forEach(h=>{const li=document.createElement('li');li.textContent=h;list.appendChild(li);});
+  document.getElementById('hintModal').classList.add('open');soundSelect();
+};
+document.getElementById('hintModalClose').onclick=()=>document.getElementById('hintModal').classList.remove('open');
+document.getElementById('hintModal').addEventListener('click',e=>{if(e.target===document.getElementById('hintModal'))document.getElementById('hintModal').classList.remove('open');});
+
+/* ──────────── BADGES ──────────── */
+function renderBadges(){
+  const grid=document.getElementById('badgeGrid');grid.innerHTML='';
+  const customBadges=(STATE.customSets||[]).map(cs=>({
+    id:'badge_'+cs.id,
+    name:cs.badgeName||cs.name,
+    desc:'Complete custom set: '+cs.name,
+    icon:cs.badgeIcon||'🌟',
+    condition:s=>(s.starsPerActivity&&Object.keys(s.starsPerActivity).some(k=>k.includes(cs.id)))
+  }));
+
+  const allBadges=[...BADGES,...customBadges];
+  allBadges.forEach(b=>{
+    const earned=STATE.earnedBadges.includes(b.id)||b.condition(STATE);
+    if(earned&&!STATE.earnedBadges.includes(b.id)){STATE.earnedBadges.push(b.id);saveState();}
+    const el=document.createElement('div');
+    el.className='badge'+(earned?' earned':'');el.id='badge_'+b.id;
+    el.innerHTML=`<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+function checkBadges(){
+  let changed=false;
+  BADGES.forEach(b=>{
+    if(!STATE.earnedBadges.includes(b.id)&&b.condition(STATE)){
+      STATE.earnedBadges.push(b.id);changed=true;
+      const el=document.getElementById('badge_'+b.id);
+      if(el)el.classList.add('earned');
+    }
+  });
+  if(changed){saveState();renderStats();}
+}
+
+/* ──────────── VOCABULARY GLOSSARY ──────────── */
+function renderVocabGrid(){
+  const grid=document.getElementById('vocabGrid');grid.innerHTML='';
+  VOCAB.forEach(v=>{
+    const card=document.createElement('div');
+    card.className='vocab-card'+(STATE.vocabMastered.includes(v.id)?' mastered':'');card.id='vc_'+v.id;
+    card.innerHTML=`<div class="vocab-card-inner"><div class="vocab-front"><div class="v-emoji">${v.emoji}</div><div class="v-word">${v.word}</div><div class="v-tap">Tap to flip 👆</div></div><div class="vocab-back"><div class="v-reasoning">💡 <strong>Why this name?</strong> ${v.reasoning}</div><div class="v-def"><strong>${v.word}</strong> — ${v.definition}</div><div class="v-ex">"${v.example}"</div><div class="v-btns"><button class="v-got" onclick="markVocab('${v.id}',true,event)">Got it! ✅</button><button class="v-still" onclick="markVocab('${v.id}',false,event)">Still learning 🔁</button></div></div></div>`;
+    card.addEventListener('click',()=>{
+      soundSelect();card.classList.toggle('flipped');
+      if(!STATE.vocabSeen.includes(v.id)){STATE.vocabSeen.push(v.id);saveState();}
+    });
+    grid.appendChild(card);
+  });
+  updateVocabProgress();
+}
+
+function markVocab(id,mastered,e){
+  e.stopPropagation();soundSelect();
+  if(mastered){
+    if(!STATE.vocabMastered.includes(id))STATE.vocabMastered.push(id);
+    document.getElementById('vc_'+id)?.classList.add('mastered');
+  }else{
+    STATE.vocabMastered=STATE.vocabMastered.filter(x=>x!==id);
+    document.getElementById('vc_'+id)?.classList.remove('mastered');
+  }
+  if(!STATE.vocabSeen.includes(id))STATE.vocabSeen.push(id);
+  saveState();updateVocabProgress();checkBadges();
+  setTimeout(()=>{const c=document.getElementById('vc_'+id);if(c)c.classList.remove('flipped');},500);
+}
+
+function updateVocabProgress(){
+  const done=STATE.vocabMastered.length,total=VOCAB.length;
+  document.getElementById('vocabProgBar').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('vocabProgLabel').textContent=done+' / '+total+' mastered';
+}
+
+document.getElementById('openGlossaryModalBtn').onclick=()=>{
+  renderGlossaryList('');document.getElementById('glossaryModal').classList.add('open');soundSelect();
+};
+document.getElementById('glossaryClose').onclick=()=>document.getElementById('glossaryModal').classList.remove('open');
+document.getElementById('glossaryModal').addEventListener('click',e=>{if(e.target===document.getElementById('glossaryModal'))document.getElementById('glossaryModal').classList.remove('open');});
+document.getElementById('glossSearch').addEventListener('input',e=>renderGlossaryList(e.target.value.toLowerCase()));
+
+function renderGlossaryList(filter){
+  const list=document.getElementById('glossList');list.innerHTML='';
+  VOCAB.filter(v=>v.word.toLowerCase().includes(filter)||v.definition.toLowerCase().includes(filter)).forEach(v=>{
+    const row=document.createElement('div');
+    row.className='gloss-row'+(STATE.vocabMastered.includes(v.id)?' mastered':'');
+    row.innerHTML=`<div class="gloss-emoji">${v.emoji}</div><div><div class="gloss-word">${v.word}</div><div class="gloss-def">${v.definition}</div><div class="gloss-ex">"${v.example}"</div></div>`;
+    list.appendChild(row);
+  });
+}
+
+/* ──────────── KID TOUCH KEYBOARD (A-Z) ──────────── */
+function renderKidKeyboard(containerId,targetInputId){
+  const cont=document.getElementById(containerId);
+  if(!cont)return;
+  cont.innerHTML='';
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  letters.forEach(l=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='key-btn';btn.textContent=l;
+    btn.onclick=()=>{
+      soundSelect();
+      const inp=document.getElementById(targetInputId);
+      if(inp){inp.value+=l.toLowerCase();inp.focus();}
+    };
+    cont.appendChild(btn);
+  });
+  // Space Key
+  const spc=document.createElement('button');
+  spc.type='button';spc.className='key-btn key-wide key-action';spc.textContent='␣ Space';
+  spc.onclick=()=>{
+    soundSelect();
+    const inp=document.getElementById(targetInputId);
+    if(inp){inp.value+=' ';inp.focus();}
+  };
+  cont.appendChild(spc);
+  // Delete / Backspace Key
+  const del=document.createElement('button');
+  del.type='button';del.className='key-btn key-wide key-action';del.textContent='⌫ Del';
+  del.onclick=()=>{
+    soundSelect();
+    const inp=document.getElementById(targetInputId);
+    if(inp){inp.value=inp.value.slice(0,-1);inp.focus();}
+  };
+  cont.appendChild(del);
+}
+
+/* ──────────── SPELL BEE ──────────── */
+let curSpellIdx=0;
+
+function speakWord(word){
+  if(!('speechSynthesis' in window)){alert('Speech synthesis is not supported on this browser.');return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(word);
+  utterance.rate=0.85;utterance.pitch=1.05;utterance.lang='en-US';
+  window.speechSynthesis.speak(utterance);
+}
+
+function loadSpellWord(){
+  const item=SPELL_WORDS[curSpellIdx];
+  document.getElementById('spellClueText').textContent=item.clue;
+  const input=document.getElementById('spellInput');
+  input.value='';input.className='blank-input spell-input';
+  document.getElementById('spellFeedbackBanner').className='feedback-banner';
+  document.getElementById('nextSpellBtn').style.display='none';
+  document.getElementById('checkSpellBtn').style.display='inline-flex';
+  renderKidKeyboard('kidKeyboard','spellInput');
+}
+
+document.getElementById('spellSpeakBtn').onclick=()=>{soundSelect();speakWord(SPELL_WORDS[curSpellIdx].word);};
+document.getElementById('repeatBtn').onclick=()=>{soundSelect();speakWord(SPELL_WORDS[curSpellIdx].word);};
+
+document.getElementById('checkSpellBtn').onclick=()=>{
+  const input=document.getElementById('spellInput');
+  const typed=input.value.trim().toLowerCase();
+  const target=SPELL_WORDS[curSpellIdx].word.toLowerCase();
+  const banner=document.getElementById('spellFeedbackBanner');
+  const icon=document.getElementById('spellFeedbackIcon');
+  const msg=document.getElementById('spellFeedbackMsg');
+  const exp=document.getElementById('spellFeedbackExp');
+
+  if(typed===target){
+    input.classList.add('correct');soundCorrect();
+    banner.className='feedback-banner show success';
+    icon.textContent='✅';msg.textContent='Spell Master! Correct! 🎉';
+    exp.textContent=`"${target.toUpperCase()}" is spelled perfectly!`;
+    if(!STATE.spellMastered.includes(target)){STATE.spellMastered.push(target);saveState();checkBadges();}
+    document.getElementById('checkSpellBtn').style.display='none';
+    document.getElementById('nextSpellBtn').style.display='inline-flex';
+  }else{
+    input.classList.add('wrong');soundWrong();
+    banner.className='feedback-banner show error';
+    icon.textContent='❌';msg.textContent='Not quite right yet!';
+    exp.textContent='Listen again carefully or tap 🔊 Repeat Word to try once more.';
+  }
+};
+
+document.getElementById('nextSpellBtn').onclick=()=>{
+  soundSelect();curSpellIdx=(curSpellIdx+1)%SPELL_WORDS.length;loadSpellWord();
+};
+
+document.getElementById('spellInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter')document.getElementById('checkSpellBtn').click();
+});
+
+/* ──────────── CUSTOM SET BUILDER ──────────── */
+let editingSetId=null;
+let customQuestionsDraft=[];
+
+document.getElementById('openCustomBuilderBtn').onclick=()=>{openCustomSetModal();};
+document.getElementById('customSetClose').onclick=()=>{document.getElementById('customSetModal').classList.remove('open');};
+
+function openCustomSetModal(setId=null){
+  editingSetId=setId;
+  if(setId){
+    const cs=STATE.customSets.find(s=>s.id===setId);
+    if(cs){
+      document.getElementById('customSetModalTitle').textContent='✏️ Edit Custom Question Set';
+      document.getElementById('customTrailSelect').value=cs.trail;
+      document.getElementById('customSetName').value=cs.name;
+      document.getElementById('customSetDesc').value=cs.desc||'';
+      document.getElementById('customBadgeName').value=cs.badgeName||'';
+      document.getElementById('customBadgeEmoji').value=cs.badgeIcon||'🌟';
+      customQuestionsDraft=JSON.parse(JSON.stringify(cs.questions||[]));
+    }
+  }else{
+    document.getElementById('customSetModalTitle').textContent='➕ Create Custom Question Set';
+    document.getElementById('customTrailSelect').value=curLvl;
+    document.getElementById('customSetName').value='';
+    document.getElementById('customSetDesc').value='';
+    document.getElementById('customBadgeName').value='';
+    document.getElementById('customBadgeEmoji').value='🌟';
+    customQuestionsDraft=[createEmptyQuestion()];
+  }
+  renderCustomQuestionsBuilder();
+  document.getElementById('customSetModal').classList.add('open');
+  soundSelect();
+}
+
+function createEmptyQuestion(){
+  return {type:'mcq',q:'',opts:['','','',''],ans:0,exp:''};
+}
+
+document.getElementById('addQuestionBtn').onclick=()=>{
+  if(customQuestionsDraft.length>=5){alert('Maximum 5 questions per set allowed.');return;}
+  customQuestionsDraft.push(createEmptyQuestion());
+  renderCustomQuestionsBuilder();
+  soundSelect();
+};
+
+function removeCustomQuestion(idx){
+  if(customQuestionsDraft.length<=1){alert('At least one question is required.');return;}
+  customQuestionsDraft.splice(idx,1);
+  renderCustomQuestionsBuilder();
+  soundSelect();
+}
+
+function updateQType(idx,newType){
+  const curPrompt=customQuestionsDraft[idx].q||'';
+  const curExp=customQuestionsDraft[idx].exp||'';
+  if(newType==='mcq')customQuestionsDraft[idx]={type:'mcq',q:curPrompt,opts:['','','',''],ans:0,exp:curExp};
+  else if(newType==='tf')customQuestionsDraft[idx]={type:'tf',q:curPrompt,ans:true,exp:curExp};
+  else if(newType==='fill')customQuestionsDraft[idx]={type:'fill',q:curPrompt,ans:'',accepts:[],exp:curExp};
+  else if(newType==='match')customQuestionsDraft[idx]={type:'match',q:curPrompt,pairs:[{term:'',def:''},{term:'',def:''}],exp:curExp};
+  else if(newType==='memory')customQuestionsDraft[idx]={type:'memory',q:curPrompt,pairs:[{a:'',b:''},{a:'',b:''}],exp:curExp};
+  renderCustomQuestionsBuilder();
+}
+
+function renderCustomQuestionsBuilder(){
+  const container=document.getElementById('customQuestionsContainer');
+  container.innerHTML='';
+  customQuestionsDraft.forEach((q,idx)=>{
+    const card=document.createElement('div');card.className='q-build-card';
+    card.innerHTML=`
+      <div class="q-build-header">
+        <span class="q-build-num">Question ${idx+1}</span>
+        <button type="button" class="tab-action-btn" style="color:var(--berry)" onclick="removeCustomQuestion(${idx})">🗑️ Remove</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Question Type</label>
+          <select class="form-control" onchange="updateQType(${idx},this.value)">
+            <option value="mcq" ${q.type==='mcq'?'selected':''}>Multiple Choice (MCQ)</option>
+            <option value="tf" ${q.type==='tf'?'selected':''}>True / False</option>
+            <option value="fill" ${q.type==='fill'?'selected':''}>Fill in the Blank</option>
+            <option value="match" ${q.type==='match'?'selected':''}>Matching Pairs</option>
+            <option value="memory" ${q.type==='memory'?'selected':''}>Memory Cards</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:2">
+          <label>Question Prompt</label>
+          <input type="text" class="form-control" value="${q.q||''}" oninput="customQuestionsDraft[${idx}].q=this.value" placeholder="Enter question prompt..."/>
+        </div>
+      </div>
+      <div id="qBody_${idx}"></div>
+      <div class="form-group" style="margin-top:10px">
+        <label>Explanation / Fact</label>
+        <input type="text" class="form-control" value="${q.exp||''}" oninput="customQuestionsDraft[${idx}].exp=this.value" placeholder="Explanation revealed after answering..."/>
+      </div>
+    `;
+    container.appendChild(card);
+    renderQTypeBody(idx);
+  });
+}
+
+function renderQTypeBody(idx){
+  const q=customQuestionsDraft[idx];
+  const b=document.getElementById('qBody_'+idx);if(!b)return;
+  b.innerHTML='';
+
+  if(q.type==='mcq'){
+    let html='<div class="form-group"><label>Options &amp; Correct Answer</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+    ['A','B','C','D'].forEach((l,oi)=>{
+      html+=`<div style="display:flex;align-items:center;gap:6px">
+        <input type="radio" name="correct_${idx}" ${q.ans===oi?'checked':''} onchange="customQuestionsDraft[${idx}].ans=${oi}"/>
+        <input type="text" class="form-control" placeholder="Option ${l}" value="${q.opts[oi]||''}" oninput="customQuestionsDraft[${idx}].opts[${oi}]=this.value"/>
+      </div>`;
+    });
+    html+='</div></div>';
+    b.innerHTML=html;
+
+  }else if(q.type==='tf'){
+    b.innerHTML=`<div class="form-group"><label>Correct Choice</label><div style="display:flex;gap:16px">
+      <label style="cursor:pointer"><input type="radio" name="tf_ans_${idx}" ${q.ans===true?'checked':''} onchange="customQuestionsDraft[${idx}].ans=true"/> True</label>
+      <label style="cursor:pointer"><input type="radio" name="tf_ans_${idx}" ${q.ans===false?'checked':''} onchange="customQuestionsDraft[${idx}].ans=false"/> False</label>
+    </div></div>`;
+
+  }else if(q.type==='fill'){
+    b.innerHTML=`<div class="form-group"><label>Accepted Answer</label>
+      <input type="text" class="form-control" placeholder="e.g. kinetic" value="${q.ans||''}" oninput="customQuestionsDraft[${idx}].ans=this.value;customQuestionsDraft[${idx}].accepts=[this.value.trim()]"/>
+    </div>`;
+
+  }else if(q.type==='match'){
+    let html='<div class="form-group"><label>Matching Pairs (Term ➔ Definition)</label>';
+    q.pairs.forEach((p,pi)=>{
+      html+=`<div style="display:flex;gap:8px;margin-bottom:6px">
+        <input type="text" class="form-control" placeholder="Term (e.g. Sun)" value="${p.term||''}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].term=this.value"/>
+        <input type="text" class="form-control" placeholder="Definition (e.g. Solar energy)" value="${p.def||''}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].def=this.value"/>
+      </div>`;
+    });
+    html+='</div>';b.innerHTML=html;
+
+  }else if(q.type==='memory'){
+    let html='<div class="form-group"><label>Memory Pairs (Card A ➔ Card B)</label>';
+    q.pairs.forEach((p,pi)=>{
+      html+=`<div style="display:flex;gap:8px;margin-bottom:6px">
+        <input type="text" class="form-control" placeholder="Card A (e.g. Producer)" value="${p.a||''}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].a=this.value"/>
+        <input type="text" class="form-control" placeholder="Card B (e.g. Sunflower)" value="${p.b||''}" oninput="customQuestionsDraft[${idx}].pairs[${pi}].b=this.value"/>
+      </div>`;
+    });
+    html+='</div>';b.innerHTML=html;
+  }
+}
+
+document.getElementById('saveCustomSetBtn').onclick=()=>{
+  const trail=parseInt(document.getElementById('customTrailSelect').value);
+  const name=document.getElementById('customSetName').value.trim()||'Custom Energy Set';
+  const desc=document.getElementById('customSetDesc').value.trim()||'Explorer Challenge';
+  const badgeName=document.getElementById('customBadgeName').value.trim()||name;
+  const badgeIcon=document.getElementById('customBadgeEmoji').value.trim()||'🌟';
+
+  if(customQuestionsDraft.length===0){alert('Please add at least one question.');return;}
+
+  if(editingSetId){
+    const idx=STATE.customSets.findIndex(s=>s.id===editingSetId);
+    if(idx!==-1)STATE.customSets[idx]={id:editingSetId,trail,name,desc,badgeName,badgeIcon,questions:customQuestionsDraft};
+  }else{
+    const newSet={id:'cs_'+Date.now(),trail,name,desc,badgeName,badgeIcon,questions:customQuestionsDraft};
+    STATE.customSets.push(newSet);
+  }
+  saveState();renderBadges();renderLevelTabs();renderSetTabs();
+  document.getElementById('customSetModal').classList.remove('open');
+  soundFanfare();
+};
+
+document.getElementById('exportCustomBtn').onclick=()=>{
+  const json=JSON.stringify(STATE.customSets,null,2);
+  const blob=new Blob([json],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='janani_custom_energy_sets.json';a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('importCustomBtn').onclick=()=>{
+  const fileInp=document.createElement('input');fileInp.type='file';fileInp.accept='.json';
+  fileInp.onchange=e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const sets=JSON.parse(ev.target.result);
+        if(Array.isArray(sets)){
+          STATE.customSets=[...STATE.customSets,...sets];
+          saveState();renderBadges();renderSetTabs();
+          alert('Custom sets imported successfully! 🎉');
+        }
+      }catch(err){alert('Invalid JSON file format.');}
+    };
+    reader.readAsText(file);
+  };
+  fileInp.click();
+};
+
+/* ──────────── PART 5 STUDY TAB & ACCORDIONS ──────────── */
+function switchStudyTab(tab){
+  soundSelect();
+  document.getElementById('btnStudyNotes').classList.toggle('active',tab==='notes');
+  document.getElementById('btnStudyQa').classList.toggle('active',tab==='qa');
+  document.getElementById('blockStudyNotes').classList.toggle('active',tab==='notes');
+  document.getElementById('blockStudyQa').classList.toggle('active',tab==='qa');
+}
+
+function toggleQa(card){
+  soundSelect();card.classList.toggle('open');
+}
+
+/* ──────────── USER INITIALIZATION & RESET ──────────── */
+document.getElementById('startBtn').onclick=()=>{
+  initAudio();soundSelect();
+  const name=document.getElementById('explorerNameInput').value.trim()||'Janani';
+  STATE.explorerName=name;saveState();
+  document.getElementById('welcomeMsg').textContent=`Welcome back, Explorer ${name}! Get ready for the Energy Safari! ⚡`;
+};
+
+document.getElementById('resetLink').onclick=e=>{
+  e.preventDefault();
+  if(confirm('Are you sure you want to reset all progress for Janani?')){
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+};
+
+/* ──────────── INIT ON LOAD ──────────── */
+window.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+  document.getElementById('explorerNameInput').value=STATE.explorerName||'Janani';
+  document.getElementById('welcomeMsg').textContent=`Welcome, Explorer ${STATE.explorerName||'Janani'}! ⚡`;
+  renderStats();
+  renderLevelTabs();
+  renderSetTabs();
+  showQuestion();
+  renderBadges();
+  renderVocabGrid();
+  loadSpellWord();
+});
+</script>
+</body>
+</html>
